@@ -1052,3 +1052,34 @@ Reddit blocks direct page loading, so I read these through search results. Some 
 - **[P5]** mbzuaitest quiz code: https://github.com/youngancient/mbzuai
 - **[P6]** Master's Admission Test Preparation Book: https://www.scribd.com/document/974621193/Exam
 - **[P7]** Probability and calculus notes: https://github.com/alstat/mbzuai-test
+
+---
+
+## Appendix: additions from Arena Agent research (25 Dec 2026)
+
+Items checked against other public sources that were missing or only implicit above. Nothing above was rewritten.
+
+### Linear algebra teaching notes (new file)
+
+- **[Linear Algebra Notes](linear-algebra-notes.md)** — topic-by-topic from beginner to exam level, with a fully worked example for every topic: vectors/dot product, matrix multiplication, elimination, determinants, inverses, span/rank/nullity/four subspaces, orthogonality/projection/least squares, eigenvalues (incl. the 2×2 shortcut `λ² − tr(A)λ + det(A) = 0`), diagonalisation, special matrices, SVD/PCA, plus graded drills with a worked answer key. Use it for the "how to compute" behind the §6 bullets.
+- SVD explicit form: `A = UΣVᵀ`, singular values `σᵢ = √(eigenvalues of AᵀA)`, rank = number of non-zero σᵢ. (Above §6 gives the singular-value facts; the notes §11 work two examples.)
+- Eigenvector method, stated once: solve `det(A − λI) = 0` for λ, then solve `(A − λI)v = 0`; repeated λ needs a geometric-multiplicity check before claiming diagonalisable (defective example in the notes §8.6).
+
+### Probability additions
+
+- **Normal distribution:** z-score `(x − μ)/σ`; about 68% / 95% / 99.7% of mass within 1 / 2 / 3 standard deviations. (CLT in §6 gives the sampling version; this is the single-distribution version.)
+- **Bayes by frequency table/tree:** instead of juggling the formula, start from a round population (e.g. 10,000), fill counts through sensitivity/false-positive branches, then read off P(disease | positive) from the positive column. Faster and harder to misplace under time pressure.
+- **Absolute-value inequalities** (reported April 2024 [in §4 table]): `|x − a| < r` means the interval `(a − r, a + r)`; `|x − a| > r` means outside that interval. Endpoint inclusion follows strict/non-strict signs.
+
+### Reported series/pattern questions
+
+- At least one 40-question report (§4) includes 3–4 series/pattern items. Cap each at ~60 seconds: try differences, ratios, alternating operations, squares/cubes and interleaved subsequences, and test the options (see §9).
+
+### Inspera setup additions (to §10 problems table)
+
+- **Inspera password popup hidden behind your browser:** minimise the browser window to reveal the small password window, then click Next.
+- **Mac "cannot access webcam":** in System Settings → Privacy & Security, grant Inspera Integrity Browser both **Camera** and **Screen Recording**, then Retry in the app. (ARM support itself is per §10 above — Intel/AMD only for Fall 2027.)
+
+### Demo PIN provenance
+
+- Older MBZUAI instruction copies (2023 circulation) printed a reusable demo PIN, `rz9409`. The Fall 2027 guide (§10) instead emails login/exam/demo PINs after scheduling — **use the PIN in your own email**; do not rely on the old printed one.
