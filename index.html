@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101218"><title>Vector Atlas · Linear algebra fieldbook</title><style>:root{color-scheme:dark;--bg:#101218;--panel:#171a22;--card:#1c2029;--fg:#f0f1f4;--muted:#adb3c3;--line:#333847;--acc:#c7baff;--lime:#c4ee92;--code:#12151d;--tint:#262538;--hero:#1a1c29;--ink:#151820;font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}body.light{color-scheme:light;--bg:#faf9f5;--panel:#eeeee8;--card:#fff;--fg:#20232b;--muted:#515762;--line:#d2d4ce;--acc:#6040a7;--lime:#405f19;--code:#eeefed;--tint:#ece8f6;--hero:#f1edf9;--ink:#fff}a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:.36rem .72rem}button:hover{border-color:var(--acc)}:focus-visible{outline:2px solid var(--lime);outline-offset:3px}header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1rem;justify-content:space-between;height:60px;background:var(--bg);border-bottom:1px solid var(--line);padding:0 clamp(16px,4vw,72px)}header>div{display:flex;align-items:center;gap:8px}.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:750;letter-spacing:-.03em}.logo{font:800 28px/1 monospace;color:#182014;background:#c4ee92;text-align:center;border-radius:8px;width:33px;height:33px}.edition,.eyebrow,.shelf em,label,small,figcaption,.chapterlink span,footer span{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.075em}.edition{color:var(--muted)}#menu{display:none}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1510px;margin:auto}.skip{position:fixed;left:-300px;z-index:20}.skip:focus{left:8px;top:5px;background:var(--panel);padding:8px}aside{position:sticky;top:60px;align-self:start;height:calc(100dvh - 60px);overflow:auto;padding:24px 16px;border-right:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}.overview{display:block;color:var(--fg);font-weight:650;margin:0 4px 22px}label,nav h3{display:block;color:var(--muted);margin:18px 4px 6px}input{width:100%;padding:9px 10px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;font-size:13px}#results{color:var(--muted);font-size:12px}nav h3{color:var(--acc);font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;margin-top:22px}.chapterlink{display:flex;gap:8px;align-items:baseline;padding:5px 6px;font-size:13px;line-height:1.45;color:var(--muted);border-radius:5px}.chapterlink span{font-size:10px}.chapterlink:hover,.chapterlink.active{background:var(--tint);color:var(--fg);text-decoration:none}.chapterlink.done:after{content:'✓';color:var(--lime);margin-left:auto}footer{margin:20px 0 0;border-top:1px solid var(--line);padding:16px 4px;color:var(--muted)}progress{display:block;width:100%;height:6px;margin:8px 0;accent-color:var(--lime)}footer small{font:12px/1.5 system-ui;letter-spacing:0}main{min-width:0;padding:clamp(20px,3.6vw,60px);outline:0}.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:16px;padding:clamp(24px,4vw,60px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(115deg,var(--panel),var(--hero))}.eyebrow{color:var(--acc);font-size:10px}.eyebrow i{display:inline-block;width:6px;height:6px;background:var(--lime);border-radius:50%;margin-right:5px}.hero h1{font:500 clamp(56px,6.5vw,102px)/.95 Georgia,serif;letter-spacing:-.065em;margin:18px 0}.hero h1 em{color:var(--acc);font-weight:400}.hero p,.route p,.tile p,.dek,.about p{color:var(--muted)}.hero p{max-width:38ch}.primary{display:inline-block;color:var(--ink);background:var(--lime);padding:9px 15px;border-radius:7px;margin-top:6px;font-weight:650;font-size:14px}figure{margin:0;text-align:center}figure svg{width:100%;height:auto;max-width:360px}figcaption{color:var(--muted);font-size:9px}.statline{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding:15px 3px}.statline b{color:var(--fg)}.statline span{opacity:.4}.route,.about,.outline{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px 24px}.route{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0}.route small,.tile b{color:var(--lime)}.route h2,.route p{margin:0}.route h2,.shelf h2,.about h2{font:500 26px/1.25 Georgia,serif}.route a{white-space:nowrap;font-size:14px}.shelf{margin:36px 0}.shelf em{color:var(--acc);font-style:normal;vertical-align:middle;margin-right:6px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.tile{display:block;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 28px 16px 16px;color:var(--fg)}.tile:hover{border-color:var(--acc);text-decoration:none;background:var(--card)}.tile small{color:var(--muted);font-size:9px}.tile strong{display:block;margin:5px 0}.tile p{font-size:13px;margin:0;line-height:1.5}.tile b{position:absolute;right:12px;top:10px}.page{max-width:840px;margin:0 auto}.page h1{font:500 clamp(40px,5vw,64px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:12px 0}.dek{font-size:18px;margin:.5em 0 1em}.mark{font-size:13px;color:var(--lime)}.outline{margin:16px 0}.outline a{display:block;margin:6px 0;font-size:14px}.prose{margin-top:28px;overflow-wrap:break-word}.prose h3{font:550 25px/1.3 Georgia,serif;letter-spacing:-.025em;border-top:1px solid var(--line);padding-top:22px;margin:32px 0 12px;scroll-margin-top:76px}.prose p,.prose li{max-width:80ch}.prose li{margin:.45em 0}.prose pre,.prose blockquote,.prose details{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin:17px 0}.prose pre{overflow:auto;white-space:pre;line-height:1.65;font-size:14px;border-left:3px solid var(--acc)}code{font-family:ui-monospace,Consolas,monospace;color:var(--acc);font-size:.93em;background:var(--code);border-radius:3px;padding:.1em .2em}pre code{background:none;color:var(--fg);padding:0}.tablewrap{overflow:auto}.prose table{border-collapse:collapse;min-width:70%;font-size:14px}.prose th,.prose td{text-align:left;vertical-align:top;padding:10px;border:1px solid var(--line)}.prose th{background:var(--tint);color:var(--acc)}.prose tr:nth-child(even){background:var(--panel)}summary{cursor:pointer;color:var(--acc);font-weight:650}math{color:var(--fg)}math[display=block]{overflow:auto;max-width:100%;padding:12px 0;font-size:1.12em}.pager{border-top:1px solid var(--line);display:flex;justify-content:space-between;padding:20px 0;margin-top:28px}.about{font-size:14px}.about h2{margin:0}.viz{margin:18px 0;padding:16px;background:var(--hero);border:1px solid var(--line);border-radius:12px}.viz svg{max-width:420px;background:#171b26;border-radius:8px}.viz figcaption{font:14px/1.5 system-ui;letter-spacing:0;margin-top:6px}.prose hr{border:0;border-top:1px solid var(--line)}[hidden]{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:18px}#menu{display:block}aside{display:none;background:var(--bg);position:fixed;left:0;width:min(86vw,310px);z-index:4;box-shadow:16px 0 40px #0005}body.menu aside{display:block}.edition{display:none}.page{padding:12px 3px}}@media(max-width:550px){.hero{grid-template-columns:1fr}.hero figure{max-width:210px;justify-self:end;margin-top:-4px}.hero{gap:10px}.statline{font-size:11px;gap:5px}.route{align-items:flex-start;flex-direction:column}.tiles{grid-template-columns:1fr 1fr}.tile{padding:12px}.tile p{font-size:12px}.prose pre{font-size:12px}.prose th,.prose td{padding:6px}.shelf h2{font-size:23px}}
-</style></head><body><a class="skip" href="#main">Skip navigation</a><header><div><button id="menu" aria-label="Open lesson navigation" aria-expanded="false">☰</button><a class="brand" href="#library"><span class="logo">∿</span> Vector Atlas</a></div><span class="edition">FIELDNOTES &nbsp;/&nbsp; ML SERIES</span><button id="theme" aria-label="Switch color theme">◐ &nbsp; Theme</button></header><div class="layout"><aside id="side"><a class="overview" href="#library">◈ &nbsp; Library overview</a><label for="search">FIND A LESSON</label><input id="search" placeholder="Search topics or examples…" type="search" autocomplete="off"><div id="results" aria-live="polite"></div><nav id="nav" aria-label="Chapters"><h3>01 / Foundations</h3><a class="chapterlink" href="#chapter-0" data-id="0"><span>01</span>Notation &amp; shapes</a><a class="chapterlink" href="#chapter-1" data-id="1"><span>02</span>Vectors &amp; angles</a><a class="chapterlink" href="#chapter-2" data-id="2"><span>03</span>Matrix multiplication</a><a class="chapterlink" href="#chapter-3" data-id="3"><span>04</span>Solving linear systems</a><a class="chapterlink" href="#chapter-4" data-id="4"><span>05</span>Determinants</a><a class="chapterlink" href="#chapter-5" data-id="5"><span>06</span>Matrix inverses</a><a class="chapterlink" href="#chapter-6" data-id="6"><span>07</span>The four subspaces</a><h3>02 / Spectral geometry</h3><a class="chapterlink" href="#chapter-7" data-id="7"><span>08</span>Projection &amp; least squares</a><a class="chapterlink" href="#chapter-8" data-id="8"><span>09</span>Eigenvalues &amp; eigenvectors</a><a class="chapterlink" href="#chapter-9" data-id="9"><span>10</span>Diagonalization &amp; powers</a><a class="chapterlink" href="#chapter-10" data-id="10"><span>11</span>Special matrices</a><a class="chapterlink" href="#chapter-11" data-id="11"><span>12</span>Singular value decomposition</a><a class="chapterlink" href="#chapter-12" data-id="12"><span>13</span>Theorem lab</a><h3>03 / ML applications</h3><a class="chapterlink" href="#chapter-17" data-id="17"><span>14</span>Changing the basis</a><a class="chapterlink" href="#chapter-18" data-id="18"><span>15</span>Gram–Schmidt &amp; QR</a><a class="chapterlink" href="#chapter-19" data-id="19"><span>16</span>Pseudoinverses &amp; ridge</a><a class="chapterlink" href="#chapter-20" data-id="20"><span>17</span>PCA from raw data</a><a class="chapterlink" href="#chapter-21" data-id="21"><span>18</span>Gradients &amp; curvature</a><h3>04 / Practice & review</h3><a class="chapterlink" href="#chapter-13" data-id="13"><span>19</span>Foundation quiz</a><a class="chapterlink" href="#chapter-14" data-id="14"><span>20</span>Foundation answer key</a><a class="chapterlink" href="#chapter-22" data-id="22"><span>21</span>Mixed exam drills</a><a class="chapterlink" href="#chapter-15" data-id="15"><span>22</span>Reference sheet</a><a class="chapterlink" href="#chapter-23" data-id="23"><span>23</span>Last-minute formula card</a><a class="chapterlink" href="#chapter-16" data-id="16"><span>24</span>Study routes</a></nav><footer><span id="count">0 of 24 studied</span><progress id="progress" max="24" value="0"></progress><small>Progress saved on this device when available.</small></footer></aside><main id="main" tabindex="-1"><section id="library"><div class="hero"><div><div class="eyebrow"><i></i> THE STUDY COLLECTION &nbsp; / &nbsp; VOL. 01</div><h1>Linear<br><em>algebra.</em></h1><p>A visual fieldbook from your first vector to the geometry of machine learning.</p><a class="primary" href="#chapter-0">Start reading &nbsp; →</a></div><figure><svg viewBox="0 0 280 180" role="img" aria-label="A unit square becomes a parallelogram under a linear transformation"><defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="280" height="180" rx="14" fill="url(#grid)"/><g transform="translate(46 142) scale(1 -1)"><path d="M-30 0H210M0 -22V126" stroke="#626782"/><rect x="0" y="0" width="42" height="42" fill="none" stroke="#d1d8ea" stroke-dasharray="4 4"/><path d="M0 0L94 18L134 100L40 82Z" fill="#a197ff" fill-opacity=".2" stroke="#b3a7ff" stroke-width="2"/><path d="M0 0L94 18M0 0L40 82" stroke="#bcf78d" stroke-width="3"/><g fill="#c3ff97"><circle r="4"/><circle cx="94" cy="18" r="4"/><circle cx="40" cy="82" r="4"/></g></g><text x="155" y="130" fill="#caf49d" font-size="12">Ae₁</text><text x="61" y="52" fill="#caf49d" font-size="12">Ae₂</text></svg><figcaption>FIG. 01 &nbsp; / &nbsp; A linear map in the plane</figcaption></figure></div><div class="statline"><b>24</b> lessons <span> / </span><b>36</b> practice questions <span> / </span><b>4</b> collections</div><div class="route"><div><small>EXAM TODAY?</small><h2>Take the short route.</h2><p>Rank & nullity → eigenvalues → PCA → mixed drills.</p></div><a href="#chapter-6">Start with rank ↗</a></div><section class="shelf"><h2><em>01</em> Foundations</h2><div class="tiles"><a class="tile" href="#chapter-0"><small>LESSON 01</small><strong>Notation &amp; shapes</strong><p>Learn to read the dimensions before you touch the numbers.</p><b>↗</b></a><a class="tile" href="#chapter-1"><small>LESSON 02</small><strong>Vectors &amp; angles</strong><p>Measure length, direction and similarity.</p><b>↗</b></a><a class="tile" href="#chapter-2"><small>LESSON 03</small><strong>Matrix multiplication</strong><p>Read a product as both arithmetic and composition.</p><b>↗</b></a><a class="tile" href="#chapter-3"><small>LESSON 04</small><strong>Solving linear systems</strong><p>Eliminate variables; distinguish one, none and infinitely many solutions.</p><b>↗</b></a><a class="tile" href="#chapter-4"><small>LESSON 05</small><strong>Determinants</strong><p>Measure area change and detect a collapsed direction.</p><b>↗</b></a><a class="tile" href="#chapter-5"><small>LESSON 06</small><strong>Matrix inverses</strong><p>Undo a map by formula or by row reduction.</p><b>↗</b></a><a class="tile" href="#chapter-6"><small>LESSON 07</small><strong>The four subspaces</strong><p>Track the directions a matrix keeps and the ones it loses.</p><b>↗</b></a></div></section><section class="shelf"><h2><em>02</em> Spectral geometry</h2><div class="tiles"><a class="tile" href="#chapter-7"><small>LESSON 08</small><strong>Projection &amp; least squares</strong><p>Find the closest reachable prediction.</p><b>↗</b></a><a class="tile" href="#chapter-8"><small>LESSON 09</small><strong>Eigenvalues &amp; eigenvectors</strong><p>Look for the lines a transformation preserves.</p><b>↗</b></a><a class="tile" href="#chapter-9"><small>LESSON 10</small><strong>Diagonalization &amp; powers</strong><p>Change coordinates to turn powers into scalar arithmetic.</p><b>↗</b></a><a class="tile" href="#chapter-10"><small>LESSON 11</small><strong>Special matrices</strong><p>Recognize the structure before computing.</p><b>↗</b></a><a class="tile" href="#chapter-11"><small>LESSON 12</small><strong>Singular value decomposition</strong><p>Separate a map into input axes, stretches and output axes.</p><b>↗</b></a><a class="tile" href="#chapter-12"><small>LESSON 13</small><strong>Theorem lab</strong><p>Test a theorem against an example before trusting a shortcut.</p><b>↗</b></a></div></section><section class="shelf"><h2><em>03</em> ML applications</h2><div class="tiles"><a class="tile" href="#chapter-17"><small>LESSON 14</small><strong>Changing the basis</strong><p>One vector, two coordinate systems.</p><b>↗</b></a><a class="tile" href="#chapter-18"><small>LESSON 15</small><strong>Gram–Schmidt &amp; QR</strong><p>Build orthonormal axes and fit a model stably.</p><b>↗</b></a><a class="tile" href="#chapter-19"><small>LESSON 16</small><strong>Pseudoinverses &amp; ridge</strong><p>See what an inverse misses when data are noisy or redundant.</p><b>↗</b></a><a class="tile" href="#chapter-20"><small>LESSON 17</small><strong>PCA from raw data</strong><p>Center, project and reconstruct three observations by hand.</p><b>↗</b></a><a class="tile" href="#chapter-21"><small>LESSON 18</small><strong>Gradients &amp; curvature</strong><p>Turn prediction errors into a gradient update.</p><b>↗</b></a></div></section><section class="shelf"><h2><em>04</em> Practice & review</h2><div class="tiles"><a class="tile" href="#chapter-13"><small>LESSON 19</small><strong>Foundation quiz</strong><p>Twenty original multiple-choice questions.</p><b>↗</b></a><a class="tile" href="#chapter-14"><small>LESSON 20</small><strong>Foundation answer key</strong><p>Check your method, not just your choice.</p><b>↗</b></a><a class="tile" href="#chapter-22"><small>LESSON 21</small><strong>Mixed exam drills</strong><p>Sixteen questions with worked solutions in three rounds.</p><b>↗</b></a><a class="tile" href="#chapter-15"><small>LESSON 22</small><strong>Reference sheet</strong><p>The original compact identity bank.</p><b>↗</b></a><a class="tile" href="#chapter-23"><small>LESSON 23</small><strong>Last-minute formula card</strong><p>Choose a formula by the question it answers.</p><b>↗</b></a><a class="tile" href="#chapter-16"><small>LESSON 24</small><strong>Study routes</strong><p>Choose a realistic revision session.</p><b>↗</b></a></div></section><section class="about"><h2>About this fieldbook</h2><p>The detailed original reference is preserved, with additional worked lessons and a separate mixed practice set. Section references (§) inside the text refer to the numbered reference sections shown in each lesson. The university lists linear algebra and dimensionality reduction; examples and extensions here are study material, not a promise of what appears on the exam.</p><a href="https://mbzuai.ac.ae/academics/phd-programs/phd-in-ai-machine-learning">Official program syllabus ↗</a> · <a href="https://github.com/Sid2690/revise">Source repository ↗</a></section></section><article class="page" id="chapter-0" hidden><div class="eyebrow">Foundations &nbsp; / &nbsp; LESSON 01 &nbsp; · &nbsp; Reference §0</div><h1>Notation &amp; shapes</h1><p class="dek">Learn to read the dimensions before you touch the numbers.</p><button class="mark" data-id="0">○ Mark studied</button><div class="prose"><p>A <strong>scalar</strong> is one number: <code>2</code>, <code>-3.5</code>, <code>λ</code>.</p>
+.secondary{display:inline-block;margin:.5rem 0 .5rem .7rem;font-weight:650}.prose [id]{scroll-margin-top:80px}.prose a{overflow-wrap:anywhere}#chapter-31 .prose p:has(>strong:first-child){border-top:1px solid var(--line);padding-top:1em}#chapter-31 .prose ul{background:var(--panel);padding:12px 16px 12px 38px;border-radius:8px}</style></head><body><a class="skip" href="#main">Skip navigation</a><header><div><button id="menu" aria-label="Open lesson navigation" aria-expanded="false">☰</button><a class="brand" href="#library"><span class="logo">∿</span> Vector Atlas</a></div><span class="edition">FIELDNOTES &nbsp;/&nbsp; ML SERIES</span><button id="theme" aria-label="Switch color theme">◐ &nbsp; Theme</button></header><div class="layout"><aside id="side"><a class="overview" href="#library">◈ &nbsp; Library overview</a><label for="search">FIND A LESSON</label><input id="search" placeholder="Search topics or examples…" type="search" autocomplete="off"><div id="results" aria-live="polite"></div><nav id="nav" aria-label="Chapters"><h3>Screening guide / Fall 2027</h3><a class="chapterlink" data-id="24" href="#chapter-24"><span>G00</span>Before you start</a><a class="chapterlink" data-id="25" href="#chapter-25"><span>G01</span>Exam format at a glance</a><a class="chapterlink" data-id="26" href="#chapter-26"><span>G02</span>Application fee &amp; admissions email</a><a class="chapterlink" data-id="27" href="#chapter-27"><span>G03</span>Official PhD ML syllabus</a><a class="chapterlink" data-id="28" href="#chapter-28"><span>G04</span>What applicants reported</a><a class="chapterlink" data-id="29" href="#chapter-29"><span>G05</span>Official sample questions, worked</a><a class="chapterlink" data-id="30" href="#chapter-30"><span>G06</span>Topic-by-topic review</a><a class="chapterlink" data-id="31" href="#chapter-31"><span>G07</span>Timed mock &amp; top-up set</a><a class="chapterlink" data-id="32" href="#chapter-32"><span>G08</span>Worked answer keys</a><a class="chapterlink" data-id="33" href="#chapter-33"><span>G09</span>Exam pacing</a><a class="chapterlink" data-id="34" href="#chapter-34"><span>G10</span>Computer &amp; room setup</a><a class="chapterlink" data-id="35" href="#chapter-35"><span>G11</span>Study plans &amp; resources</a><a class="chapterlink" data-id="36" href="#chapter-36"><span>G12</span>After the exam</a><a class="chapterlink" data-id="37" href="#chapter-37"><span>G13</span>Sources &amp; evidence</a><a class="chapterlink" data-id="38" href="#chapter-38"><span>G14</span>Additional research notes</a><h3>01 / Foundations</h3><a class="chapterlink" href="#chapter-0" data-id="0"><span>01</span>Notation &amp; shapes</a><a class="chapterlink" href="#chapter-1" data-id="1"><span>02</span>Vectors &amp; angles</a><a class="chapterlink" href="#chapter-2" data-id="2"><span>03</span>Matrix multiplication</a><a class="chapterlink" href="#chapter-3" data-id="3"><span>04</span>Solving linear systems</a><a class="chapterlink" href="#chapter-4" data-id="4"><span>05</span>Determinants</a><a class="chapterlink" href="#chapter-5" data-id="5"><span>06</span>Matrix inverses</a><a class="chapterlink" href="#chapter-6" data-id="6"><span>07</span>The four subspaces</a><h3>02 / Spectral geometry</h3><a class="chapterlink" href="#chapter-7" data-id="7"><span>08</span>Projection &amp; least squares</a><a class="chapterlink" href="#chapter-8" data-id="8"><span>09</span>Eigenvalues &amp; eigenvectors</a><a class="chapterlink" href="#chapter-9" data-id="9"><span>10</span>Diagonalization &amp; powers</a><a class="chapterlink" href="#chapter-10" data-id="10"><span>11</span>Special matrices</a><a class="chapterlink" href="#chapter-11" data-id="11"><span>12</span>Singular value decomposition</a><a class="chapterlink" href="#chapter-12" data-id="12"><span>13</span>Theorem lab</a><h3>03 / ML applications</h3><a class="chapterlink" href="#chapter-17" data-id="17"><span>14</span>Changing the basis</a><a class="chapterlink" href="#chapter-18" data-id="18"><span>15</span>Gram–Schmidt &amp; QR</a><a class="chapterlink" href="#chapter-19" data-id="19"><span>16</span>Pseudoinverses &amp; ridge</a><a class="chapterlink" href="#chapter-20" data-id="20"><span>17</span>PCA from raw data</a><a class="chapterlink" href="#chapter-21" data-id="21"><span>18</span>Gradients &amp; curvature</a><h3>04 / Practice & review</h3><a class="chapterlink" href="#chapter-13" data-id="13"><span>19</span>Foundation quiz</a><a class="chapterlink" href="#chapter-14" data-id="14"><span>20</span>Foundation answer key</a><a class="chapterlink" href="#chapter-22" data-id="22"><span>21</span>Mixed exam drills</a><a class="chapterlink" href="#chapter-15" data-id="15"><span>22</span>Reference sheet</a><a class="chapterlink" href="#chapter-23" data-id="23"><span>23</span>Last-minute formula card</a><a class="chapterlink" href="#chapter-16" data-id="16"><span>24</span>Study routes</a></nav><footer><span id="count">0 of 39 studied</span><progress id="progress" max="39" value="0"></progress><small>Progress saved on this device when available.</small></footer></aside><main id="main" tabindex="-1"><section id="library"><div class="hero"><div><div class="eyebrow"><i></i> THE STUDY COLLECTION &nbsp; / &nbsp; VOL. 01</div><h1>Screening<br><em>fieldbook.</em></h1><p>A PhD Machine Learning exam guide and a complete linear algebra workbook in one reader.</p><a class="primary" href="#chapter-24">Open screening guide →</a> <a class="secondary" href="#chapter-0">Linear algebra →</a></div><figure><svg viewBox="0 0 280 180" role="img" aria-label="A unit square becomes a parallelogram under a linear transformation"><defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="280" height="180" rx="14" fill="url(#grid)"/><g transform="translate(46 142) scale(1 -1)"><path d="M-30 0H210M0 -22V126" stroke="#626782"/><rect x="0" y="0" width="42" height="42" fill="none" stroke="#d1d8ea" stroke-dasharray="4 4"/><path d="M0 0L94 18L134 100L40 82Z" fill="#a197ff" fill-opacity=".2" stroke="#b3a7ff" stroke-width="2"/><path d="M0 0L94 18M0 0L40 82" stroke="#bcf78d" stroke-width="3"/><g fill="#c3ff97"><circle r="4"/><circle cx="94" cy="18" r="4"/><circle cx="40" cy="82" r="4"/></g></g><text x="155" y="130" fill="#caf49d" font-size="12">Ae₁</text><text x="61" y="52" fill="#caf49d" font-size="12">Ae₂</text></svg><figcaption>FIG. 01 &nbsp; / &nbsp; A linear map in the plane</figcaption></figure></div><div class="statline"><b>15</b> guide sections <span>/</span><b>24</b> algebra lessons</div><div class="route"><div><small>EXAM PRACTICE</small><h2>Try the screening mock.</h2><p>40 questions across ML, math and programming, plus 15 top-up questions.</p></div><a href="#chapter-31">Open mock ↗</a></div><section class="shelf" id="screening-directory"><h2><em>GUIDE</em> PhD ML screening exam</h2><p>Choose a section. The mock and its answer key are separate so you can practise without spoilers.</p><div class="tiles"><a class="tile" href="#chapter-24"><small>SCREENING / 00</small><strong>Before you start</strong><b>↗</b></a><a class="tile" href="#chapter-25"><small>SCREENING / 01</small><strong>Exam format at a glance</strong><b>↗</b></a><a class="tile" href="#chapter-26"><small>SCREENING / 02</small><strong>Application fee &amp; admissions email</strong><b>↗</b></a><a class="tile" href="#chapter-27"><small>SCREENING / 03</small><strong>Official PhD ML syllabus</strong><b>↗</b></a><a class="tile" href="#chapter-28"><small>SCREENING / 04</small><strong>What applicants reported</strong><b>↗</b></a><a class="tile" href="#chapter-29"><small>SCREENING / 05</small><strong>Official sample questions, worked</strong><b>↗</b></a><a class="tile" href="#chapter-30"><small>SCREENING / 06</small><strong>Topic-by-topic review</strong><b>↗</b></a><a class="tile" href="#chapter-31"><small>SCREENING / 07</small><strong>Timed mock &amp; top-up set</strong><b>↗</b></a><a class="tile" href="#chapter-32"><small>SCREENING / 08</small><strong>Worked answer keys</strong><b>↗</b></a><a class="tile" href="#chapter-33"><small>SCREENING / 09</small><strong>Exam pacing</strong><b>↗</b></a><a class="tile" href="#chapter-34"><small>SCREENING / 10</small><strong>Computer &amp; room setup</strong><b>↗</b></a><a class="tile" href="#chapter-35"><small>SCREENING / 11</small><strong>Study plans &amp; resources</strong><b>↗</b></a><a class="tile" href="#chapter-36"><small>SCREENING / 12</small><strong>After the exam</strong><b>↗</b></a><a class="tile" href="#chapter-37"><small>SCREENING / 13</small><strong>Sources &amp; evidence</strong><b>↗</b></a><a class="tile" href="#chapter-38"><small>SCREENING / 14</small><strong>Additional research notes</strong><b>↗</b></a></div></section><div class="route"><div><small>EXAM TODAY?</small><h2>Take the short route.</h2><p>Rank & nullity → eigenvalues → PCA → mixed drills.</p></div><a href="#chapter-6">Start with rank ↗</a></div><section class="shelf"><h2><em>01</em> Foundations</h2><div class="tiles"><a class="tile" href="#chapter-0"><small>LESSON 01</small><strong>Notation &amp; shapes</strong><p>Learn to read the dimensions before you touch the numbers.</p><b>↗</b></a><a class="tile" href="#chapter-1"><small>LESSON 02</small><strong>Vectors &amp; angles</strong><p>Measure length, direction and similarity.</p><b>↗</b></a><a class="tile" href="#chapter-2"><small>LESSON 03</small><strong>Matrix multiplication</strong><p>Read a product as both arithmetic and composition.</p><b>↗</b></a><a class="tile" href="#chapter-3"><small>LESSON 04</small><strong>Solving linear systems</strong><p>Eliminate variables; distinguish one, none and infinitely many solutions.</p><b>↗</b></a><a class="tile" href="#chapter-4"><small>LESSON 05</small><strong>Determinants</strong><p>Measure area change and detect a collapsed direction.</p><b>↗</b></a><a class="tile" href="#chapter-5"><small>LESSON 06</small><strong>Matrix inverses</strong><p>Undo a map by formula or by row reduction.</p><b>↗</b></a><a class="tile" href="#chapter-6"><small>LESSON 07</small><strong>The four subspaces</strong><p>Track the directions a matrix keeps and the ones it loses.</p><b>↗</b></a></div></section><section class="shelf"><h2><em>02</em> Spectral geometry</h2><div class="tiles"><a class="tile" href="#chapter-7"><small>LESSON 08</small><strong>Projection &amp; least squares</strong><p>Find the closest reachable prediction.</p><b>↗</b></a><a class="tile" href="#chapter-8"><small>LESSON 09</small><strong>Eigenvalues &amp; eigenvectors</strong><p>Look for the lines a transformation preserves.</p><b>↗</b></a><a class="tile" href="#chapter-9"><small>LESSON 10</small><strong>Diagonalization &amp; powers</strong><p>Change coordinates to turn powers into scalar arithmetic.</p><b>↗</b></a><a class="tile" href="#chapter-10"><small>LESSON 11</small><strong>Special matrices</strong><p>Recognize the structure before computing.</p><b>↗</b></a><a class="tile" href="#chapter-11"><small>LESSON 12</small><strong>Singular value decomposition</strong><p>Separate a map into input axes, stretches and output axes.</p><b>↗</b></a><a class="tile" href="#chapter-12"><small>LESSON 13</small><strong>Theorem lab</strong><p>Test a theorem against an example before trusting a shortcut.</p><b>↗</b></a></div></section><section class="shelf"><h2><em>03</em> ML applications</h2><div class="tiles"><a class="tile" href="#chapter-17"><small>LESSON 14</small><strong>Changing the basis</strong><p>One vector, two coordinate systems.</p><b>↗</b></a><a class="tile" href="#chapter-18"><small>LESSON 15</small><strong>Gram–Schmidt &amp; QR</strong><p>Build orthonormal axes and fit a model stably.</p><b>↗</b></a><a class="tile" href="#chapter-19"><small>LESSON 16</small><strong>Pseudoinverses &amp; ridge</strong><p>See what an inverse misses when data are noisy or redundant.</p><b>↗</b></a><a class="tile" href="#chapter-20"><small>LESSON 17</small><strong>PCA from raw data</strong><p>Center, project and reconstruct three observations by hand.</p><b>↗</b></a><a class="tile" href="#chapter-21"><small>LESSON 18</small><strong>Gradients &amp; curvature</strong><p>Turn prediction errors into a gradient update.</p><b>↗</b></a></div></section><section class="shelf"><h2><em>04</em> Practice & review</h2><div class="tiles"><a class="tile" href="#chapter-13"><small>LESSON 19</small><strong>Foundation quiz</strong><p>Twenty original multiple-choice questions.</p><b>↗</b></a><a class="tile" href="#chapter-14"><small>LESSON 20</small><strong>Foundation answer key</strong><p>Check your method, not just your choice.</p><b>↗</b></a><a class="tile" href="#chapter-22"><small>LESSON 21</small><strong>Mixed exam drills</strong><p>Sixteen questions with worked solutions in three rounds.</p><b>↗</b></a><a class="tile" href="#chapter-15"><small>LESSON 22</small><strong>Reference sheet</strong><p>The original compact identity bank.</p><b>↗</b></a><a class="tile" href="#chapter-23"><small>LESSON 23</small><strong>Last-minute formula card</strong><p>Choose a formula by the question it answers.</p><b>↗</b></a><a class="tile" href="#chapter-16"><small>LESSON 24</small><strong>Study routes</strong><p>Choose a realistic revision session.</p><b>↗</b></a></div></section><section class="about"><h2>About this fieldbook</h2><p>The detailed original reference is preserved, with additional worked lessons and a separate mixed practice set. Section references (§) inside the text refer to the numbered reference sections shown in each lesson. The university lists linear algebra and dimensionality reduction; examples and extensions here are study material, not a promise of what appears on the exam.</p><a href="https://mbzuai.ac.ae/academics/phd-programs/phd-in-ai-machine-learning">Official program syllabus ↗</a> · <a href="https://github.com/Sid2690/revise">Source repository ↗</a></section></section><article class="page" id="chapter-0" hidden><div class="eyebrow">Foundations &nbsp; / &nbsp; LESSON 01 &nbsp; · &nbsp; Reference §0</div><h1>Notation &amp; shapes</h1><p class="dek">Learn to read the dimensions before you touch the numbers.</p><button class="mark" data-id="0">○ Mark studied</button><div class="prose"><p>A <strong>scalar</strong> is one number: <code>2</code>, <code>-3.5</code>, <code>λ</code>.</p>
 <ul>
 <li>A <strong>vector</strong> is an ordered list, written as a column unless stated:
 <code>u = (1, 2, 3)</code> means the column with entries 1, 2, 3. It lives in ℝ³ (&quot;3 dimensions&quot;).</li>
@@ -968,11 +968,1625 @@ Positive definite (symmetric) ⇔ all λ&gt;0 ⇔ xᵀAx&gt;0 ∀x≠0.
 §13 miss after re-reading its section.</li>
 <li><strong>A week:</strong> add the Coursera &quot;Mathematics for Machine Learning: Linear Algebra&quot; checklist
 (vectors, matrices, least squares, orthogonality, eigendecomposition, SVD) and the
-40-question mock in the <a href="https://github.com/Sid2690/revise/blob/d1adbf63008bbe5bf55c5ada6d416e884c74ca46/mbzuai_screening_exam_guide.md">companion screening guide</a>, harvesting every LA miss back into
+40-question mock in the <a href="#chapter-24">companion screening guide</a>, harvesting every LA miss back into
 the matching section above.</li>
 </ul>
 <p><em>Original study notes written for MBZUAI PhD ML screening preparation. Examples are the
 author's own (except the standard textbook identities in §15); they are practice material,
 not leaked exam questions.</em></p>
-</div><div class="pager"><a href="#chapter-23">← Previous</a><a href="#library">Library →</a></div></article></main></div><script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]; const storage={get(k){try{return localStorage.getItem('atlas-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('atlas-'+k,v)}catch{}}};let checked=new Set;try{checked=new Set(JSON.parse(storage.get('studied')||'[]'))}catch{};document.body.classList.toggle('light',storage.get('theme')==='light');$('#theme').onclick=()=>{document.body.classList.toggle('light');storage.set('theme',document.body.classList.contains('light')?'light':'dark')};function menu(open){document.body.classList.toggle('menu',open);$('#menu').setAttribute('aria-expanded',String(open))}$('#menu').onclick=()=>menu(!document.body.classList.contains('menu'));document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});function update(){for(let a of $$('.chapterlink'))a.classList.toggle('done',checked.has(a.dataset.id));for(let b of $$('.mark')){let v=checked.has(b.dataset.id);b.textContent=v?'✓ Studied':'○ Mark studied';b.setAttribute('aria-pressed',String(v))}$('#count').textContent=checked.size+' of 24 studied';$('#progress').value=checked.size}for(let b of $$('.mark'))b.onclick=()=>{let k=b.dataset.id;checked.has(k)?checked.delete(k):checked.add(k);storage.set('studied',JSON.stringify([...checked]));update()};update();let links=$$('.chapterlink'),pages=$$('.page'),index=pages.map(p=>p.textContent.toLowerCase());$('#search').oninput=e=>{let q=e.target.value.trim().toLowerCase(),n=0;for(let a of links){let p=$('#chapter-'+a.dataset.id),ok=!q||index[pages.indexOf(p)].includes(q);a.hidden=!ok;if(ok)n++}for(let h of $$('#nav h3')){let a=h.nextElementSibling,any=false;while(a&&a.tagName==='A'){if(!a.hidden)any=true;a=a.nextElementSibling}h.hidden=!any}$('#results').textContent=q?(n?n+' matching lessons':'No matches. Try “rank” or “projection”.'):''};function route(){let hash=location.hash.slice(1),target=document.getElementById(hash),p=target?.closest('.page');for(let page of pages)page.hidden=page!==p;$('#library').hidden=!!p;for(let a of links){let on=a.getAttribute('href')==='#'+p?.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}menu(false);document.title=(p?p.querySelector('h1').textContent+' · ':'')+'Vector Atlas';if(target&&target!==p&&p){requestAnimationFrame(()=>target.scrollIntoView())}else window.scrollTo(0,0)}window.addEventListener('hashchange',route);$('#side').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});route();
+</div><div class="pager"><a href="#chapter-23">← Previous</a><a href="#library">Library →</a></div></article><article class="page" id="chapter-24" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 00</div><h1>Before you start</h1><button class="mark" data-id="24">○ Mark studied</button><div class="prose"><p>Research date: 23 December 2026, updated after a second search of GitHub, Reddit and MBZUAI's own files. Codes such as <a href="#src-O1">[O1]</a> point to the source list in section 13.</p>
+<p><strong>How to read this</strong></p>
+<ul>
+<li><strong>Official</strong> means MBZUAI wrote it.</li>
+<li><strong>Reported</strong> means an applicant posted it online. I could not verify these posts.</li>
+<li><strong>My practice</strong> means I wrote the question. These are not leaked exam questions.</li>
+</ul>
+<p>MBZUAI says exam details and questions are confidential and must not be shared, and that breaches can affect your admission <a href="#src-O9">[O9]</a>. Some public posts quote questions closely. I give only their topics here. Please don't post questions after your exam.</p>
+<hr/>
+<p>I have now read MBZUAI's official <strong>Fall 2027 Screening Exam Guide</strong> in full <a href="#src-O9">[O9]</a>. It is stricter than the older guides.</p>
+<ol>
+<li><strong>Your deadline.</strong> You must finish the exam within <strong>10 calendar days of submitting your application</strong>. If you submitted on the last day, 15 December, day 10 is <strong>25 December</strong>. Find your exact window in your scheduling email. If the portal still shows a <strong>Schedule Exam</strong> button, you have not booked yet.</li>
+<li><strong>Your computer.</strong> ARM processors are <strong>not supported</strong>. That rules out Apple M-series Macs and Snapdragon Windows laptops. Touchscreens and external mice are also not allowed.</li>
+<li><strong>Your finishing time.</strong> You get a 24-hour window in UAE time, and you must finish <strong>at least 2 hours before it ends</strong>. India is 1 hour 30 minutes ahead of the UAE. If your window ends at midnight UAE time, finish by <strong>11:30 pm India time</strong>.</li>
+</ol>
+</div><div class="pager"><a href="#library">← Previous</a><a href="#chapter-25">Next →</a></div></article><article class="page" id="chapter-25" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 01</div><h1>Exam format at a glance</h1><button class="mark" data-id="25">○ Mark studied</button><div class="prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is it?</td>
+<td>An online knowledge test on maths, programming and machine learning. No person interviews you.</td>
+<td>Official <a href="#src-O1">[O1]</a><a href="#src-O2">[O2]</a></td>
+</tr>
+<tr>
+<td>Is it mandatory?</td>
+<td>Yes</td>
+<td>Official <a href="#src-O1">[O1]</a></td>
+</tr>
+<tr>
+<td>How long?</td>
+<td>60 minutes, one sitting, one attempt</td>
+<td>Official <a href="#src-O9">[O9]</a></td>
+</tr>
+<tr>
+<td>How many questions?</td>
+<td>Not published. Applicants usually say 40. One says 30.</td>
+<td>Reported <a href="#src-R1">[R1]</a><a href="#src-R3">[R3]</a><a href="#src-R4">[R4]</a><a href="#src-R5">[R5]</a><a href="#src-R7">[R7]</a></td>
+</tr>
+<tr>
+<td>What type?</td>
+<td>Multiple choice. The official samples have 4 options.</td>
+<td>Official samples <a href="#src-O9">[O9]</a>, reported <a href="#src-R2">[R2]</a></td>
+</tr>
+<tr>
+<td>Negative marking?</td>
+<td>None. Answer every question.</td>
+<td>Official <a href="#src-O9">[O9]</a></td>
+</tr>
+<tr>
+<td>Who watches?</td>
+<td>AI proctoring through your webcam and microphone, inside the Inspera app</td>
+<td>Official <a href="#src-O9">[O9]</a></td>
+</tr>
+<tr>
+<td>Pass mark?</td>
+<td>Not published</td>
+<td>-</td>
+</tr>
+<tr>
+<td>What is the 75%?</td>
+<td>The line for waiving the AED 200 fee. It is not described as a pass mark.</td>
+<td>Official <a href="#src-O1">[O1]</a><a href="#src-O2">[O2]</a></td>
+</tr>
+<tr>
+<td>Will I see my score?</td>
+<td>No. The fee email only tells you which side of 75% you are on.</td>
+<td>Official <a href="#src-O9">[O9]</a>, your email</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>If you have 40 equal questions, 75% means 30 correct.</strong> That is my arithmetic. MBZUAI does not publish how it weights questions.</p>
+<p><strong>The most useful fact I found:</strong> a PhD Computer Vision applicant described four blocks of 10 questions: their specialization, machine learning, statistics with derivatives, and programming <a href="#src-R1">[R1]</a>. That is the most detailed PhD report I found. I found no topic breakdown from a PhD Machine Learning applicant.</p>
+</div><div class="pager"><a href="#chapter-24">← Previous</a><a href="#chapter-26">Next →</a></div></article><article class="page" id="chapter-26" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 02</div><h1>Application fee &amp; admissions email</h1><button class="mark" data-id="26">○ Mark studied</button><div class="prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You have not taken the exam</td>
+<td>Take it as scheduled, inside your 24-hour window.</td>
+</tr>
+<tr>
+<td>You took it, but the portal says "Pending Exam"</td>
+<td>Nothing. The email says no action is needed.</td>
+</tr>
+<tr>
+<td>Your score is 75% or more</td>
+<td>The AED 200 fee is waived.</td>
+</tr>
+<tr>
+<td>Your score is below 75%</td>
+<td>You get payment instructions by email. <strong>Pay the fee, because unpaid applications are not reviewed</strong> <a href="#src-O1">[O1]</a>.</td>
+</tr>
+<tr>
+<td>You are waiting for news</td>
+<td>The email promises an update on or before <strong>7 January 2027</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A score below 75% does not by itself mean rejection. The official rule is that you then have to pay for your application to move to review <a href="#src-O1">[O1]</a>. A Master's applicant recently asked on Reddit whether anyone was admitted after scoring below 75% <a href="#src-R1">[R1]</a>. I found no answer to that post.</p>
+<p>At least two applicants who took the exam on 17 and 20 December were also still waiting for a fee or waiver message <a href="#src-R1">[R1]</a>. If you hear nothing by 7 January, email admission@mbzuai.ac.ae with your application number.</p>
+</div><div class="pager"><a href="#chapter-25">← Previous</a><a href="#chapter-27">Next →</a></div></article><article class="page" id="chapter-27" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 03</div><h1>Official PhD ML syllabus</h1><button class="mark" data-id="27">○ Mark studied</button><div class="prose"><p>From the PhD in AI - Machine Learning page <a href="#src-O1">[O1]</a>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Maths</strong></td>
+<td>Calculus, linear algebra, probability, statistics</td>
+</tr>
+<tr>
+<td><strong>Programming</strong></td>
+<td>Control flow, data structures, Python, recursion</td>
+</tr>
+<tr>
+<td><strong>Machine learning</strong></td>
+<td>Classification, convolution, dimensionality reduction, gradient descent, neural networks, optimization, regression, theory, unsupervised learning</td>
+</tr>
+</tbody>
+</table></div>
+<p>An older official prospectus gives more detail for PhD applicants <a href="#src-O5">[O5]</a>:</p>
+<ul>
+<li><strong>Machine learning:</strong> linear regression, decision trees, loss functions, support vector machines, clustering and convolutional networks. It asks for basic knowledge, not mastery.</li>
+<li><strong>Programming:</strong> arrays, stacks, queues, sorting, searching and complexity. Most questions use Python.</li>
+<li><strong>Three code question types:</strong> find the output, find the error, and pick the code that does a given task.</li>
+</ul>
+<p><strong>Courses MBZUAI recommends</strong> <a href="#src-O1">[O1]</a>:</p>
+<ul>
+<li><a href="https://www.coursera.org/learn/python">Getting Started with Python</a></li>
+<li><a href="https://www.coursera.org/learn/python-data">Python Data Structures</a></li>
+<li><a href="https://www.coursera.org/learn/linear-algebra-machine-learning">Mathematics for Machine Learning: Linear Algebra</a></li>
+<li><a href="https://www.coursera.org/learn/introductiontoprobability">An Intuitive Introduction to Probability</a></li>
+</ul>
+<p>These four do not cover calculus or machine learning. For those, the older prospectus recommends <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a> and <a href="https://www.deeplearningbook.org/">Deep Learning</a>, both free online <a href="#src-O5">[O5]</a>.</p>
+</div><div class="pager"><a href="#chapter-26">← Previous</a><a href="#chapter-28">Next →</a></div></article><article class="page" id="chapter-28" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 04</div><h1>What applicants reported</h1><button class="mark" data-id="28">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-4-0">PhD reports</a><a href="#guide-4-1">Master&#x27;s reports</a><a href="#guide-4-2">What repeats most often</a></details><div class="prose"><h3 id="guide-4-0">PhD reports</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>What they said</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PhD Computer Vision, recent post <a href="#src-R1">[R1]</a></td>
+<td>40 questions, medium to hard. Questions 1-10: image processing, photogrammetry and vision. 11-20: machine learning, including ResNet and regularizers. 21-30: Gaussian mixtures, column space, Taylor polynomials, the central limit theorem and derivatives. 31-40: data structures and Python, including pseudocode output, linked lists, recursion and Fibonacci.</td>
+</tr>
+<tr>
+<td>PhD Machine Learning, February 2025 <a href="#src-R6">[R6]</a></td>
+<td>Did not find it easy. No topics given.</td>
+</tr>
+<tr>
+<td>PhD Machine Learning, admitted applicant in the same thread <a href="#src-R6">[R6]</a></td>
+<td>Took it in late December without studying and forgot some concepts. Interview in January. They see the exam as one part of a wider review.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>My inference for you:</strong> expect the vision block to be replaced by more machine learning. The official topic lists support this. The PhD AI page lists a Computer Vision group <a href="#src-O6">[O6]</a>, and your page does not <a href="#src-O1">[O1]</a>.</p>
+<h3 id="guide-4-1">Master's reports</h3>
+<p>These help with the maths and programming parts. Master's applicants may get little or no machine learning.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Programme and date</th>
+<th>Reported content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NLP, December 2026 <a href="#src-R1">[R1]</a></td>
+<td>Could not do about 7 maths questions. Some used terms they had never studied.</td>
+</tr>
+<tr>
+<td>Computer Science, December 2026 <a href="#src-R1">[R1]</a></td>
+<td>Rated the difficulty 60 out of 100</td>
+</tr>
+<tr>
+<td>Applied AI, October 2025 <a href="#src-R3">[R3]</a></td>
+<td>40 questions: 10-12 linear algebra, 3-4 series and patterns, 2-3 time complexity, 4-6 data structures and algorithms, 8-10 code output, 2-4 spot the error</td>
+</tr>
+<tr>
+<td>Computer Science, November 2025 <a href="#src-R2">[R2]</a></td>
+<td>All multiple choice, moderate. Eigenvalues, inverses, basic probability, a word problem on optimization, sorting complexity, recursion, loops, list operations, bitwise logic, and computer science theory</td>
+</tr>
+<tr>
+<td>Applied AI, July 2025 <a href="#src-R4">[R4]</a></td>
+<td>30 questions in three blocks: Python, linked lists, and machine learning (regularization, ReLU, overfitting). No maths.</td>
+</tr>
+<tr>
+<td>Master's, June 2025 <a href="#src-R5">[R5]</a></td>
+<td>40 questions, much harder than the demo. Hard linear algebra, including Hessians.</td>
+</tr>
+<tr>
+<td>Programme not stated, sat it for Fall 2023 and Fall 2025 <a href="#src-R4">[R4]</a></td>
+<td>Both times mostly linear algebra and probability, plus basic OOP and data structures. Very little calculus. Admitted the second time.</td>
+</tr>
+<tr>
+<td>January 2025 <a href="#src-R7">[R7]</a><a href="#src-R8">[R8]</a></td>
+<td>Mixed. One found it easy, with 4-5 eigenvalue questions. Others found it much harder than the samples. One said the Saturday and Sunday exams differed in difficulty.</td>
+</tr>
+<tr>
+<td>April 2024 <a href="#src-R9">[R9]</a></td>
+<td>Rank, eigenvalues, nilpotent and diagonalizable matrices, absolute values, about 5 recursion questions, linked lists, and which structure implements a map</td>
+</tr>
+<tr>
+<td>Robotics, April 2024 <a href="#src-R16">[R16]</a></td>
+<td>Basic multiple choice with few calculations. Advice: linear algebra, probability, optimization, Python, data structures, and how common ML algorithms work.</td>
+</tr>
+<tr>
+<td>Machine Learning, February 2024 <a href="#src-R17">[R17]</a><a href="#src-R18">[R18]</a></td>
+<td>Maths was harder than programming. Advice: eigenvalues, rank, determinants, conditional probability with dice and coins, minimizing a function, recursion, data structures and OOP.</td>
+</tr>
+<tr>
+<td>April 2023 <a href="#src-R10">[R10]</a></td>
+<td>Long calculus questions, and general maths optimization</td>
+</tr>
+<tr>
+<td>NLP, 2025 intake <a href="#src-R11">[R11]</a></td>
+<td>About 40 questions in one hour</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="guide-4-2">What repeats most often</h3>
+<ol>
+<li><strong>Eigenvalues and matrix properties</strong></li>
+<li><strong>Reading code and predicting the output</strong></li>
+<li><strong>Recursion</strong></li>
+<li><strong>Linked lists</strong></li>
+<li><strong>Basic and conditional probability</strong></li>
+<li><strong>Regularization and overfitting</strong> (PhD and Applied AI reports)</li>
+<li><strong>Time pressure</strong></li>
+</ol>
+<p><strong>What is a good score?</strong> Two Reddit commenters guessed that 30 or more out of 40 is good <a href="#src-R17">[R17]</a><a href="#src-R19">[R19]</a>. Those are opinions, and MBZUAI publishes no cutoff. A high score is also no guarantee: another applicant thought they had at least 30/40 and was rejected without an interview <a href="#src-R19">[R19]</a>. They had no research papers and applied late.</p>
+<p>Papers clearly vary between people and days. Treat every pattern above as a guide, not a promise.</p>
+</div><div class="pager"><a href="#chapter-27">← Previous</a><a href="#chapter-29">Next →</a></div></article><article class="page" id="chapter-29" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 05</div><h1>Official sample questions, worked</h1><button class="mark" data-id="29">○ Mark studied</button><div class="prose"><p>These six are the graduate samples in the official Fall 2027 guide <a href="#src-O9">[O9]</a>. They are the same six as in older guides, so your official guide will look familiar.</p>
+<p><strong>1. Linear and logistic regression.</strong> Linear regression predicts a continuous value. Logistic regression predicts a category. <strong>Both statements are true.</strong></p>
+<p><strong>2. Gradient descent differentiates the loss with respect to what?</strong> <strong>The weights</strong>, because those are what you update.</p>
+<p><strong>3. Three equations in sin α, cos β and tan γ.</strong> Treat them as three plain unknowns. The solution is sin α = 1, cos β = -1, tan γ = 0, so the answer is <strong>(π/2, π, 0)</strong>. On this kind of question, substituting the options is faster than solving.</p>
+<p><strong>4. A bag has 6 red and 2 blue balls. You draw two without replacement. What is the chance that the second is red?</strong> By symmetry it equals the chance that the first is red: 6/8 = <strong>3/4</strong>.
+Check: (6/8)(5/7) + (2/8)(6/7) = 42/56 = 3/4.
+The official 2027 key also says 3/4. <strong>Warning:</strong> a popular copy online gives 5/8, which is wrong <a href="#src-P1">[P1]</a>.</p>
+<p><strong>5. Worst-case comparisons to search a linked list of n nodes.</strong> <strong>n.</strong> You cannot jump to the middle, so binary search does not help.</p>
+<p><strong>6. Which WHILE loop matches a FOR loop that sums 1 to 100?</strong> The one that <strong>adds first and then breaks at 100</strong>. It gives 5050. The tempting option checks for 100 before adding and gives 4950.</p>
+<p>The 2027 guide also has four undergraduate samples: an inverse function, a Bayes question, spotting overfitting, and reading a confusion matrix <a href="#src-O9">[O9]</a>. They are quick, and all four ideas fit your topic list too. Do them as a warm-up.</p>
+<p>The guide says the real exam has questions "of varying difficulty" <a href="#src-O9">[O9]</a>. Several applicants said it was harder than these samples <a href="#src-R5">[R5]</a><a href="#src-R8">[R8]</a>.</p>
+</div><div class="pager"><a href="#chapter-28">← Previous</a><a href="#chapter-30">Next →</a></div></article><article class="page" id="chapter-30" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 06</div><h1>Topic-by-topic review</h1><button class="mark" data-id="30">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-6-0">Machine learning</a><a href="#guide-6-1">Linear algebra</a><a href="#guide-6-2">Calculus and optimization</a><a href="#guide-6-3">Probability and statistics</a><a href="#guide-6-4">Programming</a><a href="#guide-6-5">Four quick checks the mock does not cover</a></details><div class="prose"><h3 id="guide-6-0">Machine learning</h3>
+<ul>
+<li><strong>Convolution output:</strong> floor((n + 2p - k)/s) + 1. Parameters: (k × k × input channels + 1) × filters.</li>
+<li><strong>Metrics:</strong> precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2TP/(2TP+FP+FN).</li>
+<li><strong>Regularization:</strong> L1 gives sparse weights. L2 shrinks them. Dropout and early stopping also reduce overfitting.</li>
+<li><strong>Bias and variance:</strong> a simpler model has more bias and less variance.</li>
+<li><strong>Gradient descent:</strong> w ← w - η × gradient. On a quadratic with largest curvature C, a fixed learning rate converges only if η &lt; 2/C.</li>
+<li><strong>Activations:</strong> the sigmoid slope is at most 0.25. The ReLU slope is 0 or 1.</li>
+<li><strong>ResNet:</strong> y = x + F(x). The skip path helps gradients flow.</li>
+<li><strong>PCA:</strong> the variance kept is the sum of the chosen eigenvalues divided by the sum of all of them. Centre the data first.</li>
+<li><strong>k-means:</strong> assign, then update the means. It can stop at a local minimum.</li>
+<li><strong>Gaussian mixtures:</strong> the E-step finds responsibilities. The M-step updates means, covariances and weights.</li>
+<li><strong>SVM:</strong> maximizes the margin. Only support vectors matter.</li>
+<li><strong>Trees:</strong> entropy = -Σ p log₂ p. Information gain is the drop in entropy.</li>
+<li><strong>Losses:</strong> squared error for regression, cross-entropy for classification.</li>
+<li><strong>Least squares:</strong> w = (XᵀX)⁻¹Xᵀy, when XᵀX is invertible.</li>
+</ul>
+<p><strong>Added after the second search.</strong> A GitHub user published revision notes for the MBZUAI machine learning entry exam <a href="#src-P4">[P4]</a>. They cover these topics, which my first version missed or only touched:</p>
+<ul>
+<li><strong>Ridge and lasso as priors:</strong> a Gaussian prior on the weights gives ridge (L2). A Laplace prior gives lasso (L1). Ridge solution: w = (XᵀX + λI)⁻¹Xᵀy.</li>
+<li><strong>Logistic regression:</strong> the gradient is Xᵀ(p - y). For softmax with cross-entropy, the gradient on the logits is also p - y.</li>
+<li><strong>Naive Bayes:</strong> multiply the prior by each feature's probability, assuming features are independent given the class.</li>
+<li><strong>Bagging and boosting:</strong> bagging averages separate trees and cuts variance. Boosting adds trees one after another to fix earlier errors, and mainly cuts bias.</li>
+<li><strong>Kernels:</strong> K(x, z) is an inner product in feature space, so an SVM can be non-linear without building the features.</li>
+<li><strong>SVM parameter C:</strong> a large C punishes training errors more and gives a narrower margin.</li>
+<li><strong>ROC AUC:</strong> the chance that a random positive scores above a random negative. 0.5 is guessing.</li>
+<li><strong>Cross-validation:</strong> train on k - 1 folds, test on the last one, and average over all k.</li>
+<li><strong>R²:</strong> 1 - (residual sum of squares)/(total sum of squares).</li>
+<li><strong>Theory:</strong> expected squared error = bias² + variance + noise. Higher VC dimension means a more flexible model that needs more data.</li>
+<li><strong>Losses with outliers:</strong> absolute error and Huber loss are less sensitive to outliers than squared error.</li>
+<li><strong>DBSCAN:</strong> finds clusters of any shape and marks noise. You don't choose the number of clusters.</li>
+</ul>
+<h3 id="guide-6-1">Linear algebra</h3>
+<ul>
+<li>Trace is the sum of the eigenvalues. Determinant is their product.</li>
+<li>det(cA) = cⁿ det(A) for an n×n matrix. det(AB) = det(A)det(B).</li>
+<li>Rank + nullity = number of columns. The column space is the set of all Ax.</li>
+<li>Symmetric and Hermitian matrices have real eigenvalues.</li>
+<li>Every eigenvalue of a nilpotent matrix is 0. A non-zero nilpotent matrix cannot be diagonalized.</li>
+<li>n distinct eigenvalues means an n×n matrix is diagonalizable. The reverse is not true.</li>
+<li>Positive definite means symmetric with all eigenvalues above 0.</li>
+<li>Projection of u onto v: (u·v / v·v) v.</li>
+<li>Singular values are the square roots of the eigenvalues of AᵀA. The rank is the number of non-zero singular values.</li>
+<li>rank(AB) ≤ min(rank A, rank B), and rank(AᵀA) = rank(A).</li>
+<li>If P² = P, then rank(P) = trace(P).</li>
+<li>Ax = b has a solution only if b is in the column space. It is unique only if the rank equals the number of columns.</li>
+</ul>
+<h3 id="guide-6-2">Calculus and optimization</h3>
+<ul>
+<li>Chain, product and quotient rules, plus partial derivatives and gradients.</li>
+<li>Taylor series: f(a) + f'(a)(x - a) + f''(a)(x - a)²/2 + ...</li>
+<li><strong>Hessian at a critical point:</strong> all eigenvalues positive is a minimum, all negative is a maximum, mixed signs is a saddle.</li>
+<li>In word problems, write one function, differentiate it, set it to zero and check the end points.</li>
+</ul>
+<h3 id="guide-6-3">Probability and statistics</h3>
+<ul>
+<li>Bayes: P(A|B) = P(B|A)P(A)/P(B)</li>
+<li>At least one = 1 - P(none)</li>
+<li>Var(aX + bY + c) = a²Var(X) + b²Var(Y), if X and Y are independent</li>
+<li>If they are not independent: Var(X - Y) = Var(X) + Var(Y) - 2Cov(X, Y)</li>
+<li>Binomial: mean np, variance np(1 - p)</li>
+<li>Geometric: mean 1/p. Poisson: mean λ, variance λ. Uniform(a, b): mean (a + b)/2, variance (b - a)²/12</li>
+<li>Total probability: P(A) = Σ P(A|Bᵢ)P(Bᵢ)</li>
+<li>Central limit theorem: with finite variance, the mean of many independent samples is close to normal, with standard deviation σ/√n</li>
+</ul>
+<h3 id="guide-6-4">Programming</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash map lookup</td>
+<td>O(1) on average</td>
+</tr>
+<tr>
+<td>Binary search on a sorted array</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Linked list search</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Insert at the front of a linked list</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Heap insert or remove the top</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>BFS or DFS on a graph</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td>Merge sort</td>
+<td>O(n log n) in every case</td>
+</tr>
+<tr>
+<td>Quicksort</td>
+<td>O(n log n) on average, O(n²) at worst</td>
+</tr>
+<tr>
+<td>Simple recursive Fibonacci</td>
+<td>Exponential</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Python traps to practise:</strong> <code>range</code> stops early, <code>y = x</code> does not copy a list, a default list argument is shared between calls, <code>/</code> and <code>//</code> differ, <code>-7 // 2</code> is <code>-4</code>, <code>append</code> returns <code>None</code>, and <code>1010 &amp; 1100</code> in binary is <code>1000</code>.</p>
+<p><strong>Data structure facts:</strong> a stack is last in, first out, and a queue is first in, first out. BFS uses a queue and DFS uses a stack. Reading a binary search tree in order gives sorted values.</p>
+<hr/>
+<h3 id="guide-6-5">Four quick checks the mock does not cover</h3>
+<p>Original practice, not reported exam questions. Try answering each before reading the explanation.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer and reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You standardize all 200 rows, then cross-validate a ridge model. No labels were used in scaling. Is this leakage?</td>
+<td><strong>Yes.</strong> Each validation fold influenced the mean and standard deviation. Fit the scaler on each training fold and use those same fitted values to transform its validation fold. Put the scaler and ridge model in one pipeline.</td>
+</tr>
+<tr>
+<td>You have ten measurements per person and want performance on <strong>new people</strong>. Is shuffling rows into stratified folds enough?</td>
+<td><strong>No.</strong> One person's records can land in both training and validation. Split by person, keeping each person entirely in one fold. Stratification alone preserves class balance, not independence.</td>
+</tr>
+<tr>
+<td>After <code>a = [[0]]; b = a[:]; b[0].append(4); b.append([9])</code>, what does <code>a</code> contain?</td>
+<td><strong><code>[[0, 4]]</code>.</strong> Slicing made a new outer list, so <code>[9]</code> stays in <code>b</code>. The original inner list is shared, so appending <code>4</code> is visible through both names.</td>
+</tr>
+<tr>
+<td>For a single ReLU unit, let <code>h = max(0, wx − 1)</code> and <code>L = h²/2</code>. At <code>w = 2, x = 2</code>, what is <code>dL/dw</code>? What changes at <code>w = 0</code>?</td>
+<td><strong>6, then 0.</strong> At the first point the preactivation is 3: multiply the upstream derivative <code>h = 3</code> by the active ReLU slope <code>1</code> and the input <code>2</code>. At the second point the preactivation is −1, so the inactive ReLU blocks the gradient.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Further reading: <a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn: data leakage</a>, <a href="https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data">grouped cross-validation</a>, <a href="https://docs.python.org/3/library/copy.html">Python: shallow and deep copies</a>.</p>
+</div><div class="pager"><a href="#chapter-29">← Previous</a><a href="#chapter-31">Next →</a></div></article><article class="page" id="chapter-31" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 07</div><h1>Timed mock &amp; top-up set</h1><button class="mark" data-id="31">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-7-0">Machine learning: questions 1-16</a><a href="#guide-7-1">Maths: questions 17-30</a><a href="#guide-7-2">Programming: questions 31-40</a><a href="#guide-7-3">Top-up set: 15 questions, 22 minutes</a></details><div class="prose"><p>I wrote these. They copy the reported style and not real questions. The split of 16 machine learning, 14 maths and 10 programming is <strong>my estimate</strong> for your programme.</p>
+<p>Set a timer. Use paper and a basic calculator. Don't look at section 8 until you finish.</p>
+<h3 id="guide-7-0">Machine learning: questions 1-16</h3>
+<p><strong>1.</strong> A 64×64 image goes through a convolution with a 5×5 kernel, padding 2 and stride 2. What is the output size?</p>
+<ul>
+<li>A. 64×64</li>
+<li>B. 31×31</li>
+<li>C. 30×30</li>
+<li>D. 32×32</li>
+</ul>
+<p><strong>2.</strong> A convolution layer has 3 input channels, 16 filters of size 3×3, and biases. How many parameters does it have?</p>
+<ul>
+<li>A. 144</li>
+<li>B. 160</li>
+<li>C. 448</li>
+<li>D. 432</li>
+</ul>
+<p><strong>3.</strong> A classifier has 30 true positives, 10 false positives and 20 false negatives. What is its F1 score?</p>
+<ul>
+<li>A. 0.60</li>
+<li>B. 0.67</li>
+<li>C. 0.75</li>
+<li>D. 0.70</li>
+</ul>
+<p><strong>4.</strong> Which penalty is most likely to set some linear-model weights exactly to zero?</p>
+<ul>
+<li>A. L1</li>
+<li>B. Both equally often</li>
+<li>C. Neither can</li>
+<li>D. L2 squared</li>
+</ul>
+<p><strong>5.</strong> Training loss is 0.02 and validation loss is 0.90. What is the most sensible first response?</p>
+<ul>
+<li>A. Add more layers</li>
+<li>B. Train for longer</li>
+<li>C. Add regularization or more data</li>
+<li>D. Remove dropout</li>
+</ul>
+<p><strong>6.</strong> You minimize f(w) = (w - 3)² with gradient descent, starting at w = 0 with learning rate 0.1. What is w after two steps?</p>
+<ul>
+<li>A. 1.08</li>
+<li>B. 0.60</li>
+<li>C. 1.20</li>
+<li>D. 0.96</li>
+</ul>
+<p><strong>7.</strong> For f(x) = 5x², which fixed learning rate makes gradient descent diverge?</p>
+<ul>
+<li>A. 0.15</li>
+<li>B. 0.05</li>
+<li>C. 0.10</li>
+<li>D. 0.25</li>
+</ul>
+<p><strong>8.</strong> The covariance matrix of your data has eigenvalues 6, 3 and 1. How much variance do the first two principal components keep?</p>
+<ul>
+<li>A. 75%</li>
+<li>B. 90%</li>
+<li>C. 60%</li>
+<li>D. 95%</li>
+</ul>
+<p><strong>9.</strong> What is the largest value of the derivative of the sigmoid function?</p>
+<ul>
+<li>A. 0.25</li>
+<li>B. 1</li>
+<li>C. There is no maximum</li>
+<li>D. 0.5</li>
+</ul>
+<p><strong>10.</strong> A 4-class softmax classifier outputs four equal logits. What is its cross-entropy loss (natural log)?</p>
+<ul>
+<li>A. ln 2 ≈ 0.69</li>
+<li>B. 0.25</li>
+<li>C. 0</li>
+<li>D. ln 4 ≈ 1.39</li>
+</ul>
+<p><strong>11.</strong> Which statement about standard k-means is true?</p>
+<ul>
+<li>A. It always finds the global minimum</li>
+<li>B. It needs labelled data</li>
+<li>C. Its objective never increases between iterations, but it can stop at a local minimum</li>
+<li>D. It chooses the number of clusters itself</li>
+</ul>
+<p><strong>12.</strong> You train a hard-margin SVM, then delete a training point that is not on or inside the margin, and retrain. What happens to the decision boundary?</p>
+<ul>
+<li>A. The problem has no solution</li>
+<li>B. It stays the same</li>
+<li>C. It moves toward the deleted point</li>
+<li>D. It moves away from the deleted point</li>
+</ul>
+<p><strong>13.</strong> A residual block computes y = x + F(x). What is dy/dx?</p>
+<ul>
+<li>A. I · F(x)</li>
+<li>B. I + F'(x)</li>
+<li>C. F'(x)</li>
+<li>D. x·F'(x)</li>
+</ul>
+<p><strong>14.</strong> When EM fits a Gaussian mixture model, what does the E-step compute?</p>
+<ul>
+<li>A. The number of components</li>
+<li>B. New means and covariances</li>
+<li>C. The probability that each component produced each point</li>
+<li>D. The gradient of the likelihood by backpropagation</li>
+</ul>
+<p><strong>15.</strong> A decision-tree node has 8 positive and 8 negative examples. A split separates them perfectly. What is the information gain in bits?</p>
+<ul>
+<li>A. 0.5</li>
+<li>B. 2</li>
+<li>C. 0</li>
+<li>D. 1</li>
+</ul>
+<p><strong>16.</strong> In k-nearest neighbours, what usually happens as k increases?</p>
+<ul>
+<li>A. Bias rises and variance falls</li>
+<li>B. Both fall</li>
+<li>C. Bias falls and variance rises</li>
+<li>D. Both rise</li>
+</ul>
+<h3 id="guide-7-1">Maths: questions 17-30</h3>
+<p><strong>17.</strong> What are the eigenvalues of [[4, 1], [2, 3]]?</p>
+<ul>
+<li>A. 4 and 3</li>
+<li>B. 6 and 1</li>
+<li>C. 5 and 2</li>
+<li>D. 7 and 0</li>
+</ul>
+<p><strong>18.</strong> What is the rank of [[1, 2, 3], [2, 4, 6], [1, 0, 1]]?</p>
+<ul>
+<li>A. 3</li>
+<li>B. 2</li>
+<li>C. 0</li>
+<li>D. 1</li>
+</ul>
+<p><strong>19.</strong> A is a 3×3 matrix with det(A) = 5. What is det(2A)?</p>
+<ul>
+<li>A. 40</li>
+<li>B. 30</li>
+<li>C. 10</li>
+<li>D. 25</li>
+</ul>
+<p><strong>20.</strong> For which k is [[2, k], [k, 8]] positive definite?</p>
+<ul>
+<li>A. k &gt; 4</li>
+<li>B. k &gt; 0</li>
+<li>C. k &lt; 16</li>
+<li>D. -4 &lt; k &lt; 4</li>
+</ul>
+<p><strong>21.</strong> A 3×3 matrix A has eigenvalues 1, 2 and 4. What is the trace of A⁻¹?</p>
+<ul>
+<li>A. 0.125</li>
+<li>B. 3.5</li>
+<li>C. 1.75</li>
+<li>D. 7</li>
+</ul>
+<p><strong>22.</strong> What kind of point is the origin for f(x, y) = x² - 4xy + y²?</p>
+<ul>
+<li>A. Local maximum</li>
+<li>B. Saddle point</li>
+<li>C. Not a critical point</li>
+<li>D. Local minimum</li>
+</ul>
+<p><strong>23.</strong> What is the gradient of f(x, y) = x²y + 3y at (2, 1)?</p>
+<ul>
+<li>A. (4, 7)</li>
+<li>B. (4, 3)</li>
+<li>C. (2, 7)</li>
+<li>D. (4, 4)</li>
+</ul>
+<p><strong>24.</strong> What is the second-order Taylor polynomial of ln(1 + x) around 0?</p>
+<ul>
+<li>A. x + x²/2</li>
+<li>B. x - x²</li>
+<li>C. 1 + x - x²</li>
+<li>D. x - x²/2</li>
+</ul>
+<p><strong>25.</strong> What is the minimum of x + 9/x for x &gt; 0?</p>
+<ul>
+<li>A. 3</li>
+<li>B. 9</li>
+<li>C. 10</li>
+<li>D. 6</li>
+</ul>
+<p><strong>26.</strong> What is the integral of 2x·e^(x²) from 0 to 1?</p>
+<ul>
+<li>A. e - 1</li>
+<li>B. e² - 1</li>
+<li>C. e</li>
+<li>D. 2e - 1</li>
+</ul>
+<p><strong>27.</strong> A disease affects 2% of people. A test detects 90% of cases and has a 10% false-positive rate. You test positive. What is the chance that you have it?</p>
+<ul>
+<li>A. About 90%</li>
+<li>B. About 2%</li>
+<li>C. About 16%</li>
+<li>D. About 50%</li>
+</ul>
+<p><strong>28.</strong> X and Y are independent with Var(X) = 4 and Var(Y) = 1. What is Var(2X - 3Y + 1)?</p>
+<ul>
+<li>A. 26</li>
+<li>B. 25</li>
+<li>C. 7</li>
+<li>D. 5</li>
+</ul>
+<p><strong>29.</strong> A population has standard deviation 12. What is the standard deviation of the mean of 36 independent samples?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 0.33</li>
+<li>C. 12</li>
+<li>D. 6</li>
+</ul>
+<p><strong>30.</strong> A fair coin is tossed five times. What is the probability of exactly three heads?</p>
+<ul>
+<li>A. 1/8</li>
+<li>B. 1/2</li>
+<li>C. 3/5</li>
+<li>D. 5/16</li>
+</ul>
+<h3 id="guide-7-2">Programming: questions 31-40</h3>
+<p><strong>31.</strong> What does this print?</p>
+<pre><code class="language-python">x = [1, 2, 3]
+y = x
+y.append(4)
+print(len(x))
+</code></pre>
+<ul>
+<li>A. 3</li>
+<li>B. Error</li>
+<li>C. 4</li>
+<li>D. 1</li>
+</ul>
+<p><strong>32.</strong> What does this print?</p>
+<pre><code class="language-python">print([i * i for i in range(1, 8) if i % 3 == 1])
+</code></pre>
+<ul>
+<li>A. <code>[1, 4, 7]</code></li>
+<li>B. <code>[1, 16, 49]</code></li>
+<li>C. <code>[9, 36]</code></li>
+<li>D. <code>[1, 16]</code></li>
+</ul>
+<p><strong>33.</strong> What does this print?</p>
+<pre><code class="language-python">def f(n):
+    if n &lt;= 1:
+        return 1
+    return f(n - 1) + 2 * f(n - 2)
+
+print(f(5))
+</code></pre>
+<ul>
+<li>A. 16</li>
+<li>B. 11</li>
+<li>C. 43</li>
+<li>D. 21</li>
+</ul>
+<p><strong>34.</strong> What does this print?</p>
+<pre><code class="language-python">a, b = 48, 18
+while b:
+    a, b = b, a % b
+print(a)
+</code></pre>
+<ul>
+<li>A. 18</li>
+<li>B. 12</li>
+<li>C. 6</li>
+<li>D. 0</li>
+</ul>
+<p><strong>35.</strong> You have only the head pointer of a singly linked list of n nodes. Which operation takes O(1) time?</p>
+<ul>
+<li>A. Insert a node at the front</li>
+<li>B. Search for a value</li>
+<li>C. Find the middle node</li>
+<li>D. Insert a node at the end</li>
+</ul>
+<p><strong>36.</strong> What is the time complexity of this code?</p>
+<pre><code class="language-python">for i in range(n):
+    j = 1
+    while j &lt; n:
+        j = j * 2
+</code></pre>
+<ul>
+<li>A. O(log n)</li>
+<li>B. O(n log n)</li>
+<li>C. O(n²)</li>
+<li>D. O(n)</li>
+</ul>
+<p><strong>37.</strong> On an empty stack you do: push 1, push 2, push 3, pop, push 4, pop, pop. What does the last pop return?</p>
+<ul>
+<li>A. 2</li>
+<li>B. 3</li>
+<li>C. 4</li>
+<li>D. 1</li>
+</ul>
+<p><strong>38.</strong> This binary search can loop forever. Which change fixes it?</p>
+<pre><code class="language-python">def search(a, t):
+    lo, hi = 0, len(a) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == t:
+            return mid
+        if a[mid] &lt; t:
+            lo = mid
+        else:
+            hi = mid - 1
+    return -1
+</code></pre>
+<ul>
+<li>A. <code>mid = (lo + hi) // 2 + 1</code></li>
+<li>B. <code>lo = mid + 1</code></li>
+<li>C. <code>while lo &lt; hi</code></li>
+<li>D. <code>hi = mid</code></li>
+</ul>
+<p><strong>39.</strong> What does this print?</p>
+<pre><code class="language-python">d = {}
+for c in "banana":
+    d[c] = d.get(c, 0) + 1
+print(max(d, key=d.get), d["n"])
+</code></pre>
+<ul>
+<li>A. b 1</li>
+<li>B. n 2</li>
+<li>C. a 2</li>
+<li>D. a 3</li>
+</ul>
+<p><strong>40.</strong> What does this print?</p>
+<pre><code class="language-python">class Node:
+    def __init__(self, val, next=None):
+        self.val, self.next = val, next
+
+p = Node(1, Node(2, Node(3, Node(4, Node(5)))))
+while p and p.next:
+    print(p.val, end=" ")
+    p = p.next.next
+</code></pre>
+<ul>
+<li>A. 1 2 3 4 5</li>
+<li>B. 2 4</li>
+<li>C. 1 3 5</li>
+<li>D. 1 3</li>
+</ul>
+<h3 id="guide-7-3">Top-up set: 15 questions, 22 minutes</h3>
+<p>These are also my own questions. They cover the topics from the second search that the 40 above do not test. Do them on a different day from the main mock.</p>
+<p><strong>T1.</strong> Two positive examples score 0.9 and 0.4. Two negative examples score 0.6 and 0.2. What is the ROC AUC?</p>
+<ul>
+<li>A. 0.50</li>
+<li>B. 1.00</li>
+<li>C. 0.75</li>
+<li>D. 0.25</li>
+</ul>
+<p><strong>T2.</strong> Linear regression with Gaussian noise and a zero-mean Gaussian prior on the weights gives a MAP estimate. Which method is it equivalent to?</p>
+<ul>
+<li>A. Lasso</li>
+<li>B. Ridge regression</li>
+<li>C. Plain least squares</li>
+<li>D. Logistic regression</li>
+</ul>
+<p><strong>T3.</strong> What is the main reason a random forest usually beats one deep decision tree?</p>
+<ul>
+<li>A. It lowers variance by averaging many decorrelated trees</li>
+<li>B. It lowers bias by making each tree deeper</li>
+<li>C. It fits each tree to the errors of the previous tree</li>
+<li>D. It removes the need for training labels</li>
+</ul>
+<p><strong>T4.</strong> A naive Bayes filter has P(spam) = 0.4. The word "free" has probability 0.5 in spam and 0.1 in normal mail. The word "win" has 0.4 in spam and 0.2 in normal mail. An email contains both words. What is P(spam | both words)?</p>
+<ul>
+<li>A. About 20%</li>
+<li>B. About 40%</li>
+<li>C. About 60%</li>
+<li>D. About 87%</li>
+</ul>
+<p><strong>T5.</strong> A softmax classifier outputs probabilities (0.7, 0.2, 0.1). The true class is the second one. What is the gradient of the cross-entropy loss with respect to the logits?</p>
+<ul>
+<li>A. (0.7, 0.2, 0.1)</li>
+<li>B. (0.7, -0.8, 0.1)</li>
+<li>C. (-0.7, 0.8, -0.1)</li>
+<li>D. (0, -5, 0)</li>
+</ul>
+<p><strong>T6.</strong> Two 3×3 convolutions with stride 1 are stacked. How large is the area of the input that one output unit sees?</p>
+<ul>
+<li>A. 5×5</li>
+<li>B. 6×6</li>
+<li>C. 9×9</li>
+<li>D. 3×3</li>
+</ul>
+<p><strong>T7.</strong> You run 5-fold cross-validation on 200 examples. How many examples does each model train on?</p>
+<ul>
+<li>A. 40</li>
+<li>B. 200</li>
+<li>C. 160</li>
+<li>D. 100</li>
+</ul>
+<p><strong>T8.</strong> What is the orthogonal projection of (4, 2) onto the line through (1, 1)?</p>
+<ul>
+<li>A. (4, 4)</li>
+<li>B. (2, 1)</li>
+<li>C. (6, 6)</li>
+<li>D. (3, 3)</li>
+</ul>
+<p><strong>T9.</strong> What is the largest singular value of [[0, 3], [2, 0]]?</p>
+<ul>
+<li>A. √6</li>
+<li>B. 2</li>
+<li>C. 3</li>
+<li>D. 6</li>
+</ul>
+<p><strong>T10.</strong> N is a 3×3 matrix with N² = 0. What is det(I + N)?</p>
+<ul>
+<li>A. 0</li>
+<li>B. 1</li>
+<li>C. 2</li>
+<li>D. It depends on N</li>
+</ul>
+<p><strong>T11.</strong> Var(X) = 9, Var(Y) = 4, and the correlation of X and Y is 0.5. What is Var(X - Y)?</p>
+<ul>
+<li>A. 7</li>
+<li>B. 13</li>
+<li>C. 19</li>
+<li>D. 10</li>
+</ul>
+<p><strong>T12.</strong> Messages arrive as a Poisson process at 3 per hour. What is the probability of no message in the next 30 minutes?</p>
+<ul>
+<li>A. About 0.05</li>
+<li>B. About 0.50</li>
+<li>C. About 0.17</li>
+<li>D. About 0.22</li>
+</ul>
+<p><strong>T13.</strong> What does this print?</p>
+<pre><code class="language-python">g = {"A": ["B", "C"], "B": ["D"], "C": ["D", "E"], "D": [], "E": []}
+seen, todo = {"A"}, ["A"]
+while todo:
+    v = todo.pop()
+    print(v, end=" ")
+    for w in g[v]:
+        if w not in seen:
+            seen.add(w)
+            todo.append(w)
+</code></pre>
+<ul>
+<li>A. A B C D E</li>
+<li>B. A C E D B</li>
+<li>C. A B D C E</li>
+<li>D. A C D E B</li>
+</ul>
+<p><strong>T14.</strong> What does this print?</p>
+<pre><code class="language-python">class Bag:
+    items = []
+    def add(self, x):
+        self.items.append(x)
+
+a, b = Bag(), Bag()
+a.add(1)
+b.add(2)
+print(a.items)
+</code></pre>
+<ul>
+<li>A. <code>[1]</code></li>
+<li>B. <code>[]</code></li>
+<li>C. <code>[1, 2]</code></li>
+<li>D. Error</li>
+</ul>
+<p><strong>T15.</strong> A min-heap is stored as <code>[1, 3, 5, 7]</code>. You insert 2. What is the array afterwards?</p>
+<ul>
+<li>A. <code>[1, 2, 5, 7, 3]</code></li>
+<li>B. <code>[1, 2, 3, 5, 7]</code></li>
+<li>C. <code>[1, 3, 5, 7, 2]</code></li>
+<li>D. <code>[2, 1, 5, 7, 3]</code></li>
+</ul>
+</div><div class="pager"><a href="#chapter-30">← Previous</a><a href="#chapter-32">Next →</a></div></article><article class="page" id="chapter-32" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 08</div><h1>Worked answer keys</h1><button class="mark" data-id="32">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-8-0">Top-up answers</a><a href="#guide-8-1">What your mock score means</a></details><div class="prose"><p>I recalculated the numerical answers and ran the code questions in Python.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Q</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>D</strong></td>
+<td>floor((64 + 2·2 - 5)/2) + 1 = 31 + 1 = 32.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>C</strong></td>
+<td>Each filter has 3·3·3 = 27 weights plus 1 bias. 28 × 16 = 448.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>B</strong></td>
+<td>F1 = 2TP/(2TP + FP + FN) = 60/90. Precision is 0.75 and recall is 0.60.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A</strong></td>
+<td>The L1 constraint region has corners on the axes. L2 shrinks weights but rarely makes them exactly zero.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>C</strong></td>
+<td>A large gap between training and validation loss means overfitting. The other three usually make it worse.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>A</strong></td>
+<td>The gradient is 2(w - 3). Step 1: 0 + 0.6 = 0.6. Step 2: 0.6 + 0.48 = 1.08.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>D</strong></td>
+<td>The curvature is 10. Each step multiplies x by (1 - 10η), so you need η &lt; 2/10 = 0.2.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>B</strong></td>
+<td>(6 + 3)/(6 + 3 + 1) = 0.9.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>A</strong></td>
+<td>σ' = σ(1 - σ), which peaks at σ = 0.5. This is one cause of vanishing gradients.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>D</strong></td>
+<td>Each class gets probability 1/4, so the loss is -ln(1/4) = ln 4.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>C</strong></td>
+<td>Both the assignment step and the mean-update step lower the objective or leave it unchanged. The result depends on initialization.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>B</strong></td>
+<td>Only support vectors determine the boundary.</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>B</strong></td>
+<td>The identity term gives gradients a direct path, which is why very deep ResNets can be trained.</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>C</strong></td>
+<td>The E-step computes responsibilities. The M-step then updates means, covariances and mixing weights.</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>D</strong></td>
+<td>Entropy is 1 bit before the split and 0 after it.</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>A</strong></td>
+<td>Averaging over more neighbours gives a smoother, less flexible model.</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>C</strong></td>
+<td>The trace is 7 and the determinant is 10. The two numbers with sum 7 and product 10 are 5 and 2.</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>B</strong></td>
+<td>Row 2 is twice row 1. Rows 1 and 3 are independent.</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>A</strong></td>
+<td>det(cA) = cⁿ det(A) = 2³ × 5.</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>D</strong></td>
+<td>The top-left entry 2 is positive, so you need the determinant 16 - k² &gt; 0.</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>C</strong></td>
+<td>The eigenvalues of A⁻¹ are 1, 1/2 and 1/4. The trace is their sum.</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>B</strong></td>
+<td>The Hessian [[2, -4], [-4, 2]] has eigenvalues 6 and -2. Mixed signs mean a saddle.</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>A</strong></td>
+<td>∂f/∂x = 2xy = 4 and ∂f/∂y = x² + 3 = 7.</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>D</strong></td>
+<td>f(0) = 0, f'(0) = 1 and f''(0) = -1, so the x² term is -1/2.</td>
+</tr>
+<tr>
+<td>25</td>
+<td><strong>D</strong></td>
+<td>1 - 9/x² = 0 gives x = 3. The value there is 3 + 3 = 6. Note that 3 is the location and not the minimum value.</td>
+</tr>
+<tr>
+<td>26</td>
+<td><strong>A</strong></td>
+<td>Let u = x². The antiderivative is e^(x²).</td>
+</tr>
+<tr>
+<td>27</td>
+<td><strong>C</strong></td>
+<td>0.018/(0.018 + 0.098) = 0.155.</td>
+</tr>
+<tr>
+<td>28</td>
+<td><strong>B</strong></td>
+<td>4·4 + 9·1 = 25. Constants add nothing, and the minus sign is squared away.</td>
+</tr>
+<tr>
+<td>29</td>
+<td><strong>A</strong></td>
+<td>σ/√n = 12/6.</td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>D</strong></td>
+<td>C(5,3)/2⁵ = 10/32.</td>
+</tr>
+<tr>
+<td>31</td>
+<td><strong>C</strong></td>
+<td>y = x does not copy the list. Both names point to the same object.</td>
+</tr>
+<tr>
+<td>32</td>
+<td><strong>B</strong></td>
+<td>i takes the values 1, 4 and 7. range(1, 8) stops at 7.</td>
+</tr>
+<tr>
+<td>33</td>
+<td><strong>D</strong></td>
+<td>Build upward: f(0)=1, f(1)=1, f(2)=3, f(3)=5, f(4)=11, f(5)=21.</td>
+</tr>
+<tr>
+<td>34</td>
+<td><strong>C</strong></td>
+<td>This is Euclid's algorithm: (48,18) → (18,12) → (12,6) → (6,0).</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>A</strong></td>
+<td>The other three must walk along the list, so they take O(n).</td>
+</tr>
+<tr>
+<td>36</td>
+<td><strong>B</strong></td>
+<td>The outer loop runs n times. The inner loop doubles j, so it runs about log₂ n times.</td>
+</tr>
+<tr>
+<td>37</td>
+<td><strong>A</strong></td>
+<td>The pops return 3, then 4, then 2.</td>
+</tr>
+<tr>
+<td>38</td>
+<td><strong>B</strong></td>
+<td>With lo = mid, the range can stop shrinking. Try searching for 4 in [1, 2, 3].</td>
+</tr>
+<tr>
+<td>39</td>
+<td><strong>C</strong></td>
+<td>The counts are b:1, a:3, n:2. max with key=d.get returns the key with the largest count.</td>
+</tr>
+<tr>
+<td>40</td>
+<td><strong>D</strong></td>
+<td>p moves 1 → 3 → 5. At 5, p.next is None, so the loop stops before printing it.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="guide-8-0">Top-up answers</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Q</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td><strong>C</strong></td>
+<td>AUC is the share of positive-negative pairs ranked correctly. Three of the four pairs are right. Only 0.4 against 0.6 is wrong.</td>
+</tr>
+<tr>
+<td>T2</td>
+<td><strong>B</strong></td>
+<td>The log of a Gaussian prior is a squared penalty, which is L2. A Laplace prior would give the lasso.</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><strong>A</strong></td>
+<td>Deep trees have low bias and high variance, and averaging cuts the variance. Option C describes boosting.</td>
+</tr>
+<tr>
+<td>T4</td>
+<td><strong>D</strong></td>
+<td>Spam: 0.4 × 0.5 × 0.4 = 0.080. Normal: 0.6 × 0.1 × 0.2 = 0.012. Then 0.080/0.092 = 0.87.</td>
+</tr>
+<tr>
+<td>T5</td>
+<td><strong>B</strong></td>
+<td>For softmax with cross-entropy, the gradient is p - y. Here y = (0, 1, 0).</td>
+</tr>
+<tr>
+<td>T6</td>
+<td><strong>A</strong></td>
+<td>The first layer sees 3×3. Each further 3×3 layer with stride 1 adds 2, so the area is 5×5.</td>
+</tr>
+<tr>
+<td>T7</td>
+<td><strong>C</strong></td>
+<td>Each fold holds 200/5 = 40 examples. One fold is held out and the other four are used for training.</td>
+</tr>
+<tr>
+<td>T8</td>
+<td><strong>D</strong></td>
+<td>proj = (u·v / v·v) v = (6/2)(1, 1) = (3, 3).</td>
+</tr>
+<tr>
+<td>T9</td>
+<td><strong>C</strong></td>
+<td>AᵀA is diagonal with entries 4 and 9, so the singular values are 3 and 2. The eigenvalues are ±√6, which is the trap.</td>
+</tr>
+<tr>
+<td>T10</td>
+<td><strong>B</strong></td>
+<td>Every eigenvalue of N is 0, so every eigenvalue of I + N is 1. The determinant is their product.</td>
+</tr>
+<tr>
+<td>T11</td>
+<td><strong>A</strong></td>
+<td>Cov = 0.5 × 3 × 2 = 3. Var(X - Y) = 9 + 4 - 2 × 3 = 7.</td>
+</tr>
+<tr>
+<td>T12</td>
+<td><strong>D</strong></td>
+<td>The mean for half an hour is 1.5, so P(0) = e^(-1.5) = 0.22. Using 3 instead gives 0.05, which is the trap.</td>
+</tr>
+<tr>
+<td>T13</td>
+<td><strong>B</strong></td>
+<td><code>pop()</code> takes the last item, so the list works as a stack. With <code>pop(0)</code> it would be breadth-first search and print A B C D E.</td>
+</tr>
+<tr>
+<td>T14</td>
+<td><strong>C</strong></td>
+<td><code>items</code> belongs to the class, so both objects share one list. To fix it, set <code>self.items = []</code> in <code>__init__</code>.</td>
+</tr>
+<tr>
+<td>T15</td>
+<td><strong>A</strong></td>
+<td>2 goes in the last place, then swaps with its parent 3. A heap array does not have to be sorted.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fewer than 11 correct means you should reread the "Added after the second search" list in section 6.</p>
+<h3 id="guide-8-1">What your mock score means</h3>
+<p>This table is for the main 40 questions.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>34-40</td>
+<td>Good position. Work on speed and exam-day setup.</td>
+</tr>
+<tr>
+<td>30-33</td>
+<td>At the 75% line. Fix your weakest section.</td>
+</tr>
+<tr>
+<td>22-29</td>
+<td>Spend most of your time on the topics you missed.</td>
+</tr>
+<tr>
+<td>Below 22</td>
+<td>Do sections 3 and 6 slowly before another timed test.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This mock is only a study tool. It cannot predict your real score.</p>
+</div><div class="pager"><a href="#chapter-31">← Previous</a><a href="#chapter-33">Next →</a></div></article><article class="page" id="chapter-33" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 09</div><h1>Exam pacing</h1><button class="mark" data-id="33">○ Mark studied</button><div class="prose"><p>40 questions gives you <strong>90 seconds each</strong>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-38 min</td>
+<td>Answer everything you can do quickly. If one takes over 90 seconds, choose your best guess and move on.</td>
+</tr>
+<tr>
+<td>38-54 min</td>
+<td>Return to the hard ones.</td>
+</tr>
+<tr>
+<td>54-57 min</td>
+<td>Make sure nothing is blank.</td>
+</tr>
+<tr>
+<td>By 57 min</td>
+<td>Press <strong>Submit</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Check that you can go back.</strong> A November 2025 applicant said you can <a href="#src-R2">[R2]</a>. The 2023 entry exam had the Back button disabled <a href="#src-O7">[O7]</a>. Test this in the demo. If you can't go back, use strict 90-second limits.</li>
+<li><strong>Submit appears only after you respond to the last question</strong> <a href="#src-O3">[O3]</a><a href="#src-O4">[O4]</a>. That is from the older guides. The 2027 guide does not mention it.</li>
+<li><strong>Don't let the clock run out.</strong> One applicant timed out without pressing Submit, got a sync error, and was refused a new date <a href="#src-R12">[R12]</a>.</li>
+<li><strong>Watch the window as well as the timer.</strong> Starting late does not extend your 24-hour window, and you must finish 2 hours before it closes <a href="#src-O9">[O9]</a>.</li>
+<li><strong>Guessing helps.</strong> With 4 options, if you know 27 answers and guess 13, you average about 30 correct.</li>
+<li><strong>Try the options</strong> when solving an equation would be slow.</li>
+<li><strong>Trace code on paper,</strong> with one column for each variable.</li>
+</ul>
+</div><div class="pager"><a href="#chapter-32">← Previous</a><a href="#chapter-34">Next →</a></div></article><article class="page" id="chapter-34" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 10</div><h1>Computer &amp; room setup</h1><button class="mark" data-id="34">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-10-0">Official requirements for Fall 2027 [O9]</a><a href="#guide-10-1">Problems people actually had</a><a href="#guide-10-2">If it crashes</a></details><div class="prose"><h3 id="guide-10-0">Official requirements for Fall 2027 <a href="#src-O9">[O9]</a></h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer</td>
+<td>Desktop or laptop with one non-touch screen</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Windows 10 or 11 (64-bit), or macOS 11 or later. Inspera itself has dropped support for macOS 13 and older, so use macOS 14 or later if you can <a href="#src-T1">[T1]</a>.</td>
+</tr>
+<tr>
+<td>Processor</td>
+<td>Intel Sandy Bridge or newer, or AMD with SSE 4.2. <strong>ARM is not supported.</strong></td>
+</tr>
+<tr>
+<td>Not allowed</td>
+<td>Tablets, phones, Chromebooks, Linux, virtual machines, touchscreens, extra monitors, USB drives, <strong>external mice</strong>. A laptop with a trackpad is the simplest choice.</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>Full administrator rights. Avoid work or college laptops.</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>At least 640 × 480 at 15 frames per second. The Microsoft LifeCam HD-3000 does not work.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>500 MB free</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>At least 0.20 Mbps down and 0.15 Mbps up. A wired connection is recommended.</td>
+</tr>
+<tr>
+<td>ID</td>
+<td>Passport preferred. Without one: national ID, driving licence or college ID. It must show your full name in English.</td>
+</tr>
+<tr>
+<td>On the desk</td>
+<td>Blank paper, pen or pencil, calculator. Nothing else.</td>
+</tr>
+<tr>
+<td>Do not wear</td>
+<td>Headphones, smartwatch, smart glasses</td>
+</tr>
+<tr>
+<td>Room</td>
+<td>Quiet, private, well lit. You must be alone, with your face visible.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Leaving the exam window ends the exam.</strong> If another app opens or takes focus, the session closes automatically, with no retake <a href="#src-O9">[O9]</a>. Before you start:</p>
+<ul>
+<li>Quit WhatsApp, Zoom, AnyDesk, Steam, Logitech G Hub, VPN and remote-access tools, screen sharing, and browsers with their extensions.</li>
+<li>Turn off notifications and system updates.</li>
+<li>On a Mac, turn off <strong>Siri</strong> and <strong>Universal Control</strong>.</li>
+</ul>
+<p><strong>Two setup deadlines</strong> <a href="#src-O9">[O9]</a>: install the app at least <strong>2 days</strong> before, and finish the demo at least <strong>48 hours</strong> before. Your login, exam PIN and demo PIN arrive within 24 hours of scheduling. You can repeat the demo as often as you like. Download the app from <a href="https://mbzuai.inspera.com/get-iep">mbzuai.inspera.com/get-iep</a>.</p>
+<p>If your exam is closer than 48 hours, install the app and run the demo right now.</p>
+<h3 id="guide-10-1">Problems people actually had</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>How to prevent it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antivirus turned the camera off and ended the exam <a href="#src-R12">[R12]</a><a href="#src-R13">[R13]</a></td>
+<td>Test the camera in the official demo; if security software conflicts, contact exam support before changing security settings.</td>
+</tr>
+<tr>
+<td>A Microsoft update stopped the exam <a href="#src-R12">[R12]</a></td>
+<td>Install updates the day before, restart, then pause updates.</td>
+</tr>
+<tr>
+<td>"Failed to close prohibited processes" <a href="#src-R14">[R14]</a></td>
+<td>Quit WhatsApp, Steam, AnyDesk, VPN, browsers and cloud sync, including from the system tray.</td>
+</tr>
+<tr>
+<td>"Exam due" shown and Start not clickable <a href="#src-R3">[R3]</a></td>
+<td>Close the app, reopen it, and enter the <strong>real exam PIN</strong>, not the demo PIN.</td>
+</tr>
+<tr>
+<td>It asked for an invigilator password after a crash <a href="#src-R12">[R12]</a><a href="#src-R14">[R14]</a><a href="#src-R15">[R15]</a></td>
+<td>You won't have this. Email IT and Admissions at once.</td>
+</tr>
+<tr>
+<td>M2 Mac showed a black screen after the demo <a href="#src-R1">[R1]</a></td>
+<td>Use an Intel or AMD computer. See below.</td>
+</tr>
+<tr>
+<td>Internet dropped 12 minutes before the end <a href="#src-R1">[R1]</a></td>
+<td>It reconnected and they could submit. Use a cable if you can. Stay in view of the camera and wait.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>If you have an Apple M-series Mac or a Snapdragon laptop:</strong> borrow an Intel or AMD Windows laptop. Inspera's own site says ARM works from version 2.3.0 <a href="#src-T1">[T1]</a>, but MBZUAI's 2027 guide says it is not supported and that the exam will not be repeated because of an unsupported device <a href="#src-O9">[O9]</a>. Follow MBZUAI.</p>
+<p><strong>If your portal shows a newer guide than the one I read, follow the portal</strong> <a href="#src-O8">[O8]</a>.</p>
+<h3 id="guide-10-2">If it crashes</h3>
+<p>The official rule is one attempt. The 2027 guide says no repeat for internet loss, power failure, background apps or problems with your own device <a href="#src-O9">[O9]</a>. In earlier years, some applicants got a new date <a href="#src-R12">[R12]</a><a href="#src-R14">[R14]</a><a href="#src-R15">[R15]</a> and others were refused <a href="#src-R12">[R12]</a><a href="#src-R15">[R15]</a>. So act fast:</p>
+<ol>
+<li>Take a photo of the error if the exam has already closed. Don't pick up your phone while the proctored exam is still running.</li>
+<li>Write down the time and the number of questions you had answered.</li>
+<li>Email <strong>IT_external@mbzuai.ac.ae</strong> and <strong>admission@mbzuai.ac.ae</strong> immediately. Also use "Request for more information" in the portal.</li>
+</ol>
+<p><strong>Support hours in India time, from the older guide <a href="#src-O4">[O4]</a>:</strong> Monday to Thursday 9:30 am to 6:30 pm, and Friday 9:30 am to 2:00 pm. The 2027 guide gives no hours. If you can pick your time, start on a Monday to Thursday morning, so that someone can answer if something breaks.</p>
+</div><div class="pager"><a href="#chapter-33">← Previous</a><a href="#chapter-35">Next →</a></div></article><article class="page" id="chapter-35" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 11</div><h1>Study plans &amp; resources</h1><button class="mark" data-id="35">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-11-0">If you have 1 day</a><a href="#guide-11-1">If you have 2 days</a><a href="#guide-11-2">If you have 7 days</a><a href="#guide-11-3">More practice</a></details><div class="prose"><p><strong>Check your 10-day deadline first, because the 7-day plan may be too long for you.</strong></p>
+<h3 id="guide-11-0">If you have 1 day</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First hour</td>
+<td>Install Inspera, run the system check, do the demo, find your ID</td>
+</tr>
+<tr>
+<td>Next 2 hours</td>
+<td>Section 7 mock with a timer, then check every wrong answer</td>
+</tr>
+<tr>
+<td>Next 3 hours</td>
+<td>Section 6, only the topics you missed</td>
+</tr>
+<tr>
+<td>Evening</td>
+<td>Top-up set, then 10 code traces on recursion and linked lists. Sleep.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="guide-11-1">If you have 2 days</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 1, first thing</td>
+<td>Install Inspera, run the system check and do the official demo</td>
+</tr>
+<tr>
+<td>Day 1 morning</td>
+<td>Take the section 7 mock with a timer</td>
+</tr>
+<tr>
+<td>Day 1 afternoon and evening</td>
+<td>Study the topics you missed, using section 6</td>
+</tr>
+<tr>
+<td>Day 2 morning</td>
+<td>Eigenvalues, Bayes, derivatives and Hessians</td>
+</tr>
+<tr>
+<td>Day 2 afternoon</td>
+<td>Trace 20 code snippets by hand. Focus on recursion and linked lists.</td>
+</tr>
+<tr>
+<td>Day 2 evening</td>
+<td>Prepare the room, ID and charger. Sleep.</td>
+</tr>
+</tbody>
+</table></div>
+<p>MBZUAI wants the app installed and the demo done at least 2 days before the exam <a href="#src-O9">[O9]</a>. That is why they come first here.</p>
+<h3 id="guide-11-2">If you have 7 days</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Timed mock, Inspera install, system check, official demo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Linear algebra: eigenvalues, rank, determinants, special matrices</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Probability and statistics</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Calculus, Taylor series, Hessians, optimization</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Machine learning: convolution sizes, regularization, PCA, SVM, k-means, mixtures, metrics</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Python output, recursion, linked lists, complexity, finding bugs</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Top-up set, weak topics only, then rest</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="guide-11-3">More practice</h3>
+<ul>
+<li><strong>The official demo exam in Inspera.</strong> Do this first. Use the PIN from your own email.</li>
+<li><a href="https://github.com/JiahaoZhang-Public/entry-exam-reveiew-mbzuai-ml">Entry exam review notes for MBZUAI ML</a>: short PDF notes on ML, linear algebra, probability, calculus and data structures. <strong>This is the closest match to your exam that I found.</strong> The author does not say which degree they applied for. The notes have almost nothing on convolution or PCA, so use section 6 for those <a href="#src-P4">[P4]</a>.</li>
+<li><a href="https://espinovah.github.io/mbzuai-prep/">mbzuai-prep</a>: 119 questions and a 40-question, 60-minute simulation, updated 22 December 2026. Made for the MSc in Computer Science, so it is light on machine learning <a href="#src-P2">[P2]</a>.</li>
+<li><a href="https://mbzuaitest.vercel.app">mbzuaitest</a>: 148 quiz questions on maths, Python and data structures, made for the Master's exam. It has no machine learning section <a href="#src-P5">[P5]</a>.</li>
+<li><a href="https://bouwles.github.io/mbzuai-screening-prep/">mbzuai-screening-prep</a>: over 1,400 questions and timed mocks. Made for the undergraduate exam, so use it for basics <a href="#src-P3">[P3]</a>.</li>
+<li>For additional practice here, use the <a href="#chapter-22">mixed linear algebra drills</a>.</li>
+</ul>
+<p><strong>Be careful with these:</strong></p>
+<ul>
+<li>The 155-question "Master's Admission Test Preparation Book" on Scribd has wrong answers in its key. The author of mbzuaitest marked at least 8 answers as wrong while copying it <a href="#src-P5">[P5]</a><a href="#src-P6">[P6]</a>.</li>
+<li>Some GitHub notes also contain slips. One set works out (3/4)⁶ as 1/64, but it is about 0.178 <a href="#src-P7">[P7]</a>.</li>
+<li>The same author as <a href="#src-P4">[P4]</a> also shares <a href="https://github.com/JiahaoZhang-Public/mbzuai-ml-qe">PhD qualifying exam notes</a>. A qualifying exam comes after admission and is much harder. Skip it for now.</li>
+</ul>
+<p>None of these are real exam papers. <strong>I found no leaked or official past paper anywhere.</strong> On one GitHub page, people have been asking for sample papers since August, and nobody has posted any <a href="#src-P1">[P1]</a>.</p>
+<p>A Telegram group for applicants, <a href="https://t.me/mbzuai_global">mbzuai_global</a>, has about 350 members. It is unofficial, and I could not read its messages.</p>
+<p>Avoid anyone who sells "real exam questions" or offers to help during the exam. Using them could end your application.</p>
+</div><div class="pager"><a href="#chapter-34">← Previous</a><a href="#chapter-36">Next →</a></div></article><article class="page" id="chapter-36" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 12</div><h1>After the exam</h1><button class="mark" data-id="36">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-12-0">What happens next</a><a href="#guide-12-1">What I could not confirm</a></details><div class="prose"><h3 id="guide-12-0">What happens next</h3>
+<ol>
+<li>Your score goes to Admissions automatically. You will not be shown it <a href="#src-O9">[O9]</a>.</li>
+<li>You get the fee waiver or the payment instructions. Your email promises an update by 7 January 2027.</li>
+<li>Some applicants are invited to a technical interview <a href="#src-O2">[O2]</a>. <strong>Your interview guide is for that stage.</strong></li>
+<li>Decisions come by <strong>31 March 2027</strong>. You must answer an offer by <strong>15 April 2027</strong> <a href="#src-O1">[O1]</a>.</li>
+</ol>
+<h3 id="guide-12-1">What I could not confirm</h3>
+<ul>
+<li><strong>The pass mark,</strong> or how much the exam counts in the decision.</li>
+<li><strong>The exact number of questions</strong> for PhD Machine Learning this year. 40 is the usual report.</li>
+<li><strong>The topic split for PhD Machine Learning.</strong> No applicant posted one, on GitHub or Reddit.</li>
+<li><strong>Whether you can go back</strong> in this year's version.</li>
+<li><strong>Reddit in full.</strong> Reddit blocks direct loading, so I read threads through search results. Some comments may be missing, including replies in a December 2026 difficulty thread.</li>
+<li><strong>One free simulator</strong> that a Reddit user announced. I could not find its link <a href="#src-R1">[R1]</a>.</li>
+<li><strong>Your own emails.</strong> I searched your connected Gmail for MBZUAI and Inspera messages from the last 6 months and found none. You may have applied with a different address.</li>
+</ul>
+</div><div class="pager"><a href="#chapter-35">← Previous</a><a href="#chapter-37">Next →</a></div></article><article class="page" id="chapter-37" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 13</div><h1>Sources &amp; evidence</h1><button class="mark" data-id="37">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-13-0">Official</a><a href="#guide-13-1">Applicant reports</a><a href="#guide-13-2">Technical</a><a href="#guide-13-3">Practice material, unofficial</a></details><div class="prose"><h3 id="guide-13-0">Official</h3>
+<ul>
+<li>
+<p><strong><span id="src-O1">[O1]</span></strong> PhD in AI - Machine Learning page: <a href="https://mbzuai.ac.ae/academics/phd-programs/phd-in-ai-machine-learning">https://mbzuai.ac.ae/academics/phd-programs/phd-in-ai-machine-learning</a></p>
+</li>
+<li>
+<p><strong><span id="src-O2">[O2]</span></strong> Graduate PhD admissions: <a href="https://mbzuai.ac.ae/admissions/graduate-phd-admissions">https://mbzuai.ac.ae/admissions/graduate-phd-admissions</a></p>
+</li>
+<li>
+<p><strong><span id="src-O3">[O3]</span></strong> Online Screening Exam Instructions, June 2023: <a href="https://staticcdn.mbzuai.ac.ae/mbzuaiwpprd01/2023/06/MBZUAI-Online-Screening-Exam-Instructions.pdf">https://staticcdn.mbzuai.ac.ae/mbzuaiwpprd01/2023/06/MBZUAI-Online-Screening-Exam-Instructions.pdf</a> (this link now returns "not found", so I read the text through search results; copy: <a href="https://www.scribd.com/document/817118009/MBZUAI-Online-Screening-Exam-Instructions">https://www.scribd.com/document/817118009/MBZUAI-Online-Screening-Exam-Instructions</a>)</p>
+</li>
+<li>
+<p><strong><span id="src-O4">[O4]</span></strong> Newer Graduate Admission Online Screening Exam Guide, copy on Scribd, undated: <a href="https://www.scribd.com/document/966283263/MBZUAI-Graduate-Admission-Online-Screening-Exam-Guide">https://www.scribd.com/document/966283263/MBZUAI-Graduate-Admission-Online-Screening-Exam-Guide</a></p>
+</li>
+<li>
+<p><strong><span id="src-O5">[O5]</span></strong> 2023-24 graduate prospectus: <a href="https://staticcdn.mbzuai.ac.ae/mbzuaiwpprd01/2023/08/MBZUAI_Graduate_Programs_Brochure_Sept-2.pdf">https://staticcdn.mbzuai.ac.ae/mbzuaiwpprd01/2023/08/MBZUAI_Graduate_Programs_Brochure_Sept-2.pdf</a></p>
+</li>
+<li>
+<p><strong><span id="src-O6">[O6]</span></strong> PhD in Artificial Intelligence page, used for comparison: <a href="https://mbzuai.ac.ae/academics/phd-programs/doctoral-artificial-intelligence">https://mbzuai.ac.ae/academics/phd-programs/doctoral-artificial-intelligence</a></p>
+</li>
+<li>
+<p><strong><span id="src-O7">[O7]</span></strong> 2023 Entry Exam Instructions, older 45-minute format, copy on Scribd: <a href="https://www.scribd.com/document/664544484/MBZUAI-Entry-Exam-Instructions-2023">https://www.scribd.com/document/664544484/MBZUAI-Entry-Exam-Instructions-2023</a></p>
+</li>
+<li>
+<p><strong><span id="src-O8">[O8]</span></strong> "What is the Screening Exam" portal article, needs your login: <a href="https://apply.mbzuai.ac.ae/ApplicantPortal/s/article/What-is-the-Screening-Exam">https://apply.mbzuai.ac.ae/ApplicantPortal/s/article/What-is-the-Screening-Exam</a></p>
+</li>
+<li>
+<p><strong><span id="src-O9">[O9]</span></strong> <strong>Admission Online Screening Exam Guide, Fall 2027 intake.</strong> 11 pages, last changed 1 October 2026. This is the newest version I found, and I read all of it. Open the link in a normal browser: <a href="https://mbzuaiac-my.sharepoint.com/:b:/g/personal/admission_infosession_mbzuai_ac_ae/IQDp2HylP3QaSLuuWneTnel6AVU0e1brMSYfhY7Fn_vkDnI">https://mbzuaiac-my.sharepoint.com/:b:/g/personal/admission_infosession_mbzuai_ac_ae/IQDp2HylP3QaSLuuWneTnel6AVU0e1brMSYfhY7Fn_vkDnI</a></p>
+</li>
+</ul>
+<h3 id="guide-13-1">Applicant reports</h3>
+<p>Reddit blocks direct page loading, so I read these through search results. Some replies may be missing.</p>
+<ul>
+<li>
+<p><strong><span id="src-R1">[R1]</span></strong> r/MBZUAI recent posts (PhD Computer Vision report, M2 Mac, NLP and Computer Science difficulty, internet drop, December waits): <a href="https://www.reddit.com/r/MBZUAI/new/">https://www.reddit.com/r/MBZUAI/new/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R2">[R2]</span></strong> MSc Computer Science, November 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1ozjk97/screening_exam_info/">https://www.reddit.com/r/MBZUAI/comments/1ozjk97/screening_exam_info/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R3">[R3]</span></strong> Exam pattern and portal error, October 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1o9mhk8/urgent_inspera_integrity_browser_exam_portal_issue/">https://www.reddit.com/r/MBZUAI/comments/1o9mhk8/urgent_inspera_integrity_browser_exam_portal_issue/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R4">[R4]</span></strong> Applied AI, July 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1matdtn/reality_of_screening_exam_mbzuai/">https://www.reddit.com/r/MBZUAI/comments/1matdtn/reality_of_screening_exam_mbzuai/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R5">[R5]</span></strong> Master's, June 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1laqcny/mbzuai_online_exam_help_qty_focus_difficulty/">https://www.reddit.com/r/MBZUAI/comments/1laqcny/mbzuai_online_exam_help_qty_focus_difficulty/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R6">[R6]</span></strong> PhD Machine Learning applicants, February 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1im0epw/phd_at_mbzuai_vs_phd_in_uscanada/">https://www.reddit.com/r/MBZUAI/comments/1im0epw/phd_at_mbzuai_vs_phd_in_uscanada/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R7">[R7]</span></strong> "Surprisingly easy", January 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1ic07tb/just_completed_the_mbzuai_screening_test_for_fall/">https://www.reddit.com/r/MBZUAI/comments/1ic07tb/just_completed_the_mbzuai_screening_test_for_fall/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R8">[R8]</span></strong> Exam difficulty thread, January 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1iapnem/mbzuai_exam_difficulty/">https://www.reddit.com/r/MBZUAI/comments/1iapnem/mbzuai_exam_difficulty/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R9">[R9]</span></strong> Entry exam, April 2024: <a href="https://www.reddit.com/r/MBZUAI/comments/1c4ibd5/entry_exam/">https://www.reddit.com/r/MBZUAI/comments/1c4ibd5/entry_exam/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R10">[R10]</span></strong> Entry exam, April 2023: <a href="https://www.reddit.com/r/MBZUAI/comments/12r6e7v/entry_exam/">https://www.reddit.com/r/MBZUAI/comments/12r6e7v/entry_exam/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R11">[R11]</span></strong> MSc NLP admission story, in Russian: <a href="https://habr.com/ru/articles/981560/">https://habr.com/ru/articles/981560/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R12">[R12]</span></strong> Entry test problems, April 2024: <a href="https://www.reddit.com/r/MBZUAI/comments/1c4w3zc/entry_test_problems/">https://www.reddit.com/r/MBZUAI/comments/1c4w3zc/entry_test_problems/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R13">[R13]</span></strong> Technical issues, April 2024: <a href="https://www.reddit.com/r/MBZUAI/comments/1bswoi3/entry_exam_technical_issues/">https://www.reddit.com/r/MBZUAI/comments/1bswoi3/entry_exam_technical_issues/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R14">[R14]</span></strong> Inspera crash, February 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1ig5z9w/inspera_browser_crashed_during_screening_exam/">https://www.reddit.com/r/MBZUAI/comments/1ig5z9w/inspera_browser_crashed_during_screening_exam/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R15">[R15]</span></strong> Test closed unexpectedly, November 2024: <a href="https://www.reddit.com/r/MBZUAI/comments/1gxp6tf/test_closed_unexpectedly/">https://www.reddit.com/r/MBZUAI/comments/1gxp6tf/test_closed_unexpectedly/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R16">[R16]</span></strong> Robotics entry exam, April 2024: <a href="https://www.reddit.com/r/MBZUAI/comments/1c1lurq/msc_in_robotics_entry_exam/">https://www.reddit.com/r/MBZUAI/comments/1c1lurq/msc_in_robotics_entry_exam/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R17">[R17]</span></strong> Selected for entry exam, February 2024: <a href="https://www.reddit.com/r/MBZUAI/comments/1apwt8s/selected_for_entry_exam/">https://www.reddit.com/r/MBZUAI/comments/1apwt8s/selected_for_entry_exam/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R18">[R18]</span></strong> Entry exam tips, February 2024: <a href="https://www.reddit.com/r/MBZUAI/comments/1avs423/entry_exam_tips/">https://www.reddit.com/r/MBZUAI/comments/1avs423/entry_exam_tips/</a></p>
+</li>
+<li>
+<p><strong><span id="src-R19">[R19]</span></strong> "People who were rejected", July 2025: <a href="https://www.reddit.com/r/MBZUAI/comments/1lqkfmh/people_who_were_rejected/">https://www.reddit.com/r/MBZUAI/comments/1lqkfmh/people_who_were_rejected/</a></p>
+</li>
+</ul>
+<h3 id="guide-13-2">Technical</h3>
+<ul>
+<li><strong><span id="src-T1">[T1]</span></strong> Inspera system requirements, updated 29 October 2026: <a href="https://support.inspera.com/hc/en-us/articles/35448508218397-System-requirements-Inspera-Integrity-Browser-and-Inspera-Resilience-Proctoring">https://support.inspera.com/hc/en-us/articles/35448508218397-System-requirements-Inspera-Integrity-Browser-and-Inspera-Resilience-Proctoring</a></li>
+</ul>
+<h3 id="guide-13-3">Practice material, unofficial</h3>
+<ul>
+<li><strong><span id="src-P1">[P1]</span></strong> Public copy of the instructions, with the wrong 5/8 answer: <a href="https://gist.github.com/TheMR-777/d62b9f7ff62a9a6979540d37767c3c93">https://gist.github.com/TheMR-777/d62b9f7ff62a9a6979540d37767c3c93</a></li>
+<li><strong><span id="src-P2">[P2]</span></strong> mbzuai-prep: <a href="https://github.com/espiNovah/mbzuai-prep">https://github.com/espiNovah/mbzuai-prep</a></li>
+<li><strong><span id="src-P3">[P3]</span></strong> mbzuai-screening-prep: <a href="https://github.com/Bouwles/mbzuai-screening-prep">https://github.com/Bouwles/mbzuai-screening-prep</a></li>
+<li><strong><span id="src-P4">[P4]</span></strong> Entry exam review notes for MBZUAI ML, August 2025: <a href="https://github.com/JiahaoZhang-Public/entry-exam-reveiew-mbzuai-ml">https://github.com/JiahaoZhang-Public/entry-exam-reveiew-mbzuai-ml</a></li>
+<li><strong><span id="src-P5">[P5]</span></strong> mbzuaitest quiz code: <a href="https://github.com/youngancient/mbzuai">https://github.com/youngancient/mbzuai</a></li>
+<li><strong><span id="src-P6">[P6]</span></strong> Master's Admission Test Preparation Book: <a href="https://www.scribd.com/document/974621193/Exam">https://www.scribd.com/document/974621193/Exam</a></li>
+<li><strong><span id="src-P7">[P7]</span></strong> Probability and calculus notes: <a href="https://github.com/alstat/mbzuai-test">https://github.com/alstat/mbzuai-test</a></li>
+</ul>
+</div><div class="pager"><a href="#chapter-36">← Previous</a><a href="#chapter-38">Next →</a></div></article><article class="page" id="chapter-38" hidden><div class="eyebrow">SCREENING GUIDE &nbsp;/&nbsp; FALL 2027 · 14</div><h1>Additional research notes</h1><button class="mark" data-id="38">○ Mark studied</button><details class="outline"><summary>In this section</summary><a href="#guide-14-0">Linear algebra teaching notes (new file)</a><a href="#guide-14-1">Probability additions</a><a href="#guide-14-2">Reported series/pattern questions</a><a href="#guide-14-3">Inspera setup additions (to §10 problems table)</a><a href="#guide-14-4">Demo PIN provenance</a></details><div class="prose"><p>Items checked against other public sources that were missing or only implicit above. Nothing above was rewritten.</p>
+<h3 id="guide-14-0">Linear algebra teaching notes (new file)</h3>
+<ul>
+<li><strong><a href="#chapter-0">Linear Algebra Notes</a></strong> — topic-by-topic from beginner to exam level, with a fully worked example for every topic: vectors/dot product, matrix multiplication, elimination, determinants, inverses, span/rank/nullity/four subspaces, orthogonality/projection/least squares, eigenvalues (incl. the 2×2 shortcut <code>λ² − tr(A)λ + det(A) = 0</code>), diagonalisation, special matrices, SVD/PCA, plus graded drills with a worked answer key. Use it for the "how to compute" behind the §6 bullets.</li>
+<li>SVD explicit form: <code>A = UΣVᵀ</code>, singular values <code>σᵢ = √(eigenvalues of AᵀA)</code>, rank = number of non-zero σᵢ. (Above §6 gives the singular-value facts; the notes §11 work two examples.)</li>
+<li>Eigenvector method, stated once: solve <code>det(A − λI) = 0</code> for λ, then solve <code>(A − λI)v = 0</code>; repeated λ needs a geometric-multiplicity check before claiming diagonalisable (defective example in the notes §8.6).</li>
+</ul>
+<h3 id="guide-14-1">Probability additions</h3>
+<ul>
+<li><strong>Normal distribution:</strong> z-score <code>(x − μ)/σ</code>; about 68% / 95% / 99.7% of mass within 1 / 2 / 3 standard deviations. (CLT in §6 gives the sampling version; this is the single-distribution version.)</li>
+<li><strong>Bayes by frequency table/tree:</strong> instead of juggling the formula, start from a round population (e.g. 10,000), fill counts through sensitivity/false-positive branches, then read off P(disease | positive) from the positive column. Faster and harder to misplace under time pressure.</li>
+<li><strong>Absolute-value inequalities</strong> (reported April 2024 [in §4 table]): <code>|x − a| &lt; r</code> means the interval <code>(a − r, a + r)</code>; <code>|x − a| &gt; r</code> means outside that interval. Endpoint inclusion follows strict/non-strict signs.</li>
+</ul>
+<h3 id="guide-14-2">Reported series/pattern questions</h3>
+<ul>
+<li>At least one 40-question report (§4) includes 3–4 series/pattern items. Cap each at ~60 seconds: try differences, ratios, alternating operations, squares/cubes and interleaved subsequences, and test the options (see §9).</li>
+</ul>
+<h3 id="guide-14-3">Inspera setup additions (to §10 problems table)</h3>
+<ul>
+<li><strong>Inspera password popup hidden behind your browser:</strong> minimise the browser window to reveal the small password window, then click Next.</li>
+<li><strong>Mac "cannot access webcam":</strong> in System Settings → Privacy &amp; Security, grant Inspera Integrity Browser both <strong>Camera</strong> and <strong>Screen Recording</strong>, then Retry in the app. (ARM support itself is per §10 above — Intel/AMD only for Fall 2027.)</li>
+</ul>
+<h3 id="guide-14-4">Demo PIN provenance</h3>
+<ul>
+<li>Older MBZUAI instruction copies (2023 circulation) printed a reusable demo PIN, not needed for the current intake. The Fall 2027 guide (§10) instead emails login/exam/demo PINs after scheduling — <strong>use the PIN in your own email</strong>; do not rely on the old printed one.</li>
+</ul>
+</div><div class="pager"><a href="#chapter-37">← Previous</a><a href="#library">Next →</a></div></article></main></div><script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]; const storage={get(k){try{return localStorage.getItem('atlas-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('atlas-'+k,v)}catch{}}};let checked=new Set;try{checked=new Set(JSON.parse(storage.get('studied')||'[]'))}catch{};document.body.classList.toggle('light',storage.get('theme')==='light');$('#theme').onclick=()=>{document.body.classList.toggle('light');storage.set('theme',document.body.classList.contains('light')?'light':'dark')};function menu(open){document.body.classList.toggle('menu',open);$('#menu').setAttribute('aria-expanded',String(open))}$('#menu').onclick=()=>menu(!document.body.classList.contains('menu'));document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});function update(){for(let a of $$('.chapterlink'))a.classList.toggle('done',checked.has(a.dataset.id));for(let b of $$('.mark')){let v=checked.has(b.dataset.id);b.textContent=v?'✓ Studied':'○ Mark studied';b.setAttribute('aria-pressed',String(v))}$('#count').textContent=checked.size+' of 39 studied';$('#progress').value=checked.size}for(let b of $$('.mark'))b.onclick=()=>{let k=b.dataset.id;checked.has(k)?checked.delete(k):checked.add(k);storage.set('studied',JSON.stringify([...checked]));update()};update();let links=$$('.chapterlink'),pages=$$('.page'),index=pages.map(p=>p.textContent.toLowerCase());$('#search').oninput=e=>{let q=e.target.value.trim().toLowerCase(),n=0;for(let a of links){let p=$('#chapter-'+a.dataset.id),ok=!q||index[pages.indexOf(p)].includes(q);a.hidden=!ok;if(ok)n++}for(let h of $$('#nav h3')){let a=h.nextElementSibling,any=false;while(a&&a.tagName==='A'){if(!a.hidden)any=true;a=a.nextElementSibling}h.hidden=!any}$('#results').textContent=q?(n?n+' matching lessons':'No matches. Try “rank” or “projection”.'):''};function route(){let hash=location.hash.slice(1),target=document.getElementById(hash),p=target?.closest('.page');for(let page of pages)page.hidden=page!==p;$('#library').hidden=!!p;for(let a of links){let on=a.getAttribute('href')==='#'+p?.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}menu(false);document.title=(p?p.querySelector('h1').textContent+' · ':'')+'Vector Atlas';if(target&&target!==p&&p){requestAnimationFrame(()=>target.scrollIntoView())}else window.scrollTo(0,0)}window.addEventListener('hashchange',route);$('#side').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});route();
 </script></body></html>
