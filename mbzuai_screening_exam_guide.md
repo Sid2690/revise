@@ -245,6 +245,21 @@ The guide says the real exam has questions "of varying difficulty" [O9]. Several
 
 ---
 
+### Four quick checks the mock does not cover
+
+Original practice, not reported exam questions. Try answering each before reading the explanation.
+
+| Question | Answer and reasoning |
+|---|---|
+| You standardize all 200 rows, then cross-validate a ridge model. No labels were used in scaling. Is this leakage? | **Yes.** Each validation fold influenced the mean and standard deviation. Fit the scaler on each training fold and use those same fitted values to transform its validation fold. Put the scaler and ridge model in one pipeline. |
+| You have ten measurements per person and want performance on **new people**. Is shuffling rows into stratified folds enough? | **No.** One person's records can land in both training and validation. Split by person, keeping each person entirely in one fold. Stratification alone preserves class balance, not independence. |
+| After `a = [[0]]; b = a[:]; b[0].append(4); b.append([9])`, what does `a` contain? | **`[[0, 4]]`.** Slicing made a new outer list, so `[9]` stays in `b`. The original inner list is shared, so appending `4` is visible through both names. |
+| For a single ReLU unit, let `h = max(0, wx − 1)` and `L = h²/2`. At `w = 2, x = 2`, what is `dL/dw`? What changes at `w = 0`? | **6, then 0.** At the first point the preactivation is 3: multiply the upstream derivative `h = 3` by the active ReLU slope `1` and the input `2`. At the second point the preactivation is −1, so the inactive ReLU blocks the gradient. |
+
+Further reading: [scikit-learn: data leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage), [grouped cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data), [Python: shallow and deep copies](https://docs.python.org/3/library/copy.html).
+
+---
+
 ## 7. A timed mock: 40 questions, 60 minutes
 
 I wrote these. They copy the reported style and not real questions. The split of 16 machine learning, 14 maths and 10 programming is **my estimate** for your programme.
