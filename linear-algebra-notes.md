@@ -3,6 +3,8 @@
 **A worked notebook for the MBZUAI PhD Machine Learning screening exam**  
 [Start from zero](#1-vectors) · [Exam-day route](#exam-day-route) · [Practice](#practice) · [Formula card](#formula-card) · [Companion exam guide](mbzuai_screening_exam_guide.md)
 
+**Prefer the full-length edition?** Read the [expanded reference](handbooks/linear-algebra-reference.md) for the original detailed notes, row-by-row examples, and ML extensions. The same material is available as the [Vector Atlas HTML reader](docs/index.html) (download to open offline).
+
 A matrix can turn a square into a parallelogram, flatten it onto a line, or rotate it without changing its size. Those three pictures explain much of what follows: **determinant** measures the change in area, **rank** counts the directions that survive, and **singular values** tell you how much the matrix stretches in each principal direction.
 
 You don't need to know any of those words yet. Start with two numbers and an arrow.
