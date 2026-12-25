@@ -196,3 +196,14 @@ $("#search").oninput = async (e) => {
       link(hit.url, names[subjects.indexOf(hit.folder)] + " › " + hit.title),
     );
 };
+
+// A selection reveals only this question, never solutions in sibling exercises.
+// Native details/summary also permits a keyboard-only reveal without selecting.
+document.addEventListener('change', event => {
+  const radio = event.target.closest('.choicecheck input[type="radio"]');
+  if (!radio) return;
+  const question = radio.closest('.choicecheck');
+  question.querySelector('.verdict').textContent = radio.dataset.correct === 'true'
+    ? 'Correct. Here is why.' : 'Not quite. Compare your choice with the steps below.';
+  question.querySelector('.solution').open = true;
+});

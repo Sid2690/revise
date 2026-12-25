@@ -461,3 +461,26 @@ figcaption {
     overflow-wrap: break-word;
   }
 }
+
+/* Practice is part of each lesson. Keep the solutions folded until requested. */
+.worked { margin-block: 2rem; }
+.working { margin: .8rem 0 1.25rem; padding-inline-start: 1.75em; }
+.working li { padding-inline-start: .35em; margin-block: .55em; }
+.working li::marker, .exlabel { color: var(--muted); font: 600 .74rem/1.5 ui-monospace, monospace; }
+.prose .drill { border-block: 1px solid var(--line); padding: 1rem 0; margin-top: 2rem; }
+.drill > summary { font-size: 1.05em; }
+.drill > summary small { color: var(--muted); margin-inline-start: .5rem; white-space: nowrap; }
+.drill .exercise + .exercise { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+.drill .solution { margin: .6em 0; padding: .25em 0; border: none; }
+.exlabel { letter-spacing: .08em; }
+.drill .exercise > p { margin: .4em 0 .7em; }
+.choicecheck fieldset { border: none; padding: 0; margin: .45em 0; min-width: 0; }
+.choicecheck legend { padding: 0; margin-bottom: .5em; }
+.choicecheck label { display: flex; align-items: baseline; gap: .65em; padding: .35em .25em; cursor: pointer; }
+.choicecheck label:hover { color: var(--accent); }
+.choicecheck input { flex: 0 0 auto; accent-color: var(--accent); }
+.choicecheck .verdict:not(:empty) { color: var(--accent); font-weight: 600; }
+.choicecheck .verdict:empty { display: none; }
+.outer-lab label { display: block; font-size: .9em; }
+.outer-lab select { max-width: 100%; }
+#la-inverse-method mtable[columnlines] mtd:nth-child(4) { border-left: 1px solid currentColor; padding-inline-start: .55em; }

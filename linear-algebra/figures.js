@@ -105,3 +105,21 @@ for (const id of ["mapAngle", "mapKind"]) $("#" + id).oninput = eig;
 for (const id of ["dshear", "dheight"]) $("#" + id).oninput = detdraw;
 eig();
 detdraw();
+
+// All values here are fixed numerical examples, not user-provided HTML.
+function drawOuterProduct() {
+  const select = document.querySelector('#outer-preset');
+  const examples = [
+    [[2,-1,3],[1,4], 'The second column is four copies of the first. At row two, column two, multiply minus one by four to get minus four.'],
+    [[1,0],[1,0], 'This map keeps the horizontal coordinate and discards the vertical one. Applying it twice gives the same projection.'],
+    [[2,-1,3],[0,0], 'Both column multipliers are zero. Every input lands at the origin and the rank falls from one to zero.']
+  ];
+  const [u,v,note] = examples[select.selectedIndex];
+  function matrix(rows) {
+    return '<mrow><mo>(</mo><mtable>' + rows.map(row => '<mtr>'+row.map(x=>'<mtd><mn>'+String(x).replace('-','−')+'</mn></mtd>').join('')+'</mtr>').join('')+'</mtable><mo>)</mo></mrow>';
+  }
+  document.querySelector('#outer-product-display').innerHTML = '<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>' + matrix(u.map(x=>[x])) + matrix([v]) + '<mo>=</mo>' + matrix(u.map(x=>v.map(y=>x*y))) + '</mrow></math>';
+  document.querySelector('#outer-product-note').textContent = note;
+}
+document.querySelector('#outer-preset').addEventListener('change', drawOuterProduct);
+drawOuterProduct();
