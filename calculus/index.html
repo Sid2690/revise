@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101218">
+<title>Calculus · Revise</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/revise.svg">
+<link rel="stylesheet" href="../assets/theme.css"><script defer src="../assets/reader.js"></script>
+<script defer src="../assets/plot.js"></script><script defer src="figures.js"></script>
+</head><body data-root="../" data-subject="calculus">
+<a class="skip" href="#main">Skip navigation</a>
+<header><div><button id="menu" aria-controls="side" aria-label="Open lesson navigation" aria-expanded="false">☰</button><a class="brand" href="../index.html"><img src="../assets/revise.svg" width="33" height="33" alt=""> Revise</a></div><span class="edition">VECTOR ATLAS &nbsp;/&nbsp; MATHEMATICS</span><button id="theme" aria-label="Switch color theme">◐ &nbsp; Theme</button></header>
+<div class="layout"><aside id="side"><a class="overview" href="../index.html">◈ &nbsp; Study path</a><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search topics or examples…" autocomplete="off"><div id="results" aria-live="polite"></div><nav aria-label="Subjects"><div class="subject"><a class="subjectlink" href="../linear-algebra/index.html"><small>01</small> Linear algebra</a></div>
+<div class="subject"><a class="subjectlink" href="../statistics/index.html"><small>02</small> Statistics</a></div>
+<div class="subject"><a class="subjectlink" href="../calculus/index.html" aria-current="location"><small>03</small> Calculus</a><nav id="lessons" aria-label="Sections"></nav></div></nav></aside>
+<main id="main" tabindex="-1"><article class="page readingpage" id="calc-topic-1" data-unit="Functions and local change" > 
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.01 &nbsp; · &nbsp; FUNCTIONS AND LOCAL CHANGE</div>
+<h1>Functions</h1>
+<div class="prose">
+<p>A fare meter turns distance into a price. If the opening charge is three rupees and each kilometre adds two more, the price for a ride of length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> is</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002B;</mo><mn>2</mn><mi>x</mi></mrow></math></div>
+
+<p>A <em>function</em> assigns one output to each allowed input. Here the domain excludes negative distances. The range of actual prices starts at three; it need not fill the entire set in which the outputs are described. On a graph, each allowed horizontal position has exactly one height.</p>
+
+<p>Feed the price into a second rule that adds ten percent. The combined rule is a <em>composition</em>: distance goes into the fare rule first, then the fare goes into the markup rule. Reversing the steps would mark up the distance, not the price. Polynomials, exponentials, logarithms and trigonometric functions can all be combined this way, provided that every intermediate output is an allowed next input.</p></div></article>
+
+<article class="page readingpage" id="calc-topic-2" data-unit="Functions and local change" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.02 &nbsp; · &nbsp; FUNCTIONS AND LOCAL CHANGE</div>
+<h1>Limits and continuity</h1>
+<div class="prose">
+<p>A graph can approach a definite height even if someone has erased the point at that exact position. To find the <em>limit</em>, inspect the neighbouring heights; to test <em>continuity</em>, also inspect the point itself.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><mo>&#x0003D;</mo><mi>x</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width="2em" /><mi>x</mi><mo>&#x02260;</mo><mn>1</mn></mrow></math></div>
+
+<p>Cancelling the factor is legal nearby, not at one. As the input approaches one from either side the output approaches two. Defining the missing value to be two would close the hole; defining it as seven would leave the same limit but break continuity.</p>
+
+<figure><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="A curve approaching a value at a point, with a hole"><defs><pattern id="gca1" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="180" rx="14" fill="url(#gca1)"/><g transform="translate(40 150) scale(1 -1)"><path d="M-20 0H230M0 -18V130" stroke="#626782"/><path d="M5 95 C60 80 95 70 120 66" fill="none" stroke="#b3a7ff" stroke-width="3"/><path d="M145 63 C185 58 215 45 235 25" fill="none" stroke="#b3a7ff" stroke-width="3"/><circle cx="132" cy="64" r="5" fill="none" stroke="#c3ff97" stroke-width="2"/><circle cx="132" cy="64" r="0" fill="#c3ff97"/><path d="M132 64 L132 0" stroke="#c3ff97" stroke-width="1.5" stroke-dasharray="3 3"/></g><text x="180" y="70" fill="#caf49d" font-size="11">limit approaching</text><text x="180" y="150" fill="#adb3c3" font-size="11">the value f(a) need not be</text></svg><figcaption>Approaching a point from both sides. The open circle is a hole: the limit exists even if f(a) itself is missing or different.</figcaption></figure>
+
+<p>One-sided limits matter when the rules differ on the two sides. A jump cannot be patched by changing a single point. And obtaining zero over zero by substitution tells you only that substitution failed, not that the limit fails to exist.</p></div></article>
+
+<article class="page readingpage" id="calc-topic-8" data-unit="Functions and local change" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.03 &nbsp; · &nbsp; FUNCTIONS AND LOCAL CHANGE</div>
+<h1>Limits with a guarantee</h1>
+<div class="prose">
+<p>Suppose a measuring device reports <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>x</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> and the desired reading is five. A customer wants the output within one hundredth. How close must the input be to two? Its error gets multiplied by three, so a tolerance of one three-hundredth at the input suffices.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>x</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mn>5</mn><mo stretchy="false">&#x0007C;</mo><mo>&#x0003D;</mo><mn>3</mn><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x0007C;</mo></mrow></math></div>
+
+<p>A limit makes this promise for <em>every</em> requested output tolerance, however small. Write the requested tolerance as <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math> and your input allowance as <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math>. For this device choose <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><mo>&#x0003D;</mo><mi>&#x003B5;</mi><mo>&#x0002F;</mo><mn>3</mn></mrow></math>.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0</mn><mo>&#x0003C;</mo><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mi>&#x003B4;</mi><mtext>&#x000A0;</mtext><mo>&#x021D2;</mo><mtext>&#x000A0;</mtext><mo stretchy="false">&#x0007C;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>L</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mi>&#x003B5;</mi></mrow></math></div>
+
+<p>The order matters. First someone chooses the output tolerance; then you must find an input allowance that works for every neighbouring input. The strict lower bound on the left excludes the point itself. Continuity adds the requirement <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>L</mi></mrow></math>.</p>
+
+<details class="understand">
+<summary>Can two one-sided limits exist but the two-sided limit fail?</summary>
+<p>Yes. A step that equals −1 to the left of zero and +1 to its right has different one-sided limits. Defining the value at zero cannot fix the jump.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-3" data-unit="Functions and local change" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.04 &nbsp; · &nbsp; FUNCTIONS AND LOCAL CHANGE</div>
+<h1>The derivative: instantaneous rate of change</h1>
+<div class="prose">
+<p>Between two positions a car has an average speed. To measure speed at one instant, shorten the interval and follow the average. You never divide by an interval of length zero. You ask what the quotient approaches.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>lim</mo><mrow><mi>h</mi><mo>&#x02192;</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></math></div>
+
+<figure><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Secant lines approaching the tangent line at a point on a curve"><defs><pattern id="gca2" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="180" rx="14" fill="url(#gca2)"/><g transform="translate(45 150) scale(1 -1)"><path d="M-20 0H230M0 -18V130" stroke="#626782"/><path d="M10 8 C70 40 110 75 150 95 C190 115 220 118 240 112" fill="none" stroke="#b3a7ff" stroke-width="3"/><path d="M55 28 L180 103" stroke="#c3ff97" stroke-width="2" stroke-dasharray="4 4"/><path d="M110 66 L180 103" stroke="#c3ff97" stroke-width="2" stroke-dasharray="4 4"/><path d="M150 95 L215 128" stroke="#c3ff97" stroke-width="2.5"/><circle cx="150" cy="95" r="4" fill="#c3ff97"/><circle cx="180" cy="107" r="3" fill="#d1d8ea"/></g><text x="205" y="48" fill="#caf49d" font-size="11">tangent = derivative</text><text x="70" y="150" fill="#adb3c3" font-size="11">dashed: secants closing in</text></svg><figcaption>Secant slopes approach the tangent slope. That limiting slope is f&prime;(x): how fast f is changing right at x.</figcaption></figure>
+
+<p>On the parabola <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> start at one. Expanding the difference gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>h</mi><mo>&#x0002B;</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></math>. Dividing by the nonzero step gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002B;</mo><mi>h</mi></mrow></math>, so the limiting slope is two. In the plot the second point moves; the first stays put.</p>
+
+<section class="labfig">
+<div class="eyebrow">EXPLORE / FIGURE 03</div>
+<h3>Watch the secant become a tangent</h3>
+<p>The first point is fixed at (1,1) on y = x². Slide the second point toward it. The secant approaches the tangent without ever dividing by zero.</p>
+<div class="labcontrols"><label>Horizontal step h <input id="secH" type="range" min="0.025" max="1.5" step="0.025" value="1"></label></div><svg id="fig3" role="img" aria-label="Watch the secant become a tangent" viewBox="0 0 520 240"></svg><output id="read3" aria-live="polite"></output></section>
+
+<p>Positive slope means locally rising and negative slope means falling. A zero derivative alone does not distinguish a peak, a valley or a horizontal crossing. If the function is position, its first derivative is velocity and its second is acceleration.</p>
+
+<h3>Rules for building derivatives</h3>
+
+<p>Simple changes add, and a constant multiplier passes through differentiation. In a product, either factor can change. In a composition, the outer rate is multiplied by the rate at which its input changes.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>f</mi><mi>g</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><msup><mi>f</mi><mi>&#x02032;</mi></msup><mi>g</mi><mo>&#x0002B;</mo><mi>f</mi><msup><mi>g</mi><mi>&#x02032;</mi></msup></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo>&#x02218;</mo><mi>g</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><msup><mi>g</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>4</mn></msup></mrow></math>, the fourth-power rule supplies the outer rate, and the inner expression changes three times as fast as <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math>. The result is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12</mn><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup></mrow></math>, or 768 at one.</p>
+
+<details class="booknote">
+<summary>Other derivative rules</summary>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mi>n</mi></msup><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></div>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo>&#x0002F;</mo><mi>g</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mi>g</mi><mo>&#x02212;</mo><mi>f</mi><msup><mi>g</mi><mi>&#x02032;</mi></msup></mrow><mrow><msup><mi>g</mi><mn>2</mn></msup></mrow></mfrac><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo>&#x02260;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mi>x</mi></msup><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mi>x</mi></msup></mrow></math></div>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>ln</mi><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>x</mi><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0003E;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>sin</mi><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>cos</mi><mi>x</mi><mo>&#x0002C;</mo><mspace width="2em" /><mo stretchy="false">&#x00028;</mo><mi>cos</mi><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>sin</mi><mi>x</mi></mrow></math></div></details></div></article>
+
+<article class="page readingpage" id="calc-topic-9" data-unit="Functions and local change" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.05 &nbsp; · &nbsp; FUNCTIONS AND LOCAL CHANGE</div>
+<h1>The derivative as the best local line</h1>
+<div class="prose">
+<p>Near its point of contact, a tangent line does more than look similar to the curve. It predicts the change with an error that shrinks faster than the step itself. This is what it means to be differentiable.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mi>h</mi><mo>&#x0002B;</mo><mi>o</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>For a square with side two, extending the sides by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math> adds two strips with total area <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>h</mi></mrow></math> and a tiny corner with area <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow></math>. The line predicts the strips exactly and misses only the corner. Divide that error by the step: what remains tends to zero.</p>
+
+<p>Over the whole interval from one to three, the secant slope of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> is four. At two its derivative is also four. The mean value theorem guarantees such a point when the curve is continuous on the closed interval and differentiable inside it. It does not say the point is always the midpoint.</p>
+
+<details class="understand">
+<summary>Why is |x| not differentiable at zero although it is continuous?</summary>
+<p>The one-sided linear slopes are −1 and +1. No single linear term can absorb first-order changes on both sides.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-10" data-unit="Functions and local change" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.06 &nbsp; · &nbsp; FUNCTIONS AND LOCAL CHANGE</div>
+<h1>Implicit derivatives and inverse functions</h1>
+<div class="prose">
+<p>A point sliding around a circle must change height when it changes horizontal position. You need not solve for the height first. Differentiate the constraint, remembering that the height is itself changing with the horizontal coordinate.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>25</mn></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mn>2</mn><mi>y</mi><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+
+<p>At <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math> the slope is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math>. At <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> division by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math> fails, matching the vertical tangent. For a smooth relation <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>, a nonzero <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mi>y</mi></msub></mrow></math> lets the relation describe a local function of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> with slope <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msub><mi>F</mi><mi>x</mi></msub><mo>&#x0002F;</mo><msub><mi>F</mi><mi>y</mi></msub></mrow></math>.</p>
+
+<p>Now interchange a graph’s input and output axes. Rise becomes run, so a differentiable local inverse has reciprocal slope wherever the original slope is nonzero:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>f</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+<details class="understand">
+<summary>Why does the inverse of x³ have a problem at zero?</summary>
+<p>The original derivative is zero. The inverse cube-root function is continuous but does not have a finite derivative at zero.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-4" data-unit="Accumulation and approximation" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.07 &nbsp; · &nbsp; ACCUMULATION AND APPROXIMATION</div>
+<h1>The integral: accumulation and area</h1>
+<div class="prose">
+<p>A tap changes its flow rate throughout a minute. Multiplying the final rate by the whole minute ignores the earlier flow. Instead, divide the minute into short intervals. Within each one multiply its width by a representative rate and add the amounts.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><msub><mo>lim</mo><mrow><mo>&#x02016;</mo><mi>P</mi><mo>&#x02016;</mo><mo>&#x02192;</mo><mn>0</mn></mrow></msub><munder><mo>&#x02211;</mo><mi>i</mi></munder><mi>f</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x0002A;</mo></msubsup><mo stretchy="false">&#x00029;</mo><mi>&#x00394;</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math></div>
+
+<figure><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Area under a curve approximated by rectangles"><defs><pattern id="gca3" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="180" rx="14" fill="url(#gca3)"/><g transform="translate(45 150) scale(1 -1)"><path d="M-20 0H230M0 -15V125" stroke="#626782"/><rect x="20" y="0" width="34" height="38" fill="#a197ff" fill-opacity=".3"/><rect x="54" y="0" width="34" height="62" fill="#a197ff" fill-opacity=".3"/><rect x="88" y="0" width="34" height="86" fill="#a197ff" fill-opacity=".3"/><rect x="122" y="0" width="34" height="102" fill="#a197ff" fill-opacity=".3"/><rect x="156" y="0" width="34" height="108" fill="#a197ff" fill-opacity=".3"/><rect x="190" y="0" width="34" height="100" fill="#a197ff" fill-opacity=".3"/><path d="M15 40 C70 70 120 105 170 112 C205 115 225 108 235 100" fill="none" stroke="#b3a7ff" stroke-width="3"/></g><text x="150" y="165" fill="#caf49d" font-size="11">area = integral</text></svg><figcaption>Rectangles stack up to the area under the curve; thinner rectangles, better approximation, exact in the limit.</figcaption></figure>
+
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02016;</mo><mi>P</mi><mo>&#x02016;</mo></mrow></math> denotes the widest interval in the partition. On a graph each small product is a rectangle’s signed area. Above the axis it contributes positively; below the axis it subtracts. That distinction matters for a tap that can drain as well as fill. A definite integral gives <em>net</em> accumulation; geometric area uses the absolute value of the height.</p>
+
+<section class="labfig">
+<div class="eyebrow">FIGURE / ACCUMULATION</div>
+<h3>Measure the same area with narrower strips</h3>
+<div class="labcontrols"><label>Number of strips <input type="range" min="1" max="40" value="4" id="stripN"></label></div><svg id="stripplot" viewBox="0 0 520 220" role="img" aria-label="Left-endpoint rectangle approximation under y equals x squared from zero to one"></svg><output id="stripread" aria-live="polite"></output></section>
+
+<p>For the rising curve <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> on the unit interval, every left endpoint lies below the rest of its strip. Increasing the number of strips reduces the missing area. The limiting total is one third. The next section shows why subtracting two antiderivative values gives that same total without drawing any rectangles.</p></div></article>
+
+<article class="page readingpage" id="calc-extension-19" data-unit="Accumulation and approximation" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.08 &nbsp; · &nbsp; ACCUMULATION AND APPROXIMATION</div>
+<h1>The fundamental theorem: why rates undo accumulation</h1>
+<div class="prose">
+<p>Watch a running total as its right endpoint moves. Advancing by a small distance adds one thin strip. Divide the new area by that distance and you get the <em>average height</em> over the strip.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>x</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>t</mi></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>h</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mn>1</mn><mi>h</mi></mfrac><msubsup><mo>&#x0222B;</mo><mi>x</mi><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>h</mi></mrow></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>t</mi></mrow></math></div>
+
+<p>If the height is continuous at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math>, its average on that shrinking interval approaches <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. The derivative of the running total is therefore the original height. In reverse, an antiderivative <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math> records the accumulation up to a constant, so its endpoint difference gives the integral.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>t</mi><mo>&#x0003D;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>For a moving upper limit, include its speed. An area ending at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> advances at rate <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>x</mi></mrow></math> times the height at that endpoint. For a cosine integrand the resulting derivative is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>x</mi><mi>cos</mi><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
+
+<details class="booknote">
+<summary>What if both limits move?</summary>
+<p>Treat the upper and lower endpoints as two moving totals measured from a common start. The upper contributes its height times its speed; subtract the corresponding lower contribution.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mrow><mi>u</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>v</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>t</mi></mrow></math></div>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>I</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo><msup><mi>v</mi><mi>&#x02032;</mi></msup><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><msup><mi>u</mi><mi>&#x02032;</mi></msup></mrow></math></div></details></div></article>
+
+<article class="page readingpage" id="calc-topic-7" data-unit="Accumulation and approximation" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.09 &nbsp; · &nbsp; ACCUMULATION AND APPROXIMATION</div>
+<h1>Substitution, exponential change and local estimates</h1>
+<div class="prose">
+<p>A change of variable is useful when the rate at which the new variable moves is already present in the integrand. For the expression below, use <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>1</mn></mrow></math>. The factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>x</mi><mspace width="0.167em" /><mi>d</mi><mi>x</mi></mrow></math> is exactly <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>u</mi></mrow></math>; the old endpoints zero and two become one and five.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>2</mn></msubsup><mn>2</mn><mi>x</mi><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>1</mn><mn>5</mn></msubsup><msup><mi>u</mi><mn>3</mn></msup><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
+
+<p>Evaluating the fourth power at five and one and dividing the difference by four gives 156.</p>
+
+<p>An exponential makes the same chain rule easy to see in reverse. Its output and its derivative differ only by the rate constant:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mo>&#x0003D;</mo><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow></math></div>
+
+<p>A positive constant gives growth and a negative one decay. Over equal time intervals the amount changes by equal <em>factors</em>, not equal differences.</p>
+
+<p>A derivative can also save arithmetic. Near 100, the square root rises by about <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>20</mn></mrow></math> per input unit. For an input increase of 0.4, the tangent predicts <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>100.4</mn></mrow></msqrt><mo>&#x02248;</mo><mn>10.02</mn></mrow></math>. This is a local estimate, not an identity; curvature accounts for the small remaining error.</p></div></article>
+
+<article class="page readingpage" id="calc-topic-11" data-unit="Accumulation and approximation" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.10 &nbsp; · &nbsp; ACCUMULATION AND APPROXIMATION</div>
+<h1>Integration: substitution and parts</h1>
+<div class="prose">
+<p>Look at an integral before choosing a technique. If an inner expression and its derivative appear together, substitution can remove both. If you see a product whose first factor becomes simpler when differentiated, integration by parts can move a derivative onto that factor.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mn>2</mn><mi>x</mi><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mi>u</mi></msup><mspace width="0.167em" /><mi>d</mi><mi>u</mi><mo>&#x0003D;</mo><mi>e</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></div>
+
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>. In contrast, for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup></mrow></math> the extra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> does not belong to the exponential’s inner derivative. Start from the product rule, integrate it, and move one term to the other side:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x0222B;</mo><mi>u</mi><mspace width="0.167em" /><mi>d</mi><mi>v</mi><mo>&#x0003D;</mo><mi>u</mi><mi>v</mi><mo>&#x02212;</mo><mo>&#x0222B;</mo><mi>v</mi><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math></div>
+
+<p>Choose <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mi>x</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>v</mi><mo>&#x0003D;</mo><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em" /><mi>d</mi><mi>x</mi></mrow></math>. The new integral has no factor of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math>. From zero to one, the boundary product contributes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math>, and the remaining integral contributes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math>. The difference is one. Differentiating your antiderivative is a quick check on either technique.</p>
+
+<details class="understand">
+<summary>Does the signed integral of x on [−1,1] give the geometric area between the curve and the axis?</summary>
+<p>No. Signed contributions cancel to zero. The geometric area is <math aria-label="\int_{-1}^1|x|\,dx=1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x0222B;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo stretchy="false">&#x0007C;</mo><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-12" data-unit="Accumulation and approximation" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.11 &nbsp; · &nbsp; ACCUMULATION AND APPROXIMATION</div>
+<h1>Improper integrals and convergence</h1>
+<div class="prose">
+<p>An infinitely long tail can enclose a finite area. Do not substitute infinity into an antiderivative as though it were a number. Integrate to a finite endpoint <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> first, then ask what the answer tends to.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mn>1</mn><mi>R</mi></msubsup><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mn>1</mn><mi>R</mi></mfrac></mrow></math></div>
+
+<p>The limiting area is one. For the slower decay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>x</mi></mrow></math>, the corresponding area is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><mi>R</mi></mrow></math>, which never settles. A height approaching zero is necessary for many familiar decreasing tails but is not enough to give finite area.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mn>1</mn><mo>&#x0221E;</mo></msubsup><msup><mi>x</mi><mrow><mo>&#x02212;</mo><mi>p</mi></mrow></msup><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mfrac><mn>1</mn><mrow><mi>p</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0003E;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>At infinity the integral diverges for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math>. Near zero the condition reverses: on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math> the power is integrable precisely for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math>. If the integrand blows up inside an interval, split there and check each side separately.</p>
+
+<details class="understand">
+<summary>Why is the ordinary improper integral of 1/x on [−1,1] not zero?</summary>
+<p>The two sides diverge separately. Symmetric cancellation gives a principal value, a different definition, not a convergent improper integral.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-13" data-unit="Accumulation and approximation" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.12 &nbsp; · &nbsp; ACCUMULATION AND APPROXIMATION</div>
+<h1>Sequences, series and remainder control</h1>
+<div class="prose">
+<p>Keep half a sheet of paper, then half of what remains, then half the next remainder. The number of pieces grows without bound, yet their total area approaches one sheet. A <em>series</em> converges when its sequence of partial sums has a finite limit.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>r</mi><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo>&#x0002B;</mo><msup><mi>r</mi><mi>n</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mi>r</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>r</mi></mrow></mfrac><mspace width="1em" /><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02260;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>When <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>r</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0003C;</mo><mn>1</mn></mrow></math> the leftover power vanishes. For other series, comparison with a known series or a limiting ratio strictly below one can establish absolute convergence. Terms tending to zero alone do not suffice: the harmonic series diverges.</p>
+
+<p>A Taylor polynomial raises a related question: how much have the omitted terms cost? If the next derivative has absolute value at most <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math> between the expansion point and the target, the remainder satisfies</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>R</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><mfrac><mrow><mi>M</mi><mo stretchy="false">&#x0007C;</mo><mi>x</mi><mo>&#x02212;</mo><mi>a</mi><msup><mo stretchy="false">&#x0007C;</mo><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x00021;</mo></mrow></mfrac></mrow></math></div>
+
+<p>For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mn>0.1</mn></mrow></msup></mrow></math> the quadratic estimate is 1.105. The next derivative stays below 1.11 on the interval, so the error is less than 0.000186. An infinite Taylor expansion represents the function only where its remainders tend to zero.</p>
+
+<details class="understand">
+<summary>The ratio test gives a limiting ratio of 1. Does that prove convergence?</summary>
+<p>No. Both <math aria-label="\sum 1/n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math> and <math aria-label="\sum 1/n^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math> give ratio 1; the first diverges and the second converges. Use another test.</p></details></div></article>
+
+<article class="page readingpage" id="calc-extension-21" data-unit="Accumulation and approximation" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.13 &nbsp; · &nbsp; ACCUMULATION AND APPROXIMATION</div>
+<h1>Approximation in practice: quadrature and root finding</h1>
+<div class="prose">
+<p>If the only known heights are at the ends of an interval, join them with a chord. The area below that line is the width times the average endpoint height. This is one panel of the trapezoid rule.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x02248;</mo><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow><mn>2</mn></mfrac></mrow></math></div>
+
+<p>For the convex curve <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> on the unit interval, one panel gives one half and two equal panels give three eighths. Both exceed the true third: the chords lie above the curve.</p>
+
+<p>Newton’s method uses a <em>tangent</em> rather than a chord. To find a zero, follow the tangent to its horizontal intercept and use that intercept as your next estimate.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mi>k</mi></msub><mo>&#x02212;</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+<p>For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>2</mn></mrow></math> starting at one, the next values are <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>17</mn><mo>&#x0002F;</mo><mn>12</mn></mrow></math>. Near a simple root the improvement can be rapid. Far away a tangent can miss badly, particularly when its slope is small.</p>
+
+<details class="understand">
+<summary>When is bisection preferable to a pure Newton step?</summary>
+<p>If you know a continuous function has opposite signs at the ends of a bracket but cannot trust its derivative or initial guess, bisection keeps the root bracketed and halves the interval each step.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-5" data-unit="Changing several inputs" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.14 &nbsp; · &nbsp; CHANGING SEVERAL INPUTS</div>
+<h1>Several variables: partials, gradient, Taylor</h1>
+<div class="prose">
+<p>On a hillside, one step east and one step north need not gain the same height. A partial derivative measures one of these slopes while holding the other coordinate fixed. The <em>gradient</em> collects the slopes into one vector.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi><mo>&#x0002C;</mo><mspace width="2em" /><mo>&#x02207;</mo><mi>f</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>&#x0002C;</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>At <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> the gradient is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>12</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. For a short eastward step the predicted gain is twelve times the step; for a northward step it is four times the step. For any unit direction <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>, take the dot product <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02207;</mo><mi>f</mi><mo>&#x000B7;</mo><mi>d</mi></mrow></math>. It is largest when the direction aligns with the gradient.</p>
+
+<p>A first-order Taylor estimate uses that same dot product for an arbitrary small displacement <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math>. The next correction uses a matrix of second derivatives called the <em>Hessian</em>.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>f</mi><mo>&#x02248;</mo><mo>&#x02207;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup><mi>h</mi><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>h</mi><mi>T</mi></msup><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mi>h</mi></mrow></math></div>
+
+<p>The linear term predicts the tangent plane; the quadratic term describes how the surface bends away from it. The estimate is local and requires appropriate smoothness near the expansion point.</p></div></article>
+
+<article class="page readingpage" id="calc-topic-14" data-unit="Changing several inputs" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.15 &nbsp; · &nbsp; CHANGING SEVERAL INPUTS</div>
+<h1>Jacobians: local maps in several dimensions</h1>
+<div class="prose">
+<p>A machine with two inputs may also have several outputs. A small step in the first input changes every output a little. Stack those changes in a column; repeat for each input. The resulting matrix is the <em>Jacobian</em>.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>x</mi><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>J</mi><mi>F</mi></msub><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>At <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> a step of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.01</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>0.02</mn><mo stretchy="false">&#x00029;</mo></mrow></math> predicts an output change of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.02</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>0.01</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. The actual change is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.0201</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>0.0102</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. The discrepancies are products of small steps; relative to step length they vanish as the step shrinks.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>J</mi><mrow><mi>G</mi><mo>&#x02218;</mo><mi>F</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>J</mi><mi>G</mi></msub><mo stretchy="false">&#x00028;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mi>J</mi><mi>F</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>For two machines in series, the first Jacobian predicts the intermediate change and the second acts on that change. The order of the matrices is forced by the journey. For a scalar output the Jacobian has just one row, the transpose of the gradient.</p>
+
+<details class="understand">
+<summary>Why is checking partial derivatives only along the coordinate axes not enough?</summary>
+<p>Those tests inspect special directions. Differentiability requires a single linear approximation with negligible relative error for all sufficiently small displacements.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-6" data-unit="Changing several inputs" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.16 &nbsp; · &nbsp; CHANGING SEVERAL INPUTS</div>
+<h1>Optimisation: finding tops, bottoms and best steps</h1>
+<div class="prose">
+<p>To find the lowest point on a smooth track, look for a horizontal tangent, but do not stop looking at the endpoints. A horizontal tangent is a candidate, not a guarantee: a track can flatten momentarily while continuing uphill.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mn>1</mn></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>At two the slope changes from negative to positive and the height is one. The positive second derivative confirms the local minimum. The square is never negative, so this particular minimum is also global.</p>
+
+<figure><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Gradient descent steps down a parabola toward its minimum"><defs><pattern id="gca4" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="180" rx="14" fill="url(#gca4)"/><g transform="translate(45 155) scale(1 -1)"><path d="M-20 0H230M0 -15V135" stroke="#626782"/><path d="M15 118 C70 40 110 12 150 10 C190 12 225 45 240 105" fill="none" stroke="#b3a7ff" stroke-width="3"/><path d="M28 103 L78 48 L118 22 L142 12" stroke="#c3ff97" stroke-width="2.5" fill="none"/><g fill="#c3ff97"><circle cx="28" cy="103" r="4"/><circle cx="78" cy="48" r="4"/><circle cx="118" cy="22" r="4"/></g><circle cx="150" cy="10" r="5" fill="none" stroke="#c3ff97" stroke-width="2"/></g><text x="165" y="150" fill="#caf49d" font-size="11">minimum</text><text x="60" y="38" fill="#caf49d" font-size="11">step against the slope</text></svg><figcaption>Gradient descent: repeatedly step downhill, against the gradient. Steps shrink as the slope flattens near the minimum.</figcaption></figure>
+
+<p>If solving the slope equation directly is difficult, step downhill repeatedly. The learning rate <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> sets the step scale.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mi>k</mi></msub><mo>&#x02212;</mo><mi>&#x003B7;</mi><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> with rate one quarter, each step halves the current value: starting at four gives two, one and one half. A very large rate can overshoot and increase the objective. In several dimensions replace the slope by the gradient.</p></div></article>
+
+<article class="page readingpage" id="calc-topic-15" data-unit="Changing several inputs" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.17 &nbsp; · &nbsp; CHANGING SEVERAL INPUTS</div>
+<h1>Curvature, convexity and constrained extrema</h1>
+<div class="prose">
+<p>The Hessian measures how a surface bends along every direction. At a stationary point, positive definite curvature gives a strict local minimum; mixed positive and negative curvature gives a saddle. A zero curvature direction can leave the test inconclusive.</p>
+
+<p>For a differentiable convex function on a convex domain, a stationary point is already a global minimum. A constraint changes the question: directions that leave the permitted set do not count as possible improvements.</p>
+
+<p>Maximize the product <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mi>y</mi></mrow></math> on the line segment <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>6</mn></mrow></math> in the first quadrant. At a smooth interior optimum the objective’s gradient must be normal to the permitted line, just like the constraint’s gradient.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>The two coordinates must agree, giving <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> with product nine. Both endpoints give zero. Checking them is what turns the interior candidate into the maximum on the full segment.</p>
+
+<details class="understand">
+<summary>Can zero second derivative decide whether x=0 is a minimum?</summary>
+<p>No. At zero, x⁴ has a strict minimum, −x⁴ a strict maximum, and x³ neither. All three second derivatives vanish there.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-16" data-unit="Changing several inputs" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.18 &nbsp; · &nbsp; CHANGING SEVERAL INPUTS</div>
+<h1>Multiple integrals and changing coordinates</h1>
+<div class="prose">
+<p>Cover a disk with narrow rings cut into tiny wedges. A wedge of fixed angular width becomes wider the farther it is from the centre. Its sides are approximately <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>r</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mspace width="0.167em" /><mi>d</mi><mi>&#x003B8;</mi></mrow></math>, not <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>r</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>&#x003B8;</mi></mrow></math>.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>r</mi><mi>cos</mi><mi>&#x003B8;</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>y</mi><mo>&#x0003D;</mo><mi>r</mi><mi>sin</mi><mi>&#x003B8;</mi></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mi>A</mi><mo>&#x0003D;</mo><mi>r</mi><mspace width="0.167em" /><mi>d</mi><mi>r</mi><mspace width="0.167em" /><mi>d</mi><mi>&#x003B8;</mi></mrow></math></div>
+
+<p>To total squared distance from the centre over the unit disk, the integrand becomes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></math>. The extra factor from the area element makes the radial integrand cubic.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msubsup><mspace width="negativethinmathspace" /><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>r</mi><mn>3</mn></msup><mspace width="0.167em" /><mi>d</mi><mi>r</mi><mspace width="0.167em" /><mi>d</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mi>&#x003C0;</mi><mn>2</mn></mfrac></mrow></math></div>
+
+<p>Divide by the disk’s area to get mean squared radius one half. More generally a smooth one-to-one coordinate change scales each tiny area or volume by the <em>absolute determinant of its Jacobian</em>. Only its magnitude is needed for unsigned area.</p>
+
+<details class="understand">
+<summary>What goes wrong if you forget r?</summary>
+<p>You give inner and outer rings equal weight per unit radius. Outer rings have greater circumference, hence greater area.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-17" data-unit="Fields and motion" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.19 &nbsp; · &nbsp; FIELDS AND MOTION</div>
+<h1>Line integrals, circulation and flux</h1>
+<div class="prose">
+<p>Walk through a wind field carrying a small sail. The component of wind along your motion does work; wind at right angles contributes nothing to work along the path. Multiply the field by each tiny displacement using a dot product and add.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>&#x0222B;</mo><mi>C</mi></msub><mi>F</mi><mo>&#x000B7;</mo><mi>d</mi><mi>r</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><msup><mi>r</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>t</mi></mrow></math></div>
+
+<p>If the field is a gradient, the integrand is the rate of change of its potential along your walk. For the potential <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></math>, moving from the origin to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math> costs a potential difference of five, regardless of route.</p>
+
+<p>For the rotating field <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, walk counterclockwise around the unit circle. The field equals the unit tangent everywhere. The circulation is therefore <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math>, not zero. Green’s theorem gives the same result by integrating the planar curl, two, over the disk.</p>
+
+<p><em>Flux</em> counts the field crossing a boundary, not flowing along it. Replace the tangent by a consistently oriented unit normal and weight by the small length or area element.</p>
+
+<details class="understand">
+<summary>Does knowing that curl vanishes guarantee a potential on any domain?</summary>
+<p>Not without domain conditions. A hole can permit nonzero circulation around a missing point. A smooth curl-free field on a simply connected open region has a potential.</p></details></div></article>
+
+<article class="page readingpage" id="calc-extension-20" data-unit="Fields and motion" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.20 &nbsp; · &nbsp; FIELDS AND MOTION</div>
+<h1>Arc length, surfaces and the balance laws</h1>
+<div class="prose">
+<p>A short time step along a parametrized path produces a displacement with length approximately equal to speed times elapsed time. Adding those lengths, rather than the signed displacements, gives the distance traveled.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mo>&#x02016;</mo><msup><mi>r</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02016;</mo><mspace width="0.167em" /><mi>d</mi><mi>t</mi></mrow></math></div>
+
+<p>A unit circle traced once at unit speed has length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math>. A surface has two parameter directions; the length of their tangent cross product gives the patch’s area scale. Orient that patch with a unit normal to measure signed flow through it.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>&#x0222C;</mo><mrow><mo>&#x02202;</mo><mi>V</mi></mrow></msub><mi>F</mi><mo>&#x000B7;</mo><mi>n</mi><mspace width="0.167em" /><mi>d</mi><mi>S</mi><mo>&#x0003D;</mo><msub><mo>&#x0222D;</mo><mi>V</mi></msub><mo>&#x02207;</mo><mo>&#x000B7;</mo><mi>F</mi><mspace width="0.167em" /><mi>d</mi><mi>V</mi></mrow></math></div>
+
+<p>Interior patch flows cancel in pairs, leaving only the outer boundary in this divergence theorem. For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math> on the unit sphere, the outward field component is one, so flux is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>&#x003C0;</mi></mrow></math>. Inside, divergence is three. Multiplying it by the ball’s volume <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>3</mn></mrow></math> gives the same total.</p>
+
+<details class="understand">
+<summary>What is the circulation counterpart of this flux balance?</summary>
+<p>Stokes’ theorem: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x0222E;</mo><mrow><mo>&#x02202;</mo><mi>S</mi></mrow></msub><mi>F</mi><mo>&#x000B7;</mo><mi>d</mi><mi>r</mi><mo>&#x0003D;</mo><msub><mo>&#x0222C;</mo><mi>S</mi></msub><mo stretchy="false">&#x00028;</mo><mo>&#x02207;</mo><mo>&#x000D7;</mo><mi>F</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><mi>n</mi><mspace width="0.167em" /><mi>d</mi><mi>S</mi></mrow></math> for a suitably smooth field and oriented surface. The boundary direction and normal must agree by the right-hand rule.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-18" data-unit="Fields and motion" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.21 &nbsp; · &nbsp; FIELDS AND MOTION</div>
+<h1>Differential equations and numerical approximation</h1>
+<div class="prose">
+<p>A cooling process loses a fixed <em>fraction</em> of its remaining excess temperature per unit time. Its differential equation gives a slope at every state, not an explicit temperature. An initial reading picks out one trajectory.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn><mi>y</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>y</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow></math></div>
+
+<p>When a closed-form answer is unavailable, take a small step using the current slope. Euler’s method treats that slope as constant until the next reading.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>y</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>y</mi><mi>k</mi></msub><mo>&#x0002B;</mo><mi>h</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mi>k</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Two steps of length one quarter give one half and then one quarter. At time one half the exact answer is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x02248;</mo><mn>0.368</mn></mrow></math>: each step used a slope that was already changing. Here the numerical update multiplies by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><mi>h</mi></mrow></math>. If its magnitude exceeds one, numerical growth replaces physical decay.</p>
+
+<p>For a linear system <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>A</mi><mi>y</mi></mrow></math>, each eigenvector starts a trajectory along its own line with multiplier <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mi>&#x003BB;</mi><mi>t</mi></mrow></msup></mrow></math>. A continuous-time rate, a matrix direction, and a geometric picture describe the same motion.</p>
+
+<details class="understand">
+<summary>Why might a stable step still produce a poor answer?</summary>
+<p>Stability prevents runaway amplification. It does not promise small truncation error. Compare against a known solution or halve the step and examine convergence.</p></details></div></article>
+
+<article class="page readingpage" id="calc-topic-19" data-unit="Review" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.22 &nbsp; · &nbsp; REVIEW</div>
+<h1>Formula sheet</h1>
+<div class="prose">
+<p>Ask whether you need a local rate, an accumulated total, or an approximation. Then check the assumptions attached to the expression.</p>
+
+<h3>Instantaneous slope</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>lim</mo><mrow><mi>h</mi><mo>&#x02192;</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow><mi>h</mi></mfrac></mrow></math></div>
+
+<p>The step approaches zero without being set equal to zero.</p>
+
+<h3>Chain rule</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo>&#x02218;</mo><mi>g</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><msup><mi>g</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Evaluate the outer derivative at the inner output.</p>
+
+<h3>Accumulation</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math> is an antiderivative of continuous <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math>.</p>
+
+<h3>Gradient</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02207;</mo><mi>f</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mi>x</mi></msub><mo>&#x0002C;</mo><msub><mi>f</mi><mi>y</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math></div>
+
+<p>The entries measure rates along the coordinate axes.</p>
+
+<h3>Directional derivative</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>d</mi></msub><mi>f</mi><mo>&#x0003D;</mo><mo>&#x02207;</mo><mi>f</mi><mo>&#x000B7;</mo><mi>d</mi></mrow></math></div>
+
+<p>Use a unit direction to measure change per unit distance for differentiable <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math>.</p>
+
+<h3>Tangent estimate</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mi>h</mi></mrow></math></div>
+
+<p>A local approximation, not usually an equality.</p>
+
+<h3>Descent</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mi>k</mi></msub><mo>&#x02212;</mo><mi>&#x003B7;</mi><mo>&#x02207;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Step opposite the gradient; stability depends on step size and curvature.</p></div></article>
+
+<article class="page readingpage" id="calc-topic-20" data-unit="Review" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.23 &nbsp; · &nbsp; REVIEW</div>
+<h1>Mastery checklist</h1>
+<div class="prose">
+<h3>Approach versus value</h3>
+
+<p>Draw a hole and a jump. Say which has a two-sided limit and which can be repaired by defining a value at the missing point.</p>
+
+<h3>Local motion</h3>
+
+<p>Use a secant to estimate a derivative. Read its sign and units, then use it to predict a small change. Point out where the tangent estimate begins to drift.</p>
+
+<h3>Accumulated motion</h3>
+
+<p>Sketch rectangles for a signed integral. Explain why a moving endpoint recovers the integrand and why a polar area element includes its radius.</p>
+
+<h3>Several directions at once</h3>
+
+<p>Use a gradient to choose a local step and a Hessian to inspect curvature. Distinguish a stationary point from a constrained maximum, and a stable numerical step from an accurate one.</p></div></article>
+
+<article class="page readingpage" id="calc-topic-21" data-unit="Review" hidden>
+<div class="eyebrow">CALCULUS &nbsp; / &nbsp; 3.24 &nbsp; · &nbsp; REVIEW</div>
+<h1>Practice</h1>
+<div class="prose">
+<p>Try each question on paper. Open its solution to compare the calculation and the meaning of the answer.</p>
+
+<section class="exercise">
+<p><span class="exnum">01</span>Find the rate of change of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>&#x02212;</mo><mn>3</mn><mi>x</mi></mrow></math>.</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Apply the power rule to the first term and the constant-slope rule to the second.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mo>&#x02212;</mo><mn>3</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">02</span>For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mi>x</mi><mo>&#x0002B;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>4</mn></msup></mrow></math>, find the slope at one.</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Differentiate the outside at the inner expression and multiply by the inner slope of three.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>f</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>12</mn><mo stretchy="false">&#x00028;</mo><mn>4</mn><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup><mo>&#x0003D;</mo><mn>768</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">03</span>What height does <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> approach at one?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Factor the numerator and cancel only at nearby inputs different from one.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>lim</mo><mrow><mi>x</mi><mo>&#x02192;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">04</span>How much does <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math> accumulate from zero to two?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The cube is an antiderivative. Subtract its value at the lower endpoint.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>2</mn></msubsup><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><msup><mn>2</mn><mn>3</mn></msup><mo>&#x02212;</mo><msup><mn>0</mn><mn>3</mn></msup><mo>&#x0003D;</mo><mn>8</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">05</span>For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi></mrow></math>, find the gradient at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Hold the other coordinate fixed for each partial derivative, then evaluate both at the point.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>&#x0002C;</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><msub><mo minsize="1.2em" maxsize="1.2em">|</mo><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>12</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">06</span>Where is the bottom of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mn>1</mn></mrow></math>?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The square can be zero but never negative. It vanishes at two, giving a global minimum of one.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">07</span>Start at four on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>. With step size one quarter, where do three downhill steps land?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The slope is twice the current value, so each update subtracts half the current value.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn><mi>&#x027F6;</mi><mn>2</mn><mi>&#x027F6;</mi><mn>1</mn><mi>&#x027F6;</mi><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math></div></details>
+</section></div></article>
+<nav class="pager coursepager" id="pager" aria-label="Continue reading"></nav></main></div></body></html>

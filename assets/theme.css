@@ -1,0 +1,463 @@
+/* Site-wide palette and type. Subject documents contain the lesson content. */
+@font-face {
+  font-family: AtlasMath;
+  src: url("fonts/stix-two-math.woff") format("woff");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bg: #101218;
+  --panel: #171a22;
+  --fg: #f0f1f4;
+  --muted: #adb3c3;
+  --line: #333847;
+  --accent: #c7baff;
+  --lime: #c4ee92;
+  --tint: #262538;
+  --ink: #151820;
+  --hero: #1a1c29;
+  font:
+    16px/1.65 system-ui,
+    sans-serif;
+}
+body.light {
+  color-scheme: light;
+  --bg: #faf9f5;
+  --panel: #f1f0ea;
+  --fg: #20232b;
+  --muted: #515762;
+  --line: #d2d4ce;
+  --accent: #6040a7;
+  --lime: #405f19;
+  --tint: #ece8f6;
+  --ink: #fff;
+  --hero: #f1edf9;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+[hidden] {
+  display: none !important;
+}
+a,
+summary {
+  color: var(--accent);
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+summary,
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+input,
+button,
+select {
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: inherit;
+  padding: 0.4rem 0.7rem;
+}
+.skip {
+  position: fixed;
+  left: -20em;
+  z-index: 8;
+}
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  background: var(--panel);
+  padding: 0.4rem;
+}
+/* Masthead and navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 0.45rem clamp(1rem, 4vw, 4.5rem);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+header > div,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.brand {
+  color: var(--fg);
+  font-weight: 750;
+}
+.edition,
+.eyebrow,
+small,
+aside label {
+  font:
+    600 0.69rem/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.07em;
+}
+.edition,
+small {
+  color: var(--muted);
+}
+.eyebrow,
+.subjectlink small,
+.lessonlink small {
+  color: var(--accent);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  max-width: 1510px;
+  margin: auto;
+}
+aside {
+  align-self: start;
+  position: sticky;
+  top: 60px;
+  height: calc(100dvh - 60px);
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  padding: 1.5rem 1rem;
+  background: var(--bg);
+  scrollbar-width: thin;
+}
+.overview {
+  display: block;
+  margin: 0 0 1.4rem;
+  color: var(--fg);
+  font-weight: 650;
+}
+aside label {
+  display: block;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#search {
+  width: 100%;
+  font-size: 0.82rem;
+  margin: 0.3rem 0 0.7rem;
+  padding: 0.6rem;
+}
+#results {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+#results a,
+.subjectlink,
+.lessonlink {
+  display: block;
+  padding: 0.28rem;
+}
+.subjectlink {
+  color: var(--fg);
+  font-weight: 650;
+  font-size: 0.9rem;
+  margin-top: 0.5em;
+}
+.subjectlink small {
+  margin-right: 0.3em;
+}
+.navunit {
+  margin: 0.35rem 0 0.4rem 0.6rem;
+  border-left: 1px solid var(--line);
+  padding: 0.2rem 0 0.2rem 0.55rem;
+}
+.navunit summary,
+.lessonlink {
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+.navunit summary {
+  font-weight: 650;
+}
+.lessonlink small {
+  font-size: 0.61rem;
+}
+.lessonlink[aria-current="page"] {
+  color: var(--fg);
+  background: var(--tint);
+  border-radius: 0.3rem;
+}
+#menu {
+  display: none;
+}
+main {
+  min-width: 0;
+  padding: clamp(1.25rem, 3.6vw, 3.75rem);
+  outline: 0;
+}
+/* Home page and subject entry points */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3.75rem);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(115deg, var(--panel), var(--hero));
+}
+.hero h1 {
+  font:
+    500 clamp(3rem, 6vw, 6rem) / 1 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 0.25em 0;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+.hero p {
+  max-width: 39ch;
+}
+.hero p,
+.sequence p {
+  color: var(--muted);
+}
+.primary {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.45rem;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.sequence {
+  margin: 2rem 0;
+}
+.sequence h2 {
+  font:
+    500 1.85rem/1.2 Georgia,
+    serif;
+  margin: 0.4em 0;
+}
+.partcard {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 0.8rem;
+  padding: 1.25rem 1.5rem;
+  margin: 0.8rem 0;
+}
+.partcard p {
+  margin: 0.45em 0;
+}
+/* Lessons: prose, display mathematics and diagrams */
+.readingpage,
+.coursepager {
+  max-width: 47rem;
+  margin: auto;
+  scroll-margin-top: 76px;
+}
+.readingpage h1 {
+  max-width: 22ch;
+  margin: 0.3em 0;
+  font:
+    500 clamp(2.1rem, 4.4vw, 3.45rem) / 1.1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.prose {
+  max-width: 65ch;
+  margin-top: 1.8rem;
+  font:
+    400 clamp(16px, 1.4vw, 18px) / 1.78 system-ui,
+    sans-serif;
+}
+.prose p {
+  margin: 1em 0;
+}
+.prose h3 {
+  font:
+    500 1.5em/1.3 Georgia,
+    serif;
+  margin: 1.6em 0 0.4em;
+}
+.prose math {
+  font-family: AtlasMath, "Cambria Math", math;
+  font-size: 1.15em;
+}
+.display-equation {
+  overflow-x: auto;
+  text-align: center;
+  max-width: 100%;
+  padding: 0.35em 0;
+  margin: 1.15em 0;
+  scrollbar-width: thin;
+}
+.display-equation math {
+  display: block math;
+  width: max-content;
+  max-width: none;
+  margin: auto;
+  padding: 0.12em 0.2em;
+  font-size: 1.35em;
+}
+.prose details {
+  padding: 0.65em 0;
+  border-top: 1px solid var(--line);
+  margin: 1.25em 0;
+}
+.prose summary {
+  font: 550 0.94em/1.6 system-ui;
+}
+.prose details[open] > summary {
+  margin-bottom: 1em;
+}
+figure {
+  text-align: center;
+  margin: 0;
+}
+figure svg {
+  width: 100%;
+  height: auto;
+  max-width: 360px;
+}
+.gridwalk svg,
+.storyfig svg {
+  max-width: 520px;
+}
+figcaption {
+  max-width: 53ch;
+  margin: 0.6em auto 0;
+  font: 400 0.85em/1.5 system-ui;
+  color: var(--muted);
+}
+.prose figure,
+.labfig {
+  margin: 1.7em 0;
+}
+.prose figure svg,
+.labfig svg {
+  background: #171b26;
+  border-radius: 0.6rem;
+}
+.labfig svg {
+  width: 100%;
+  height: auto;
+  margin: 0.6em 0;
+}
+.labfig h3 {
+  margin: 0.25em 0;
+}
+.labcontrols {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.labcontrols label,
+.labfig output {
+  font: 0.9rem/1.55 system-ui;
+}
+.labfig output {
+  display: block;
+  color: var(--muted);
+}
+.labcontrols input {
+  width: 150px;
+  max-width: 100%;
+  accent-color: var(--accent);
+  vertical-align: middle;
+}
+.exercise {
+  margin: 1.6em 0;
+}
+.exercise .booknote {
+  margin: 0.4em 0;
+  border: 0;
+}
+.exnum {
+  margin-right: 0.8em;
+  color: var(--accent);
+  font-size: 0.8em;
+}
+.coursepager {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+  padding: 1.25rem 0;
+}
+.coursepager a {
+  max-width: 48%;
+  line-height: 1.4;
+}
+.coursepager a:last-child {
+  text-align: right;
+}
+.coursepager small {
+  display: block;
+}
+@media (max-width: 850px) {
+  .layout {
+    display: block;
+  }
+  main {
+    padding: 1.2rem;
+  }
+  #menu {
+    display: block;
+  }
+  .edition {
+    display: none;
+  }
+  aside {
+    display: none;
+    position: fixed;
+    left: 0;
+    z-index: 4;
+    width: min(86vw, 310px);
+    box-shadow: 16px 0 40px #0005;
+  }
+  body.menu aside {
+    display: block;
+  }
+}
+@media (max-width: 550px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero figure {
+    max-width: 210px;
+    justify-self: end;
+  }
+  .readingpage h1 {
+    font-size: clamp(1.9rem, 8.8vw, 2.45rem);
+  }
+  .prose {
+    line-height: 1.72;
+    margin-top: 1.3rem;
+  }
+  .display-equation math {
+    font-size: 1.2em;
+  }
+  .prose p {
+    overflow-wrap: break-word;
+  }
+}

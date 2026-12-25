@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101218">
+<title>Statistics · Revise</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/revise.svg">
+<link rel="stylesheet" href="../assets/theme.css"><script defer src="../assets/reader.js"></script>
+<script defer src="../assets/plot.js"></script><script defer src="figures.js"></script>
+</head><body data-root="../" data-subject="statistics">
+<a class="skip" href="#main">Skip navigation</a>
+<header><div><button id="menu" aria-controls="side" aria-label="Open lesson navigation" aria-expanded="false">☰</button><a class="brand" href="../index.html"><img src="../assets/revise.svg" width="33" height="33" alt=""> Revise</a></div><span class="edition">VECTOR ATLAS &nbsp;/&nbsp; MATHEMATICS</span><button id="theme" aria-label="Switch color theme">◐ &nbsp; Theme</button></header>
+<div class="layout"><aside id="side"><a class="overview" href="../index.html">◈ &nbsp; Study path</a><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search topics or examples…" autocomplete="off"><div id="results" aria-live="polite"></div><nav aria-label="Subjects"><div class="subject"><a class="subjectlink" href="../linear-algebra/index.html"><small>01</small> Linear algebra</a></div>
+<div class="subject"><a class="subjectlink" href="../statistics/index.html" aria-current="location"><small>02</small> Statistics</a><nav id="lessons" aria-label="Sections"></nav></div>
+<div class="subject"><a class="subjectlink" href="../calculus/index.html"><small>03</small> Calculus</a></div></nav></aside>
+<main id="main" tabindex="-1"><article class="page readingpage" id="stat-topic-9" data-unit="Outcomes and evidence" > 
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.01 &nbsp; · &nbsp; OUTCOMES AND EVIDENCE</div>
+<h1>Start with a question and a sampling unit</h1>
+<div class="prose">
+<p>One patient visits a clinic once for ten minutes. Another visits nine times, always for twenty minutes. How long is a typical visit? Before you average anything, decide what gets one vote.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>10</mn><mo>&#x0002B;</mo><mn>9</mn><mo stretchy="false">&#x00028;</mo><mn>20</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>19</mn></mrow></math></div>
+
+<p>If each patient gets one vote instead, the average of the two patient means is fifteen minutes. Neither calculation contradicts the other. The <em>sampling unit</em> determines what the answer describes.</p>
+
+<p>The mean balances the observed values. The median splits their ordered positions in half and is less affected by extreme waits. To describe spread around the mean, square each deviation and average with the sample-variance divisor:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+
+<p>Fitting the sample mean makes the deviations sum to zero, leaving only <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> free deviations. Their squared scale is variance; take its square root to return to minutes. None of these summaries fixes a sample that systematically leaves people out.</p>
+
+<details class="understand">
+<summary>What does surveying only people who return next month do?</summary>
+<p>It selects a subgroup. Increasing the number of returners reduces sampling noise but cannot by itself remove selection bias.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-1" data-unit="Outcomes and evidence" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.02 &nbsp; · &nbsp; OUTCOMES AND EVIDENCE</div>
+<h1>Counting, events and probability</h1>
+<div class="prose">
+<p>A committee of three is drawn from six people. Picking Ana, Ben and Cara is the same committee as picking Cara, Ben and Ana. Count ordered selections first, then divide out the repeated arrangements.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mn>63</mn><mo>&#x0003D;</mo></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mfrac><mrow><mn>6</mn><mo>&#x000B7;</mo><mn>5</mn><mo>&#x000B7;</mo><mn>4</mn></mrow><mrow><mn>3</mn><mo>&#x000B7;</mo><mn>2</mn><mo>&#x000B7;</mo><mn>1</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>20</mn></mrow></math></div>
+
+<p>For equally likely outcomes, probability is the fraction satisfying an event. Ordered outcomes still matter when the experiment distinguishes them: the first and second rolls of a die occupy different slots. To find the chance of at least one six in two independent rolls, count its opposite first.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>at&#x000A0;least&#x000A0;one&#x000A0;six</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>11</mn></mrow><mrow><mn>36</mn></mrow></mfrac></mrow></math></div>
+
+<p><em>Disjoint</em> events cannot happen together. <em>Independent</em> events leave each other’s chances unchanged. For independent events multiply their probabilities to find the overlap. To combine any two events, add their probabilities and subtract their overlap so it is not counted twice.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-2" data-unit="Outcomes and evidence" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.03 &nbsp; · &nbsp; OUTCOMES AND EVIDENCE</div>
+<h1>Conditional probability, trees and Bayes</h1>
+<div class="prose">
+<p>Roll a die. Now learn that the result is greater than three. The denominator is no longer six: the surviving faces are four, five and six. Two of the three are even. The vertical bar in a probability expression tells you which world to count in.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02223;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow></math></div>
+
+<p>A test catches nine out of ten sick people. Does that mean nine out of ten people who test positive are sick? Follow a thousand people through the diagram. Only ten are sick to begin with.</p>
+
+<figure><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Frequency tree from 1000 people through a medical test"><defs><pattern id="gst1" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="180" rx="14" fill="url(#gst1)"/><g stroke="#626782" stroke-width="1.5"><path d="M70 90L140 50M70 90L140 130"/></g><g font-size="11"><text x="12" y="86" fill="#caf49d">1000 people</text><text x="146" y="46" fill="#caf49d">10 sick &rarr; 9 test +</text><text x="146" y="126" fill="#caf49d">990 healthy &rarr; 99 test +</text><text x="146" y="66" fill="#adb3c3">1 sick &rarr; test &minus;</text><text x="146" y="146" fill="#adb3c3">891 healthy &rarr; test &minus;</text></g><circle cx="70" cy="90" r="4" fill="#c3ff97"/></svg><figcaption>Count in frequencies, out of 1000. The answer to &ldquo;given a + result, how likely sick?&rdquo; is read off the bottom line: 9 of the 108 positives.</figcaption></figure>
+
+<p>Nine sick people and ninety-nine healthy people test positive. If you start at the positive results and look backward, the fraction who are sick is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mo>&#x0002F;</mo><mn>108</mn></mrow></math>, about 8.3%. The sensitivity was 90%. Both numbers are right; they have different denominators.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02223;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo>&#x02223;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+
+<p>Bayes’ rule weights the initial chance of a hypothesis by how often it produces the observed evidence. The denominator counts that evidence from all sources, including false alarms.</p>
+
+<details class="understand">
+<summary>Try it with different counts: 18 true positives and 49 false positives</summary>
+<figure class="storyfig"><svg viewBox="0 0 520 160" role="img" aria-label="1000 cases split into 20 positives and 980 negatives; 18 and 49 respectively are flagged"><g fill="none" stroke-width="2"><path d="M70 79L190 38M70 79L190 116" stroke="#8993a9"/><path d="M280 38H364M280 116H364" stroke="#c4ee92"/></g><g fill="#e8e8ef" font-size="14" font-family="system-ui"><text x="12" y="84">1,000</text><text x="188" y="42">20 positive</text><text x="180" y="120">980 negative</text><text x="370" y="42">18 flagged</text><text x="370" y="120">49 flagged</text></g></svg><figcaption>Read left to right to count flags. To reverse the question, start at the right: of 67 flagged cases, only 18 came from the positive branch.</figcaption></figure>
+<p>Of the flagged cases, 18/67 ≈ 26.9% are truly positive. Of the actual positives, 18/20 = 90% are flagged. Name the group before you divide.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-10" data-unit="Outcomes and evidence" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.04 &nbsp; · &nbsp; OUTCOMES AND EVIDENCE</div>
+<h1>From marginal probabilities to joint distributions</h1>
+<div class="prose">
+<p>Of a hundred orders, thirty are express. Six express orders and seven ordinary orders arrive late. The pair “express and late” picks a single cell in a two-way table. Its <em>joint</em> probability is six out of a hundred.</p>
+
+<p>To ask only about lateness, add the late cells across both shipping methods. Adding over a variable you no longer distinguish produces a <em>marginal</em> probability.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>6</mn><mo>&#x0002B;</mo><mn>7</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>0.13</mn></mrow></math></div>
+
+<p>To ask about lateness <em>among express orders</em>, keep just those thirty orders. Reverse the question and the same six orders are counted inside a different group.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x02223;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>30</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo>&#x02223;</mo><mi>L</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>13</mn></mrow></mfrac></mrow></math></div>
+
+<p>For continuous variables use integrals instead of sums to remove a coordinate. Dividing a joint density by a positive marginal density gives the corresponding conditional density.</p>
+
+<details class="understand">
+<summary>Are express and late independent in this table?</summary>
+<p>No. If independent, the joint fraction would be .30×.13=.039; the observed joint fraction is .06.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-3" data-unit="Outcomes and evidence" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.05 &nbsp; · &nbsp; OUTCOMES AND EVIDENCE</div>
+<h1>Random variables</h1>
+<div class="prose">
+<p>Toss two fair coins and record only the number of heads. The outcomes heads–tails and tails–heads are different, but both write the same number in your notebook. A <em>random variable</em> is the rule that makes that translation.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mn>2</mn><mn>4</mn></mfrac><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math></div>
+
+<p>The two extreme counts, zero and two, each occur a quarter of the time. A discrete variable puts probability on individual values. A continuous measurement, such as waiting time, usually assigns probability to intervals instead. The height of its density is not a probability: area under that height is.</p>
+
+<p>A cumulative distribution uses the same question for both kinds: how much probability has been collected up to this point? For our coin count, by the time you reach one head, three quarters of the probability has accumulated.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-11" data-unit="Outcomes and evidence" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.06 &nbsp; · &nbsp; OUTCOMES AND EVIDENCE</div>
+<h1>PMF, density, CDF and quantiles</h1>
+<div class="prose">
+<p>Picture probability as sand spread along a ruler from zero to one. If the density increases to the right, equal-width intervals near one contain more sand. For a density <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mi>x</mi></mrow></math>, the amount to the left of a mark is a triangular area.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>x</mi></msubsup><mn>2</mn><mi>t</mi><mspace width="0.167em" /><mi>d</mi><mi>t</mi><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002C;</mo><mspace width="2em" /><mn>0</mn><mo>&#x02264;</mo><mi>x</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math></div>
+
+<p>The <em>CDF</em> gives accumulated probability. Subtract its height at two marks to get the probability between them. For discrete data the CDF jumps, and each jump is the probability mass at that point.</p>
+
+<p>The median is the first mark where at least half the sand lies to its left. Here it is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><msqrt><mn>2</mn></msqrt></mrow></math>. More generally the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> quantile is the first position at which the CDF reaches or exceeds <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>. The mean uses a different balance rule: weighting each location by its density gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em" /><mi>d</mi><mi>x</mi><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math>.</p>
+
+<details class="understand">
+<summary>If U is uniform on [0,1], which transformation generates this rising density?</summary>
+<p><math aria-label="X=\sqrt U" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><msqrt><mi>U</mi></msqrt></mrow></math>: for <math aria-label="0\le x\le1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>x</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math>, <math aria-label="P(X\le x)=P(U\le x^2)=x^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02264;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>U</mi><mo>&#x02264;</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-4" data-unit="Variation and sampling" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.07 &nbsp; · &nbsp; VARIATION AND SAMPLING</div>
+<h1>Expectation, variance and correlation</h1>
+<div class="prose">
+<p>A prize pays zero, one or two coins, with probabilities one quarter, one half and one quarter. Set each prize on a balance beam with mass equal to its probability. The balance point is the <em>expectation</em>.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>x</mi></munder><mi>x</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div>
+
+<p>Spread concerns distances from that balance point. Squaring keeps opposite deviations from cancelling. In this game half the mass sits one unit from the centre and the rest sits at the centre, so the variance is one half.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x02212;</mo><msup><mi>&#x003BC;</mi><mn>2</mn></msup></mrow></math></div>
+
+<p>Shifting every prize moves the mean but leaves distances unchanged. Doubling prizes doubles distances and quadruples variance. Standard deviation, the square root of variance, is measured in coins rather than coins squared.</p>
+
+<figure><svg viewBox="0 0 300 170" width="100%" role="img" aria-label="Scatter plots with positive, negative and no correlation"><defs><pattern id="gst2" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="170" rx="14" fill="url(#gst2)"/><g fill="#c3ff97"><circle cx="30" cy="95" r="3"/><circle cx="45" cy="82" r="3"/><circle cx="58" cy="88" r="3"/><circle cx="70" cy="62" r="3"/><circle cx="82" cy="70" r="3"/><circle cx="55" cy="105" r="3"/></g><path d="M25 105L88 55" stroke="#b3a7ff" stroke-width="2"/><text x="28" y="135" fill="#caf49d" font-size="11">positive</text><g fill="#c3ff97"><circle cx="125" cy="62" r="3"/><circle cx="138" cy="75" r="3"/><circle cx="150" cy="68" r="3"/><circle cx="162" cy="88" r="3"/><circle cx="174" cy="95" r="3"/><circle cx="148" cy="100" r="3"/></g><path d="M120 58L180 102" stroke="#b3a7ff" stroke-width="2"/><text x="122" y="135" fill="#caf49d" font-size="11">negative</text><g fill="#c3ff97"><circle cx="215" cy="65" r="3"/><circle cx="232" cy="95" r="3"/><circle cx="248" cy="70" r="3"/><circle cx="262" cy="98" r="3"/><circle cx="240" cy="82" r="3"/><circle cx="275" cy="88" r="3"/></g><text x="218" y="135" fill="#caf49d" font-size="11">none (linear)</text></svg><figcaption>Correlation at a glance: rising together, falling together, or no straight-line pattern.</figcaption></figure>
+
+<p>Covariance averages the product of two variables’ deviations from their own means. Matching signs contribute positively. Dividing by both standard deviations gives <em>correlation</em>, a unitless measure between minus one and one when both spreads are nonzero. A curved relationship can have zero correlation; association alone does not establish cause.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-12" data-unit="Variation and sampling" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.08 &nbsp; · &nbsp; VARIATION AND SAMPLING</div>
+<h1>Conditional expectation and two sources of variation</h1>
+<div class="prose">
+<p>Two equally busy machines fill jars. The first averages ten units, the second fourteen. Each machine’s variance is one. If the machine label is removed, jars appear much less consistent. Where did the extra variation come from?</p>
+
+<p>The combined mean is twelve because it averages the group means with their frequencies. The two machine means sit two units either side of twelve. Their squared deviations add a between-machine variance of four to the within-machine variance of one.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02223;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>&#x0003D;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x02223;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>&#x0003D;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>X</mi><mo>&#x02223;</mo><mi>G</mi><mo stretchy="false">]</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>The total variance is the sum of these two quantities, so it is five. The first term describes uncertainty left after you learn the group; the second describes how much the group tells you. With unequal production volumes, weight each machine by its share of all jars.</p>
+
+<details class="understand">
+<summary>Would improving the accuracy of each machine to zero within-machine variance erase all variation?</summary>
+<p>No. Unless their means also match, the between-machine variance remains 4.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-5" data-unit="Variation and sampling" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.09 &nbsp; · &nbsp; VARIATION AND SAMPLING</div>
+<h1>The standard distributions</h1>
+<div class="prose">
+<p>Before naming a distribution, say what is being recorded. A single yes or no is a <em>Bernoulli</em> trial with success probability <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>. Counting successes in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> independent trials with the same chance gives a <em>binomial</em> count.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>n</mi><mi>p</mi><mo>&#x0002C;</mo><mspace width="2em" /><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>With ten fair tosses expect five heads, but not necessarily on any one run. If instead you wait for the first head, the number of tosses has a <em>geometric</em> distribution. A <em>Poisson</em> count models events in a fixed window under a constant-rate independent-increment model; its mean and variance both equal the expected count.</p>
+
+<p>A uniform density spreads probability evenly across an interval. A normal density concentrates it near a centre and has symmetric tails. Its mean gives the centre and its standard deviation sets the horizontal scale.</p>
+
+<figure><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Normal distribution bell curve with mean and standard deviations marked"><defs><pattern id="gst3" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="180" rx="14" fill="url(#gst3)"/><path d="M35 145 C80 145 95 60 150 55 C205 60 220 145 265 145" fill="none" stroke="#b3a7ff" stroke-width="3"/><path d="M130 145 C140 70 160 70 170 145" fill="#a197ff" fill-opacity=".25"/><path d="M150 145 L150 55" stroke="#626782"/><path d="M110 145 L110 88M190 145 L190 88" stroke="#626782" stroke-dasharray="3 3"/><text x="140" y="50" fill="#caf49d" font-size="12">&mu;</text><text x="96" y="88" fill="#caf49d" font-size="11">&mu;&minus;&sigma;</text><text x="196" y="88" fill="#caf49d" font-size="11">&mu;+&sigma;</text><text x="70" y="165" fill="#adb3c3" font-size="11">probability = area under the curve</text></svg><figcaption>The normal (bell) curve: &mu; is the centre, &sigma; the width. About 68% of probability lies within &mu; &plusmn; &sigma;, 95% within &mu; &plusmn; 2&sigma;, 99.7% within &mu; &plusmn; 3&sigma;.</figcaption></figure>
+
+<p>For normal heights with mean 170 cm and standard deviation 10 cm, a height of 150 is two standard deviations below the mean. Standardizing removes the units:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>z</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>150</mn><mo>&#x02212;</mo><mn>170</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>2</mn></mrow></math></div>
+
+<p>About 2.28% of this normal population falls below 150 cm. The familiar 68%, 95%, and 99.7% refer to the areas within one, two, and three standard deviations on both sides combined.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-6" data-unit="Variation and sampling" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.10 &nbsp; · &nbsp; VARIATION AND SAMPLING</div>
+<h1>Sampling: why averages get reliable</h1>
+<div class="prose">
+<p>Toss a fair coin once and the observed proportion of heads is either zero or one. Repeat the experiment with sixteen tosses per batch. The proportion is still centred at one half, but extreme proportions now require many tosses to agree.</p>
+
+<section class="labfig">
+<div class="eyebrow">EXPLORE / FIGURE 02</div>
+<h3>A sampling distribution you can build</h3>
+<p>Toss a fair coin n times. Each bar is the exact probability of a possible sample fraction of heads, not a simulation. Increase n: individual tosses stay noisy, but the average concentrates.</p>
+<div class="labcontrols"><label>Tosses per sample <input id="sampleN" type="range" min="1" max="32" step="1" value="8"></label></div><svg id="fig2" role="img" aria-label="A sampling distribution you can build" viewBox="0 0 520 240"></svg><output id="read2" aria-live="polite"></output></section>
+
+<p>The chart is a distribution of <em>sample means</em>, not a distribution of individual tosses. Under independent sampling with common variance, the standard deviation of that mean is its <em>standard error</em>.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>SE</mo><mo stretchy="false">&#x00028;</mo><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C3;</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></math></div>
+
+<p>For a fair coin the individual standard deviation is one half. Sixteen tosses reduce the standard error to one eighth. Quadrupling the sample size halves the error; it does not divide it by four.</p>
+
+<p>Under usual independent, identically distributed sampling assumptions the law of large numbers brings the mean toward its target. With finite positive variance the central limit theorem gives an approximately normal shape for its standardized fluctuations as the sample grows. Neither theorem repairs a biased sampling method.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-8" data-unit="Variation and sampling" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.11 &nbsp; · &nbsp; VARIATION AND SAMPLING</div>
+<h1>Adding uncertainty across observations</h1>
+<div class="prose">
+<p>When two thermometers drift upward together, averaging them does not cancel their common drift. Expected readings always add, but calculating the spread of a sum requires knowing whether deviations travel together.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>&#x003C3;</mi><mrow><mi>X</mi><mo>&#x0002B;</mo><mi>Y</mi></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><msubsup><mi>&#x003C3;</mi><mi>X</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><msubsup><mi>&#x003C3;</mi><mi>Y</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mn>2</mn><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Independence makes the covariance term zero. For independent observations of equal variance, adding <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> of them multiplies variance by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>. Dividing the sum by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> then divides variance by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow></math>. This is why the variance of the average is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mi>n</mi></mrow></math>.</p>
+
+<p>In a survey, sixty of a hundred people agree. A yes/no response has variance <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, so substituting the observed proportion gives</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mo>SE</mo></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><mn>0.6</mn><mo stretchy="false">&#x00028;</mo><mn>0.4</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>100</mn></mrow></mfrac></mrow></msqrt><mo>&#x02248;</mo><mn>0.049</mn></mrow></math></div>
+
+<p>An approximate 95% interval runs from about 0.50 to 0.70 under independent sampling. This simple normal approximation is less reliable near zero or one or with few observations. It describes uncertainty about the proportion, not the spread of individual answers.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-13" data-unit="Variation and sampling" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.12 &nbsp; · &nbsp; VARIATION AND SAMPLING</div>
+<h1>Estimation: bias, variance and consistency</h1>
+<div class="prose">
+<p>Throw darts at a fixed target. A tight cluster off centre indicates bias; a wide cluster centred on the bull’s-eye indicates variance. For an estimator, imagine generating a fresh sample for each dart.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>MSE</mo><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>&#x003B8;</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>&#x003B8;</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo>Bias</mo><mo stretchy="false">&#x00028;</mo><mover accent="true"><mi>&#x003B8;</mi><mo>&#x0005E;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+
+<p>One estimator has no bias and variance nine. A second misses by one on average but has variance three. Their mean squared errors are nine and four. Choosing the second is reasonable when squared error is what matters.</p>
+
+<p><em>Consistency</em> asks a different question: does the estimate concentrate near the truth as the sample grows? Always reporting only the first observation can be unbiased for a population mean, yet it never gets more precise. Dependence also matters: a hundred repeated measurements on one person are not a hundred independent people.</p>
+
+<details class="understand">
+<summary>Can an estimator have zero bias and fail to be consistent?</summary>
+<p>Yes. Use only the first observation to estimate an iid population mean. Its expectation is correct for every sample size, but its variance never shrinks.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-7" data-unit="Learning from data" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.13 &nbsp; · &nbsp; LEARNING FROM DATA</div>
+<h1>Estimation and inference</h1>
+<div class="prose">
+<p>A farmer wants the mean weight of all apples in an orchard. The population mean is fixed but unknown. The sample mean changes whenever a different basket is picked. <em>Inference</em> uses that sampling variability to qualify a claim about the orchard.</p>
+
+<p>A confidence interval begins with a procedure chosen before the basket is drawn. Over repeated independent samples from the assumed model, a 95% procedure covers the true mean about 95% of the time. For the observed basket, report the endpoints and the units.</p>
+
+<p>A test instead asks how surprising the data would be under a specified null hypothesis. Its <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>-value counts results at least as extreme as the observed one, using the test’s definition of extreme. It is not the probability that the null hypothesis is true.</p>
+
+<p>For a mean estimated as 102 grams with standard error one gram, a large-sample 95% interval is approximately</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>102</mn><mi>&#x000B1;</mi><mn>1.96</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mtext>&#x000A0;</mtext><mtext>grams</mtext></mrow></math></div>
+
+<p>It excludes 100 grams, yet the estimated difference is only two grams. Statistical evidence and practical importance answer different questions.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-14" data-unit="Learning from data" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.14 &nbsp; · &nbsp; LEARNING FROM DATA</div>
+<h1>Likelihood, scores and information</h1>
+<div class="prose">
+<p>Fix the data at eight successes in ten trials. Now move the proposed success probability. A value near zero assigns this outcome very little weight; a value near one also struggles to explain the two failures. The <em>likelihood</em> compares those proposals while holding the observations fixed.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>8</mn><mi>log</mi><mi>p</mi><mo>&#x0002B;</mo><mn>2</mn><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>C</mi></mrow></math></div>
+
+<p>A logarithm turns the product of trial probabilities into a sum and keeps the same maximizer. The derivative, called the <em>score</em>, tells you which way to move.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x02113;</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mn>8</mn><mi>p</mi></mfrac><mo>&#x02212;</mo><mfrac><mn>2</mn><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
+
+<p>The score vanishes at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>0.8</mn></mrow></math> and the curve bends downward there. A sharply curved maximum localizes the estimate more precisely than a flat one. For independent Bernoulli trials the expected negative curvature, or Fisher information, is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mo stretchy="false">[</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math> in the interior. Its reciprocal square root gives an approximate standard error.</p>
+
+<details class="understand">
+<summary>If all 10 trials succeed, why does setting the score to zero fail?</summary>
+<p>The likelihood increases up to the boundary p=1. An optimum need not be an interior stationary point.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-16" data-unit="Learning from data" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.15 &nbsp; · &nbsp; LEARNING FROM DATA</div>
+<h1>Bayesian updating and prediction</h1>
+<div class="prose">
+<p>Eight successes in ten trials need not force the next-trial prediction to be exactly eight tenths. A Bayesian analysis first records how plausible the different success probabilities were before these ten observations, then weights them by the likelihood.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0221D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02223;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>A Beta prior is convenient because its powers of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></math> combine with the success and failure counts. Starting with Beta<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, eight successes and two failures give Beta<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>10</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. The posterior mode is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mo>&#x0002F;</mo><mn>12</mn></mrow></math>, but prediction asks for an average, not the highest point.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>p</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mn>1</mn></msubsup><mi>p</mi><mspace width="0.167em" /><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>p</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mn>14</mn></mrow></mfrac></mrow></math></div>
+
+<p>A 95% credible interval encloses 95% of this posterior distribution. Its interpretation depends on the prior and model. It is not the repeated-sampling coverage statement made by a confidence interval.</p>
+
+<details class="understand">
+<summary>Would two future trials be independent after averaging over uncertain p?</summary>
+<p>Not generally. Given p they are independent, but marginally their covariance is <math aria-label="\operatorname{Var}(p\mid x)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Learning that one succeeded changes what you believe about the other.</p></details></div></article>
+
+<article class="page readingpage" id="stat-extension-21" data-unit="Learning from data" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.16 &nbsp; · &nbsp; LEARNING FROM DATA</div>
+<h1>Which distribution belongs to which question?</h1>
+<div class="prose">
+<p>A standard normal describes a mean standardized by a <em>known</em> noise scale under a normal model. Estimating the scale from the same small sample introduces a random denominator. Sometimes the estimated noise is small and the standardized result becomes unusually large.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>Z</mi></mrow><mrow><msqrt><mrow><mi>U</mi><mo>&#x0002F;</mo><mi>&#x003BD;</mi></mrow></msqrt></mrow></mfrac></mrow></math></div>
+
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi></mrow></math> is standard normal and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math> is an independent chi-square variable with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BD;</mi></mrow></math> degrees of freedom. A chi-square variable is a sum of that many squared independent standard normals. Their ratio above has Student’s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> distribution, with heavier tails than a normal.</p>
+
+<p>For a normal sample of six, estimating its mean leaves five independent deviation directions. The scaled sample variance <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0002F;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math> is chi-square with five degrees of freedom; the standardized sample mean using <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> uses a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> reference with five. A ratio of two independent chi-squares, each divided by its degrees of freedom, gives an <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math> reference for comparing variance scales.</p>
+
+<details class="understand">
+<summary>Is a t distribution with 5 degrees of freedom just a normal with a larger standard deviation?</summary>
+<p>No. Its tail shape differs, because the random denominator sometimes takes small values. As degrees of freedom increase it approaches the standard normal.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-15" data-unit="Learning from data" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.17 &nbsp; · &nbsp; LEARNING FROM DATA</div>
+<h1>Confidence intervals, tests and power</h1>
+<div class="prose">
+<p>Sixteen independent normal measurements have mean twelve and sample standard deviation four. The mean’s estimated standard error is one. Estimating the unknown noise from only sixteen observations requires a little more allowance than a normal multiplier.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>&#x000B1;</mi><msub><mi>t</mi><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mfrac><mrow><mi>s</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></math></div>
+
+<p>The 95% multiplier with fifteen degrees of freedom is about 2.13. The interval is therefore <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>9.87</mn><mo>&#x0002C;</mo><mn>14.13</mn><mo stretchy="false">]</mo></mrow></math>. Ten lies inside it: the corresponding two-sided test of a mean of ten would not reject at 5%. That does not establish equality.</p>
+
+<p>A Type I error rejects a true null. A Type II error fails to reject under a particular alternative. <em>Power</em> is one minus the second probability. It depends on the alternative’s effect size as well as the noise, sample size, and rejection threshold.</p>
+
+<details class="understand">
+<summary>What is power, and why is it incomplete without an alternative?</summary>
+<p>Power is the probability of rejecting the null when a specified alternative holds. A study may detect a large change reliably yet have little power for a small change.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-17" data-unit="Learning from data" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.18 &nbsp; · &nbsp; LEARNING FROM DATA</div>
+<h1>Comparisons, pairing and experimental design</h1>
+<div class="prose">
+<p>Three patients are measured twice. The before values are 8, 14 and 20; the after values are 10, 15 and 23. Comparing group averages alone overlooks that each person supplies a natural baseline.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mover><mi>d</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mn>2</mn></mrow></math></div>
+
+<p>The changes have sample standard deviation one. The standard error of their mean is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><msqrt><mn>3</mn></msqrt></mrow></math>. Treating all six readings as independent would ignore the matching. For two <em>independent</em> groups, combine the estimated variances of their means instead:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mo>SE</mo></mrow><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><msub><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mn>1</mn></msub><mo>&#x02212;</mo><msub><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msqrt><mrow><mfrac><mrow><msubsup><mi>s</mi><mn>1</mn><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac></mrow></msqrt></mrow></math></div>
+
+<p>Pairing controls stable differences within a pair. Random assignment addresses confounding in expectation; random sampling addresses how far the result can generalize. They are design choices with different jobs.</p>
+
+<details class="understand">
+<summary>Does a paired observational before/after change prove that treatment caused it?</summary>
+<p>No. A simultaneous change in circumstances could explain it. Pairing addresses stable differences between people, not all time-varying confounding.</p></details></div></article>
+
+<article class="page readingpage" id="stat-extension-22" data-unit="Models and study design" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.19 &nbsp; · &nbsp; MODELS AND STUDY DESIGN</div>
+<h1>Categorical association and analysis of variance</h1>
+<div class="prose">
+<p>Two groups each contain fifty people. In the first, thirty choose tea and twenty choose coffee; in the second, the counts are reversed. If preference and group were independent, each group would reproduce the overall fifty-fifty split.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>E</mi><mrow><mi>r</mi><mi>c</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mtext>row&#x000A0;total</mtext><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mtext>column&#x000A0;total</mtext><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></div>
+
+<p>Each expected count is 25. Each observed count differs by five. Squaring the difference and dividing by its expected count gives one per cell, for a total chi-square statistic of four.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003C7;</mi><mn>2</mn></msup><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></munder><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>O</mi><mrow><mi>r</mi><mi>c</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>E</mi><mrow><mi>r</mi><mi>c</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><msub><mi>E</mi><mrow><mi>r</mi><mi>c</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+
+<p>In a two-by-two table with fixed margins only one cell can vary freely, so the reference has one degree of freedom. The usual approximation needs adequate expected counts and independent sampling units. For numerical outcomes in several groups, one-way ANOVA instead compares between-group and within-group mean squares. Rejection of equal means need not mean every pair differs.</p>
+
+<details class="understand">
+<summary>Why not run an ordinary independent-samples test on paired categorical outcomes?</summary>
+<p>Two measurements from the same person are dependent. Preserve the pairing; for a paired binary comparison, the discordant pairs carry the information in McNemar’s test.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-18" data-unit="Models and study design" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.20 &nbsp; · &nbsp; MODELS AND STUDY DESIGN</div>
+<h1>Regression: fitting, interpreting and checking</h1>
+<div class="prose">
+<p>Fit a line to three marks: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Tilting the line changes predictions more at large input values. Shifting it up moves every prediction equally. At a least-squares fit neither move can reduce the total squared vertical error.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>y</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+
+<p>The slope is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math>. Choose the intercept so that the line passes through the mean point: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mn>0</mn></msub><mo>&#x0003D;</mo><mover><mi>y</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x02212;</mo><msub><mover accent="true"><mi>&#x003B2;</mi><mo>&#x0005E;</mo></mover><mn>1</mn></msub><mover><mi>x</mi><mo stretchy="true">&#x000AF;</mo></mover><mo>&#x0003D;</mo><mn>5</mn><mo>&#x0002F;</mo><mn>6</mn></mrow></math>. The three residuals are <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>6</mn></mrow></math>. Their sum and their dot product with the input column both vanish, exactly as in a projection.</p>
+
+<p>Look at a residual plot before trusting the line. Curvature suggests a missing shape; changing spread can invalidate a constant-variance uncertainty estimate. For binary responses, logistic regression makes the <em>log odds</em>, not the probability, linear. Exponentiating a slope gives the odds multiplier for one input unit, holding other covariates fixed.</p>
+
+<details class="understand">
+<summary>Why avoid predicting far outside the observed x range?</summary>
+<p>Many curves can agree inside the observed range but diverge outside. The extrapolated line relies on a functional-form assumption the observations did not test.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-20" data-unit="Models and study design" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.21 &nbsp; · &nbsp; MODELS AND STUDY DESIGN</div>
+<h1>Causation and Simpson’s reversal</h1>
+<div class="prose">
+<p>A treatment can have a higher observed recovery rate in both mild and severe cases yet a lower rate overall. The overall rate averages two subgroups, and the weights in that average need not be the same for both treatments.</p>
+
+<p>Among mild cases A succeeds in 9 of 10 and B in 80 of 100. Among severe cases A succeeds in 40 of 100 and B in 3 of 10. Pooling gives A only 49 successes in 110 versus B’s 83 in 110: most of A’s patients were severe cases.</p>
+
+<p>Evaluate both treatments at the same half-mild, half-severe mix:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>A</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x00028;</mo><mn>0.9</mn><mo>&#x0002B;</mo><mn>0.4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.65</mn></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>B</mi></msub><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x00028;</mo><mn>0.8</mn><mo>&#x0002B;</mo><mn>0.3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.55</mn></mrow></math></div>
+
+<p>This is <em>standardization</em>. It removes the difference in severity weights from this comparison. It does not by itself justify a causal interpretation: unmeasured differences, noncomparable cases, or an ill-defined intervention can still invalidate that conclusion.</p>
+
+<details class="understand">
+<summary>Does standardization alone prove that A causes more recoveries?</summary>
+<p>No. A causal interpretation requires assumptions including adequate control of confounding, comparable cases at each treatment and a well-defined treatment. The arithmetic only shows what the chosen reweighting does.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-19" data-unit="Models and study design" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.22 &nbsp; · &nbsp; MODELS AND STUDY DESIGN</div>
+<h1>Resampling, multiple comparisons and validation</h1>
+<div class="prose">
+<p>Run twenty independent tests when all twenty null hypotheses are true. A five-percent false-alarm rate per test is not a five-percent rate for the whole search. It is easier to compute the chance that <em>none</em> alarms first.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><msup><mn>0.95</mn><mrow><mn>20</mn></mrow></msup><mo>&#x02248;</mo><mn>0.642</mn></mrow></math></div>
+
+<p>Bonferroni uses a per-test threshold of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.05</mn><mo>&#x0002F;</mo><mn>20</mn></mrow></math> to bound the family’s false-alarm probability by 0.05, even without independence. A different question, estimating sampling uncertainty, can often be addressed by bootstrapping: resample independent units with replacement and recompute the statistic. A permutation test instead rearranges labels when the null model makes them exchangeable.</p>
+
+<p>A similar selection effect appears when choosing models. Use validation data to choose among them and untouched test data to report performance, or use nested cross-validation. If the independent units are patients, keep a patient’s records together when resampling or splitting.</p>
+
+<details class="understand">
+<summary>A team chooses its best of 100 models on one test set and reports that same score. Repair the design.</summary>
+<p>Use validation data or an inner cross-validation loop for selection; evaluate on independent test data or the outer folds. Searching for the best score can select noise.</p></details></div></article>
+
+<article class="page readingpage" id="stat-extension-23" data-unit="Models and study design" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.23 &nbsp; · &nbsp; MODELS AND STUDY DESIGN</div>
+<h1>Convergence, dependence and time series</h1>
+<div class="prose">
+<p>Take one temperature reading every second. A hundred successive readings usually carry less information than a hundred independent readings: a warm second is often followed by another warm second. The variance of their mean includes every pairwise covariance.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo>Cov</mo><mo stretchy="false">&#x00028;</mo><msub><mi>X</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Suppose there are a hundred unit-variance observations, with correlation 0.1 between every distinct pair. The diagonal contributes 100; the other terms contribute 990. Dividing by ten thousand gives 0.109, not the independence answer of 0.01.</p>
+
+<p>A law of large numbers and a central limit approximation need assumptions on the dependence, not just a large row count. In a time series, examine how association changes with time lag and whether the level or variance drifts. Validate a forecast on later times than those used for fitting; a shuffled split can let future information enter the past.</p>
+
+<details class="understand">
+<summary>How would you validate a forecast without handing it information from the future?</summary>
+<p>Split in chronological order, train on earlier observations, and predict later observations. Fit transforms on each training window; a future-looking feature leaks even with a correct time split.</p></details></div></article>
+
+<article class="page readingpage" id="stat-topic-21" data-unit="Review" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.24 &nbsp; · &nbsp; REVIEW</div>
+<h1>Formula sheet</h1>
+<div class="prose">
+<p>Name the population and the sampling unit before choosing a formula. The same number can describe an individual observation or uncertainty in a mean.</p>
+
+<h3>Complement</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><msup><mi>A</mi><mi>c</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Count what is missing when it is easier than counting the event.</p>
+
+<h3>Conditional probability</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02223;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Count within the conditioning group, which must have positive probability.</p>
+
+<h3>Bayes’ rule</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02223;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo>&#x02223;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>The denominator includes evidence from all hypotheses.</p>
+
+<h3>Independence</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02229;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>Compare this product with the actual joint probability.</p>
+
+<h3>Expectation</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>x</mi></munder><mi>x</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0003D;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>For a continuous density, integrate instead of summing.</p>
+
+<h3>Variance</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x02212;</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>X</mi><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></div>
+
+<p>Take the square root to return to the units of the data.</p>
+
+<h3>Binomial count</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>For independent trials at one fixed success probability, the mean count is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mi>p</mi></mrow></math>.</p>
+
+<h3>Standardization</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>z</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>&#x003C3;</mi></mrow></math></div>
+
+<p>Counts standard deviations above or below the mean.</p>
+
+<h3>Standard error</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>SE</mo><mo stretchy="false">&#x00028;</mo><mover><mi>X</mi><mo stretchy="true">&#x000AF;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo>&#x0002F;</mo><msqrt><mi>n</mi></msqrt></mrow></math></div>
+
+<p>For independent observations with common variance; substitute the sample standard deviation when estimating it.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-22" data-unit="Review" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.25 &nbsp; · &nbsp; REVIEW</div>
+<h1>Mastery checklist</h1>
+<div class="prose">
+<h3>The unit behind the average</h3>
+
+<p>Choose a population, sampling unit and quantity of interest. Show how weighting visits rather than patients changes a mean.</p>
+
+<h3>A denominator you can name</h3>
+
+<p>Draw a frequency tree and read it in both directions. Distinguish a joint probability, a conditional probability and a marginal probability.</p>
+
+<h3>Noise in data versus noise in an estimate</h3>
+
+<p>Predict what happens to standard error if sample size quadruples. Identify a sampling design where the independence calculation would be wrong.</p>
+
+<h3>A claim the design can support</h3>
+
+<p>Interpret a confidence interval and a posterior interval without exchanging their meanings. Explain what random assignment buys, and how you would protect an independent test set.</p></div></article>
+
+<article class="page readingpage" id="stat-topic-23" data-unit="Review" hidden>
+<div class="eyebrow">STATISTICS &nbsp; / &nbsp; 2.26 &nbsp; · &nbsp; REVIEW</div>
+<h1>Practice</h1>
+<div class="prose">
+<p>Try each question on paper. Open its solution to compare the calculation and the meaning of the answer.</p>
+
+<section class="exercise">
+<p><span class="exnum">01</span>Choose three people from six. How many different committees can you form?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Selecting in order counts each committee six times. Divide those arrangements out.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mn>63</mn><mo>&#x0003D;</mo></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mfrac><mrow><mn>6</mn><mo>&#x000B7;</mo><mn>5</mn><mo>&#x000B7;</mo><mn>4</mn></mrow><mrow><mn>3</mn><mo>&#x000B7;</mo><mn>2</mn><mo>&#x000B7;</mo><mn>1</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>20</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">02</span>What is the chance of at least one six in two independent die rolls?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The complement is no six on either roll. Multiply the two failure probabilities, then subtract from one.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo>&#x0002F;</mo><mn>6</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>11</mn><mo>&#x0002F;</mo><mn>36</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">03</span>One percent are sick. A test catches 90% of cases and flags 10% of healthy people. Among those flagged, what fraction are sick?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Of a thousand people, nine are flagged correctly and ninety-nine incorrectly. Count only flagged people in the denominator.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>sick</mtext><mo>&#x02223;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>9</mn><mo>&#x0002F;</mo><mn>108</mn><mo>&#x02248;</mo><mn>0.0833</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">04</span>A prize pays zero, one or two with probabilities one quarter, one half and one quarter. Find its mean and variance.</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The balance point is one. Half the probability lies one unit away, the other half directly on it.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width="2em" /><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">05</span>Normal heights have mean 170 cm and standard deviation 10 cm. How common are heights below 150 cm?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The threshold is two standard deviations below the mean. Read the lower tail of the standard normal.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo>&#x0003C;</mo><mo>&#x02212;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mn>0.0228</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">06</span>Independent measurements have standard deviation ten. How many give the sample mean a standard error of one?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Solve for the square root of the sample size, then square the result.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>10</mn><mo>&#x0002F;</mo><msqrt><mi>n</mi></msqrt><mo>&#x0003D;</mo><mn>1</mn><mspace width="1em" /><mo>&#x021D2;</mo><mspace width="1em" /><mi>n</mi><mo>&#x0003D;</mo><mn>100</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">07</span>Two disjoint events each have probability one fifth. Are they independent?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Their intersection is empty. Independence would require an overlap with probability one twenty-fifth.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0</mn><mo>&#x02260;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></div></details>
+</section></div></article>
+<nav class="pager coursepager" id="pager" aria-label="Continue reading"></nav></main></div></body></html>

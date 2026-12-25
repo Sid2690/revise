@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101218">
+<title>Linear algebra · Revise</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/revise.svg">
+<link rel="stylesheet" href="../assets/theme.css"><script defer src="../assets/reader.js"></script>
+<script defer src="../assets/plot.js"></script><script defer src="figures.js"></script>
+</head><body data-root="../" data-subject="linear-algebra">
+<a class="skip" href="#main">Skip navigation</a>
+<header><div><button id="menu" aria-controls="side" aria-label="Open lesson navigation" aria-expanded="false">☰</button><a class="brand" href="../index.html"><img src="../assets/revise.svg" width="33" height="33" alt=""> Revise</a></div><span class="edition">VECTOR ATLAS &nbsp;/&nbsp; MATHEMATICS</span><button id="theme" aria-label="Switch color theme">◐ &nbsp; Theme</button></header>
+<div class="layout"><aside id="side"><a class="overview" href="../index.html">◈ &nbsp; Study path</a><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search topics or examples…" autocomplete="off"><div id="results" aria-live="polite"></div><nav aria-label="Subjects"><div class="subject"><a class="subjectlink" href="../linear-algebra/index.html" aria-current="location"><small>01</small> Linear algebra</a><nav id="lessons" aria-label="Sections"></nav></div>
+<div class="subject"><a class="subjectlink" href="../statistics/index.html"><small>02</small> Statistics</a></div>
+<div class="subject"><a class="subjectlink" href="../calculus/index.html"><small>03</small> Calculus</a></div></nav></aside>
+<main id="main" tabindex="-1"><article class="page readingpage" id="la-topic-1" data-unit="Arrows and spaces" > 
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.01 &nbsp; · &nbsp; ARROWS AND SPACES</div>
+<h1>Notation and shapes</h1>
+<div class="prose">
+<p>A thermometer gives one number; a weather station might give two, temperature and pressure. The order of the readings matters. A <em>scalar</em> is one number. A <em>vector</em> keeps several numbers in a specified order.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>v</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>18</mn></mtd></mtr><mtr><mtd><mn>1012</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>This column has two entries, so we write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x02208;</mo><msup><mi mathvariant="double-struck">R</mi><mn>2</mn></msup></mrow></math>. The superscript counts slots, not the sizes of the readings. Add two such columns entry by entry. Multiply one by a scalar and every entry scales by that amount.</p>
+
+<p>A <em>matrix</em> takes several inputs and forms several outputs. A matrix with three rows and two columns needs two input numbers. Each row calculates one answer, so the result has three entries.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mi>:</mi><msup><mi mathvariant="double-struck">R</mi><mn>2</mn></msup><mi>&#x027F6;</mi><msup><mi mathvariant="double-struck">R</mi><mn>3</mn></msup></mrow></math></div>
+
+<p>For a product of matrices, follow the journey from the right. If the first map takes four numbers to two, and the next takes two to three, the product takes four to three. The middle sizes must match because one map has to accept what the other produces.</p></div></article>
+
+<article class="page readingpage" id="la-topic-2" data-unit="Arrows and spaces" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.02 &nbsp; · &nbsp; ARROWS AND SPACES</div>
+<h1>Vectors: length, angle and perpendicular</h1>
+<div class="prose">
+<p>Walk three metres east and four north. Your route is seven metres long, but the straight arrow from start to finish is shorter. Its length comes from the right triangle under it.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02016;</mo><mi>v</mi><mo>&#x02016;</mo><mo>&#x0003D;</mo><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo>&#x0003D;</mo><mn>5</mn></mrow></math></div>
+
+<figure><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Adding two vectors tail to tip forms a parallelogram"><defs><pattern id="gla1" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="180" rx="14" fill="url(#gla1)"/><g transform="translate(55 140) scale(1 -1)"><path d="M-25 0H225M0 -20V120" stroke="#626782"/><path d="M0 0L120 25L175 95L55 70Z" fill="#a197ff" fill-opacity=".18" stroke="#b3a7ff" stroke-width="2" stroke-dasharray="4 4"/><path d="M0 0L120 25" stroke="#bcf78d" stroke-width="3"/><path d="M0 0L55 70" stroke="#bcf78d" stroke-width="3"/><path d="M0 0L175 95" stroke="#c3ff97" stroke-width="3"/></g><text x="128" y="102" fill="#caf49d" font-size="12">u</text><text x="62" y="62" fill="#caf49d" font-size="12">v</text><text x="232" y="42" fill="#caf49d" font-size="12">u + v</text></svg><figcaption>Adding vectors: tail to tip. The sum is the long diagonal of the parallelogram.</figcaption></figure>
+
+<p>Length measures one arrow. To compare two, ask how much of one lies along the other. The <em>dot product</em> is the sum of the products of matching coordinates. In the plane it also measures alignment:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>u</mi><mo>&#x000B7;</mo><mi>v</mi><mo>&#x0003D;</mo><msub><mi>u</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>u</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>u</mi><mo>&#x000B7;</mo><mi>v</mi><mo>&#x0003D;</mo><mo>&#x02016;</mo><mi>u</mi><mo>&#x02016;</mo><mspace width="0.167em" /><mo>&#x02016;</mo><mi>v</mi><mo>&#x02016;</mo><mi>cos</mi><mi>&#x003B8;</mi></mrow></math></div>
+
+<p>The arrows <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> have dot product <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>12</mn><mo>&#x0002B;</mo><mn>12</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math>. Neither arrow has zero length, so their cosine must vanish: they meet at a right angle. Dividing an arrow by its length produces a <em>unit vector</em>, keeping its direction but giving it length one.</p></div></article>
+
+<article class="page readingpage" id="la-topic-3" data-unit="Arrows and spaces" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.03 &nbsp; · &nbsp; ARROWS AND SPACES</div>
+<h1>Combinations, span and independence</h1>
+<div class="prose">
+<p>Imagine a pen plotter with two buttons. One moves the pen two squares east, the other one square north. Each button can run for a fraction of a turn or in reverse. Where can the pen go?</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002B;</mo><mi>t</mi><mo>&#x00028;</mo><mtable><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn><mi>s</mi></mtd></mtr><mtr><mtd><mi>t</mi></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>Every point in the plane is reachable. For instance, set <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math> to reach <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. All reachable points together form the <em>span</em>. The numbers that tell the buttons how far to move are the <em>coefficients</em>.</p>
+
+<p>Replace the north button with another east button. Now neither button can change the height, and different settings can reach the same point. The directions are <em>dependent</em>: a nonzero combination can take the pen back to its start. Independent directions that span the whole space form a <em>basis</em>. Each point then has just one set of coordinates.</p></div></article>
+
+<article class="page readingpage" id="la-topic-14" data-unit="Arrows and spaces" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.04 &nbsp; · &nbsp; ARROWS AND SPACES</div>
+<h1>Abstract spaces: when a function is a vector</h1>
+<div class="prose">
+<p>A polynomial need not look like an arrow to behave like a vector. Add two polynomials of degree at most two: their constant terms add, their linear terms add, and their quadratic terms add. Nothing of higher degree appears.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>x</mi><mo>&#x0002B;</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></math></div>
+
+<p>In the ordered basis <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><mi>x</mi><mo>&#x0002C;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>, three numbers tell you the entire polynomial. Write them vertically in that order. For instance, the middle entry below is zero because there is no linear term.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>3</mn><mo>&#x0002B;</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mspace width="1em" /><mi>&#x027F7;</mi><mspace width="1em" /><mo>&#x00028;</mo><mtable><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>Now differentiate. A constant disappears, a linear term becomes a constant, and a quadratic term becomes linear. Acting on the three basis functions in turn gives the three columns of the derivative matrix.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>For our example the new coordinate column is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>0</mn><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math>, which reads back as <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>x</mi></mrow></math>. The <em>kernel</em> contains exactly the constants; the <em>image</em> contains all polynomials of degree at most one.</p>
+
+<details class="understand">
+<summary>Do polynomials of degree exactly two form a vector space?</summary>
+<p>No. The zero polynomial is absent and two leading terms can cancel. “At most two” fixes both problems.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-4" data-unit="Arrows and spaces" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.05 &nbsp; · &nbsp; ARROWS AND SPACES</div>
+<h1>Matrices are transformations</h1>
+<div class="prose">
+<p>Draw a square one unit on each side. A linear map moves the two edges that start at the origin. Knowing the new edges tells you where all four corners land, and where every point on the grid lands as well.</p>
+
+<figure class="gridwalk"><svg viewBox="0 0 520 187" role="img" aria-label="Before: a unit square with top right corner (1,1). After: a parallelogram with top right corner (3,1). The grids have the same scale."><defs><pattern id="walk-grid" width="34" height="34" x="20" y="19" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#343951"/></pattern></defs><rect width="520" height="187" rx="12" fill="#171b26"/><rect x="20" y="19" width="180" height="136" fill="url(#walk-grid)"/><rect x="258" y="19" width="238" height="136" fill="url(#walk-grid)"/><g stroke="#788296" fill="none"><path d="M24 121H194M54 147V34M262 121H488M292 147V34"/></g><rect x="54" y="87" width="34" height="34" fill="#b3a7ff44" stroke="#c5bcff" stroke-width="2"/><path d="M292 121H360L394 87H326Z" fill="#c4ee9233" stroke="#c4ee92" stroke-width="2"/><g fill="#c5bcff"><circle cx="88" cy="87" r="4"/></g><circle cx="394" cy="87" r="4" fill="#c4ee92"/><g fill="#edf1f7" font-family="system-ui" font-size="15"><text x="86" y="74">(1, 1)</text><text x="392" y="74">(3, 1)</text><text x="53" y="174">Before</text><text x="292" y="174">After</text><text x="211" y="106" font-size="24">→</text></g></svg><figcaption>The marked corner moves two squares to the right. It stays one square above the horizontal axis.</figcaption></figure>
+
+<p>Follow a single horizontal step. It becomes two steps right. A single upward step becomes one right and one up. To find the far corner of the square, add these journeys: three right, one up. Only now do we need the matrix that records the movements:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>Read down the columns. The first column describes the horizontal step; the second describes the upward one. Starting from <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math> means taking <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> copies of the first step and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math> of the second. The resulting height is still <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math>; the horizontal position is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi></mrow></math>.</p>
+
+<h3>Combining two movements</h3>
+
+<p>Point an arrow to the right. Stretch it horizontally, then turn it a quarter turn: you get a long arrow pointing up. Reverse the order, and the horizontal stretch acts on an arrow that already points up. This time it stays short.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>A</mi><mi>B</mi><mo stretchy="false">&#x00029;</mo><mi>v</mi><mo>&#x0003D;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>B</mi><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+
+<p>The parentheses tell you where to start. Apply <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> to the arrow, then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> to the result. Matrix multiplication combines the two movements in precisely that order; reversing the letters can produce a different map.</p></div></article>
+
+<article class="page readingpage" id="la-topic-5" data-unit="Systems and reversibility" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.06 &nbsp; · &nbsp; SYSTEMS AND REVERSIBILITY</div>
+<h1>Linear systems: solving Ax = b</h1>
+<div class="prose">
+<p>Two tickets together cost 30 rupees. The dearer ticket costs 6 rupees more than the cheaper one. Call their prices <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math>. Each fact draws a line of possible answers; buying both tickets at their stated prices means finding the intersection.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>30</mn><mo>&#x0002C;</mo><mspace width="2em" /><mi>x</mi><mo>&#x02212;</mo><mi>y</mi><mo>&#x0003D;</mo><mn>6</mn></mrow></math></div>
+
+<p>Add the equations to remove <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math>. Twice the dearer price is 36, so the prices are 18 and 12. This is <em>elimination</em>: replacing one row by its sum with a multiple of another preserves exactly the solutions. Swapping rows or multiplying a row by a nonzero number is safe for the same reason: you can undo each move.</p>
+
+<p>The matrix notation <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math> collects the coefficients in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math>, the unknowns in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math>, and the requested totals in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math>. Distinct parallel lines give no solution. Coincident lines leave a whole line of solutions. An intersection at a single point fixes both prices.</p></div></article>
+
+<article class="page readingpage" id="la-topic-6" data-unit="Systems and reversibility" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.07 &nbsp; · &nbsp; SYSTEMS AND REVERSIBILITY</div>
+<h1>The four subspaces</h1>
+<div class="prose">
+<p>A scale that reports only the sum of two weights cannot tell whether a gram has been moved from one pan to the other. That change is real at the input and invisible at the output.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>A</mi><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+
+<p>The <em>null space</em> consists of all invisible changes. Its perpendicular partner, the <em>row space</em>, contains the input directions the measurement can distinguish. Here the two spaces are the difference line and the sum line.</p>
+
+<p>At the output, the <em>column space</em> contains exactly the reachable results. The <em>left null space</em> is perpendicular to every column: it contains output directions the machine never produces. In this scale example every scalar sum is possible, so only zero is in the left null space.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>rank</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>dim</mi><mi>ker</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi></mrow></math></div>
+
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> is the number of input coordinates. One independent direction is measured and one is lost. The dimensions add to two, just as the formula predicts.</p></div></article>
+
+<article class="page readingpage" id="la-topic-15" data-unit="Systems and reversibility" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.08 &nbsp; · &nbsp; SYSTEMS AND REVERSIBILITY</div>
+<h1>Pivot columns and affine solution sets</h1>
+<div class="prose">
+<p>Suppose you have three knobs but only two readings. Fixing both readings can still leave a knob free. Elimination identifies which variables the readings determine once the free ones have been chosen.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>2</mn><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>4</mn><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>x</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mn>2</mn></mrow></math></div>
+
+<p>The first and third columns contain the leading coefficients, or <em>pivots</em>. Let the free setting <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math> be <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>. Increasing it by one forces the first setting down by two and leaves the last alone.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>x</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002B;</mo><mi>t</mi><mo>&#x00028;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>The first column vector is one particular solution. The second points along changes the readings cannot see. The answer is a line displaced from the origin, called an <em>affine</em> line. For a larger matrix, the pivot positions in its reduced form identify independent columns of the <em>original</em> matrix.</p>
+
+<details class="understand">
+<summary>What changes if the target becomes zero?</summary>
+<p>The particular fit can now be zero. The solution set is the null space itself, spanned by (−2,1,0).</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-7" data-unit="Systems and reversibility" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.09 &nbsp; · &nbsp; SYSTEMS AND REVERSIBILITY</div>
+<h1>Determinant: area change</h1>
+<div class="prose">
+<p>Draw a unit square and send its two edges to new arrows. The square becomes the parallelogram they enclose. The determinant measures its <em>signed</em> area: size tells you how much the map scales areas, and sign tells you whether the two arrows have reversed orientation.</p>
+
+<section class="labfig">
+<div class="eyebrow">FIGURE / AREA AND ORIENTATION</div>
+<h3>Move the top edge</h3>
+<div class="labcontrols"><label>Slide sideways <input id="dshear" type="range" min="-1.5" max="1.5" value="0.5" step="0.25"></label><label>Signed height <input id="dheight" type="range" min="-2" max="2" value="1" step="0.25"></label></div><svg id="detplot" viewBox="0 0 520 240" role="img" aria-label="The unit square and its transformed parallelogram on equally spaced grids"></svg><output id="detread" aria-live="polite"></output></section>
+
+<p>In the picture the base is two units long. Sliding the upper edge sideways changes its slant but not its perpendicular height. If the height is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math>, the ordinary area is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo stretchy="false">&#x0007C;</mo><mi>h</mi><mo stretchy="false">&#x0007C;</mo></mrow></math>; the signed area is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>h</mi></mrow></math>. Pass through zero and watch exactly when the sign changes.</p>
+
+<p>For an arbitrary first edge <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, turn it a quarter turn to obtain <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. This perpendicular arrow has the same length as the base. Its dot product with the second edge <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> therefore multiplies the base length by the <em>signed perpendicular height</em>.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">det</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mi>d</mi><mo>&#x02212;</mo><mi>b</mi><mi>c</mi></mrow></math></div>
+
+<p>When the area vanishes the columns are dependent. A whole line of input differences has become invisible, so the motion cannot be undone uniquely.</p>
+
+<details class="understand">
+<summary>Can a matrix have determinant 1 and still change every right angle in the coordinate grid?</summary>
+<p>Yes. Slide the top of a unit square sideways by one unit. The unit edges become (1,0) and (1,1), which are not perpendicular. The base and height remain one. Preserved area does not mean preserved shape.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-8" data-unit="Systems and reversibility" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.10 &nbsp; · &nbsp; SYSTEMS AND REVERSIBILITY</div>
+<h1>Inverse: undoing a transformation</h1>
+<div class="prose">
+<p>A stretch that doubles every horizontal distance can be undone by halving that distance. But flatten the whole plane onto a line and no reverse operation can tell which height a point came from.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>A</mi><mo>&#x0003D;</mo><mi>A</mi><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mi>I</mi></mrow></math></div>
+
+<p>The identity <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math> leaves each input alone. For a square matrix an inverse exists exactly when the determinant is nonzero, or equivalently when the columns are independent. Then each target comes from exactly one input.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mo>&#x00028;</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>a</mi><mi>d</mi><mo>&#x02212;</mo><mi>b</mi><mi>c</mi></mrow></mfrac><mo>&#x00028;</mo><mtable><mtr><mtd><mi>d</mi></mtd><mtd><mo>&#x02212;</mo><mi>b</mi></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mi>c</mi></mtd><mtd><mi>a</mi></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>For a diagonal stretch by 2 and 3 the formula gives diagonal entries <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math>. Applying them to the target <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>9</mn><mo stretchy="false">&#x00029;</mo></mrow></math> recovers <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. To solve a general system, elimination is usually preferable to explicitly forming the inverse.</p></div></article>
+
+<article class="page readingpage" id="la-topic-16" data-unit="Systems and reversibility" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.11 &nbsp; · &nbsp; SYSTEMS AND REVERSIBILITY</div>
+<h1>Factor once, solve many systems</h1>
+<div class="prose">
+<p>Suppose the same two instruments measure a new specimen every minute. Their coefficients stay fixed; only the totals change. Rather than repeat elimination for each specimen, record its steps once.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>Subtract twice the first row from the second. The upper triangular factor on the right is the result. The lower triangular factor records how to put back the row that was removed. With row swaps, a permutation matrix records the reordering in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mi>A</mi><mo>&#x0003D;</mo><mi>L</mi><mi>U</mi></mrow></math>.</p>
+
+<p>For totals <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>11</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, first solve <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mi>y</mi><mo>&#x0003D;</mo><mi>b</mi></mrow></math> from top to bottom. The entries of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math> are 5 and 1. Now solve <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mi>x</mi><mo>&#x0003D;</mo><mi>y</mi></mrow></math> from bottom to top: the answer is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Dense factorization takes order <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mn>3</mn></msup></mrow></math> work; each new pair of triangular solves takes order <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow></math>.</p>
+
+<details class="understand">
+<summary>Why not compute the inverse explicitly for every target?</summary>
+<p>The solve already gives the answer. Reusing factors avoids constructing all columns of an inverse and is generally a better numerical strategy.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-9" data-unit="Coordinates and best fits" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.12 &nbsp; · &nbsp; COORDINATES AND BEST FITS</div>
+<h1>Changing basis: coordinates depend on the ruler</h1>
+<div class="prose">
+<p>An arrow does not move when you rotate the grid you use to describe it. Its <em>coordinates</em> change because a coordinate tells you how many copies of a chosen basis arrow to take.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x00028;</mo><mtable><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002B;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>On ordinary graph paper the coordinates are <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. In the tilted basis on the right they are <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Put the tilted arrows in the columns of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>. Multiplication by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> takes tilted coordinates back to ordinary ones; its inverse goes the other way.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>&#x0003D;</mo><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>A</mi><mi>P</mi></mrow></math></div>
+
+<p>Read from the right: translate into ordinary coordinates, perform the motion, then translate back. This changes the description of the motion, not the motion itself.</p></div></article>
+
+<article class="page readingpage" id="la-topic-10" data-unit="Coordinates and best fits" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.13 &nbsp; · &nbsp; COORDINATES AND BEST FITS</div>
+<h1>Projection: the closest point on a line</h1>
+<div class="prose">
+<p>Stand at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> and look for the nearest point on the diagonal line through <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Walking along the line cannot improve the fit once the remaining error points straight across it.</p>
+
+<figure><svg viewBox="0 0 300 180" width="100%" role="img" aria-label="Projection of a vector onto another direction"><defs><pattern id="gla3" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="180" rx="14" fill="url(#gla3)"/><g transform="translate(50 145) scale(1 -1)"><path d="M-25 0H230M0 -20V130" stroke="#626782"/><path d="M0 0L170 55" stroke="#bcf78d" stroke-width="3"/><path d="M0 0L95 105" stroke="#b3a7ff" stroke-width="3"/><path d="M95 105L128 44" stroke="#c3ff97" stroke-width="2" stroke-dasharray="4 4"/><circle cx="95" cy="105" r="4" fill="#c3ff97"/><circle cx="128" cy="44" r="4" fill="#c3ff97"/></g><text x="178" y="108" fill="#caf49d" font-size="12">b</text><text x="100" y="42" fill="#caf49d" font-size="12">a</text><text x="152" y="52" fill="#caf49d" font-size="12">closest point</text><text x="150" y="78" fill="#caf49d" font-size="12">perpendicular</text></svg><figcaption>Projection of <strong>a</strong> onto <strong>b</strong>: the closest point on the line, reached by a perpendicular drop.</figcaption></figure>
+
+<p>A point on the line is a multiple <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mi>b</mi></mrow></math> of its direction <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math>. Make the residual perpendicular to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> and solve for that multiple:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mi>t</mi><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000B7;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>a</mi><mo>&#x000B7;</mo><mi>b</mi></mrow><mrow><mi>b</mi><mo>&#x000B7;</mo><mi>b</mi></mrow></mfrac></mrow></math></div>
+
+<p>Here the numerator is four and the denominator two. The closest point is therefore <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, not the number two: the number is the coefficient, the point is the <em>projection</em>. The residual <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> has length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math> and is perpendicular to the line as required.</p></div></article>
+
+<article class="page readingpage" id="la-topic-17" data-unit="Coordinates and best fits" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.14 &nbsp; · &nbsp; COORDINATES AND BEST FITS</div>
+<h1>Inner products, orthogonality and approximation</h1>
+<div class="prose">
+<p>Two instruments can measure different coordinates with different accuracy. If the second coordinate matters twice as much, a one-unit error there should cost twice as much in the squared distance.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x027E8;</mi><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><msub><mi>&#x027E9;</mi><mi>W</mi></msub><mo>&#x0003D;</mo><msup><mi>u</mi><mi>T</mi></msup><mi>W</mi><mi>v</mi></mrow></math></div>
+
+<p>The weight matrix <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> must be symmetric and positive definite for this to be a real inner product. Taking the same vector in both slots gives squared length. Taking different vectors tests perpendicularity in the chosen geometry.</p>
+
+<p>Approximate <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> by a point <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Ordinary squared distance is smallest halfway between the two readings. Doubling the second weight changes the calculation:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>t</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mn>3</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0003D;</mo><mn>3</mn><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mn>6</mn></mrow></math></div>
+
+<p>The closest setting moves from <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.5</mn></mrow></math> to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math>. The line and target have not moved; changing the inner product changed the meaning of “closest.”</p>
+
+<details class="understand">
+<summary>Why insist that W be positive definite?</summary>
+<p>A nonzero vector must have positive squared length. Negative or zero directions would break that definition.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-11" data-unit="Coordinates and best fits" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.15 &nbsp; · &nbsp; COORDINATES AND BEST FITS</div>
+<h1>Least squares: closest when exact is impossible</h1>
+<div class="prose">
+<p>Fit a single constant to the readings 2, 4 and 9. Any proposed value moves all three predictions together. The best fit is the one for which a small common shift cannot reduce the squared error.</p>
+
+<p>The mean is five. At this setting the three errors cancel exactly:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02212;</mo><mn>3</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>4</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+
+<p>This cancellation is perpendicularity: the residual vector has zero dot product with the constant column <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. For a model with more columns, each column is a direction in which the predictions can move. The residual must be perpendicular to <em>every</em> one.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>A</mi><mi>T</mi></msup><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>A</mi><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>A</mi><mi>T</mi></msup><mi>A</mi><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><msup><mi>A</mi><mi>T</mi></msup><mi>b</mi></mrow></math></div>
+
+<p>These are the <em>normal equations</em>. The fitted prediction is the projection of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> onto the column space. Even if dependent columns make the coefficients nonunique, that closest prediction is unique.</p></div></article>
+
+<article class="page readingpage" id="la-topic-18" data-unit="Coordinates and best fits" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.16 &nbsp; · &nbsp; COORDINATES AND BEST FITS</div>
+<h1>Gram–Schmidt and the QR decomposition</h1>
+<div class="prose">
+<p>Two slanted axes can describe a plane, but measuring a shadow on one may also pick up part of the other. Gram–Schmidt replaces the axes with perpendicular unit directions spanning the same space.</p>
+
+<p>Keep the first column’s direction and normalize it. From the second column subtract its shadow on the first. Normalize what remains. For columns <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> the leftover points along <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>Collect the new axes in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math>. The coefficients that rebuild each old column form an upper triangular matrix <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math>. It is triangular because rebuilding an early column never requires a later axis.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>Q</mi><mi>R</mi><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>Q</mi><mi>T</mi></msup><mi>Q</mi><mo>&#x0003D;</mo><mi>I</mi></mrow></math></div>
+
+<p>For full column rank, projecting the target gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><msup><mi>Q</mi><mi>T</mi></msup><mi>b</mi></mrow></math>, a triangular least-squares solve. Practical implementations often construct QR with Householder reflections for numerical stability.</p>
+
+<details class="understand">
+<summary>If a new residual is exactly zero, what did you learn?</summary>
+<p>The incoming column was already in the span. It supplies no new direction and cannot be normalized.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-12" data-unit="The spectrum" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.17 &nbsp; · &nbsp; THE SPECTRUM</div>
+<h1>Eigenvalues and eigenvectors: the directions a matrix only scales</h1>
+<div class="prose">
+<p>Stretch a sheet of graph paper. Most pencilled arrows change both direction and length. An <em>eigenvector</em> is a nonzero arrow whose image stays on its original line. On that line, an entire matrix acts like multiplication by a single number.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mi>v</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>v</mi></mrow></math></div>
+
+<p>The number <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math> is the <em>eigenvalue</em>. A negative factor reverses the arrow; zero collapses it. The zero arrow cannot identify a factor because every factor would give the same zero output.</p>
+
+<section class="labfig">
+<div class="eyebrow">EXPLORE / FIGURE 01</div>
+<h3>A line that survives the map</h3>
+<p>Turn the input arrow. The dashed line shows every multiple of that input. When the output tip lies on the line, you have found an eigendirection.</p>
+<div class="labcontrols"><label>Map <select id="mapKind"><option value="s">Symmetric stretch</option><option value="h">Shear</option><option value="r">Quarter-turn</option></select></label><label>Input angle <input id="mapAngle" type="range" min="0" max="180" step="1" value="45"></label></div>
+<div class="matrixkey">
+<div data-matrix="s" ><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+<div data-matrix="h" hidden><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+<div data-matrix="r" hidden><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div></div><svg id="fig1" role="img" aria-label="A line that survives the map" viewBox="0 0 520 240"></svg><output id="read1" aria-live="polite"></output></section>
+
+<p>Select the symmetric stretch. At 45 degrees the output is three times the input. Turn the input a quarter turn from that direction and its length stays unchanged. Between the two axes the components stretch by different amounts, so the output turns. A rotation through a quarter turn has no real invariant line at all.</p>
+
+<p>To find these directions without guessing, subtract the proposed scaling from the motion. A nonzero arrow must then disappear. That happens precisely when the shifted matrix is singular.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">det</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo>&#x02212;</mo><mi>&#x003BB;</mi><mi>I</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+
+<details class="booknote">
+<summary>Find both directions on paper</summary>
+<p>For this symmetric stretch, subtract the proposed eigenvalue from both diagonal entries and take the determinant.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x02212;</mo><mi>&#x003BB;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></div>
+<p>The roots are three and one. For three, the shifted system requires equal coordinates, so <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> works. For one, they must be opposite, so <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> works. Multiplying by the original matrix confirms the two factors.</p></details>
+
+<details class="understand">
+<summary>Compare with a stretch along the horizontal and vertical axes</summary>
+<figure><svg viewBox="0 0 300 190" width="100%" role="img" aria-label="Eigen-directions: axes stay on their line while a general vector rotates"><defs><pattern id="gla4" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#343651" stroke-width="1"/></pattern></defs><rect width="300" height="190" rx="14" fill="url(#gla4)"/><g transform="translate(150 100) scale(1 -1)"><path d="M-135 0H140M0 -80V85" stroke="#626782"/><path d="M0 0L95 0" stroke="#b3a7ff" stroke-width="3"/><path d="M0 0L0 55" stroke="#b3a7ff" stroke-width="3"/><path d="M0 0L60 30" stroke="#d1d8ea" stroke-width="2" stroke-dasharray="4 4"/><path d="M0 0L132 10" stroke="#c3ff97" stroke-width="3"/><path d="M0 0L88 12" stroke="#c3ff97" stroke-width="3" stroke-dasharray="4 4"/><circle cx="132" cy="10" r="4" fill="#c3ff97"/></g><text x="252" y="92" fill="#caf49d" font-size="12">&lambda;&#8321; = 2</text><text x="158" y="40" fill="#caf49d" font-size="12">&lambda;&#8322; = &frac12;</text><text x="168" y="70" fill="#caf49d" font-size="12">general vector</text><text x="168" y="84" fill="#caf49d" font-size="12">rotates toward e&#8321;</text></svg><figcaption>A stretch by 2 along the horizontal axis and by &frac12; vertically. The two axis directions are unchanged as <em>lines</em>: they are the eigenvectors. A general vector is pulled toward the more-stretched direction.</figcaption></figure></details></div></article>
+
+<article class="page readingpage" id="la-topic-19" data-unit="The spectrum" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.18 &nbsp; · &nbsp; THE SPECTRUM</div>
+<h1>When an eigenbasis exists (and when it does not)</h1>
+<div class="prose">
+<p>Knowing two special directions is enough to predict every repeated motion in a plane <em>if they are independent</em>. Resolve the starting arrow into those directions once. After that, only two scalar multipliers change.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><mi>D</mi><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mi>P</mi><msup><mi>D</mi><mi>k</mi></msup><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></div>
+
+<p>The columns of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> are an eigenbasis, and the diagonal entries of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> are their matching eigenvalues. In the stretch from the previous picture, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> is twice the diagonal arrow <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> plus once the other arrow <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
+
+<p>After two steps the first coefficient is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000B7;</mo><msup><mn>3</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>18</mn></mrow></math> and the second is still one. Adding the arrows gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>19</mn><mo>&#x0002C;</mo><mn>17</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Without enough independent eigenvectors the coordinate change <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> does not exist, even if the characteristic polynomial has the right number of roots counted with repetition.</p>
+
+<details class="understand">
+<summary>Can any two eigenvectors of a square matrix represent every input in the plane?</summary>
+<p>Only if the two vectors are independent. The shear <math aria-label="\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math> has only one independent eigenvector. A real quarter-turn has no real eigenvectors at all (its complex eigenvalues are <math aria-label="\pm i" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x000B1;</mi><mi>i</mi></mrow></math>).</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-20" data-unit="The spectrum" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.19 &nbsp; · &nbsp; THE SPECTRUM</div>
+<h1>Multiplicity, symmetry and the spectral theorem</h1>
+<div class="prose">
+<p>A real symmetric matrix has a particularly useful set of rulers: it admits perpendicular unit eigenvectors. In those coordinates its quadratic form contains only squares, with no cross terms.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>Q</mi><mi>&#x0039B;</mi><msup><mi>Q</mi><mi>T</mi></msup></mrow></math></div>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>x</mi><mi>T</mi></msup><mi>A</mi><mi>x</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>q</mi><mi>i</mi><mi>T</mi></msubsup><mi>x</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
+
+<p>For eigenvalues 3 and 1 the height grows in every direction, and the constant-height curves are ellipses. Replace the second eigenvalue by a negative number and the surface rises one way but falls the other: a saddle.</p>
+
+<p>A root’s <em>algebraic multiplicity</em> counts its repetitions in the characteristic polynomial. Its <em>geometric multiplicity</em> counts independent directions in its eigenspace. For symmetric matrices these counts agree. Distinct eigenvalues have perpendicular eigenspaces because moving the matrix to the other side of a dot product does not change the result.</p>
+
+<details class="understand">
+<summary>Can a positive determinant establish positive definiteness?</summary>
+<p>No. <math aria-label="-I" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>I</mi></mrow></math> in two dimensions has determinant +1 but its quadratic form is negative for every nonzero vector. A real symmetric matrix is positive definite exactly when all its eigenvalues are positive.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-21" data-unit="The spectrum" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.20 &nbsp; · &nbsp; THE SPECTRUM</div>
+<h1>What if diagonalization fails?</h1>
+<div class="prose">
+<p>Push the top of a square sideways by one unit, then repeat. An arrow along the floor never changes. An upright arrow gains a horizontal unit at every step. Both eigenvalues are one, so what accounts for the growing displacement?</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>N</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>N</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>The extra part <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> turns a vertical step into a horizontal one and destroys a horizontal step. Applied twice it gives zero. The binomial expansion therefore stops after its linear term.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>A</mi><mi>k</mi></msup><mo>&#x0003D;</mo><mi>I</mi><mo>&#x0002B;</mo><mi>k</mi><mi>N</mi></mrow></math></div>
+
+<p>The vertical arrow is a <em>generalized eigenvector</em>: one application of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02212;</mo><mi>I</mi></mrow></math> sends it to an eigenvector and a second sends it to zero. This chain explains the growth a diagonal model misses. Jordan form organizes such chains; orthogonal Schur form is usually preferable in floating-point computation.</p>
+
+<details class="understand">
+<summary>What would happen if N were actually zero?</summary>
+<p>Then A would be the identity, all vectors would be fixed, and any basis would be an eigenbasis.</p></details></div></article>
+
+<article class="page readingpage" id="la-extension-25" data-unit="The spectrum" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.21 &nbsp; · &nbsp; THE SPECTRUM</div>
+<h1>Dual vectors, complex spaces and adjoints</h1>
+<div class="prose">
+<p>A displacement answers “where?” A <em>linear functional</em> answers a different question: “what score does this displacement receive?” The row <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> gives the displacement <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math> a score of two.</p>
+
+<p>Moving a transformation from the input of an inner product to the other slot defines its <em>adjoint</em>:</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x027E8;</mi><mi>A</mi><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>&#x027E8;</mi><mi>u</mi><mo>&#x0002C;</mo><msup><mi>A</mi><mo>&#x0002A;</mo></msup><mi>v</mi><mi>&#x027E9;</mi></mrow></math></div>
+
+<p>In ordinary real coordinates this is a transpose. In complex coordinates it must also conjugate the entries. For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>i</mi><msup><mo stretchy="false">&#x00029;</mo><mi>T</mi></msup></mrow></math>, an ordinary transpose would give <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mi>i</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mn>0</mn></mrow></math> for its squared length. Conjugating instead gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mi>i</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>.</p>
+
+<p>A Hermitian matrix equals its adjoint. A unitary matrix preserves this length and has its adjoint as its inverse. These are the complex-space counterparts of symmetric and orthogonal matrices.</p>
+
+<details class="understand">
+<summary>Why must an eigenvalue of a Hermitian matrix be real?</summary>
+<p>If <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>v</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><mi>v</mi></mrow></math>, then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>v</mi><mo>&#x0002A;</mo></msup><mi>A</mi><mi>v</mi><mo>&#x0003D;</mo><mi>&#x003BB;</mi><msup><mi>v</mi><mo>&#x0002A;</mo></msup><mi>v</mi></mrow></math>. The left side equals its complex conjugate and the factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>v</mi><mo>&#x0002A;</mo></msup><mi>v</mi></mrow></math> is positive real. Their quotient is real.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-13" data-unit="Decomposition and dynamics" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.22 &nbsp; · &nbsp; DECOMPOSITION AND DYNAMICS</div>
+<h1>SVD: paired input and output directions</h1>
+<div class="prose">
+<p>Draw a circle of unit input arrows. A matrix sends the circle to an ellipse, or flattens it to a segment or a point. The longest and shortest semi-axes show how strongly the matrix stretches particular input directions.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mi>T</mi></msup></mrow></math></div>
+
+<p>Read from right to left. First measure in the perpendicular input axes of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math>. Scale those coordinates by the nonnegative singular values in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A3;</mi></mrow></math>. Finally write the result in the output axes of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math>.</p>
+
+<p>For a stretch by three horizontally and one vertically, the circle becomes an ellipse of semi-axis lengths three and one. Rotating the entire output tilts that ellipse but does not change those lengths. Unlike eigenvectors, the input and output axes need not agree or even live in spaces of the same dimension. This is why the decomposition also works for rectangular matrices.</p></div></article>
+
+<article class="page readingpage" id="la-extension-26" data-unit="Decomposition and dynamics" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.23 &nbsp; · &nbsp; DECOMPOSITION AND DYNAMICS</div>
+<h1>Operator norms and best directions</h1>
+<div class="prose">
+<p>To compare two machines, feed each one an arrow of length one and ask how long the output <em>could</em> be. Trying every direction, not just the coordinate axes, defines the operator norm.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02016;</mo><mi>A</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mo>&#x02016;</mo><mi>x</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></msub><mo>&#x02016;</mo><mi>A</mi><mi>x</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003C3;</mi><mn>1</mn></msub></mrow></math></div>
+
+<p>For a horizontal stretch by three and vertical stretch by one, a unit input at angle <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> has squared output length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><msup><mi>cos</mi><mn>2</mn></msup><mi>t</mi><mo>&#x0002B;</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>t</mi></mrow></math>. Its maximum is nine, attained horizontally. The largest stretch is therefore three.</p>
+
+<p>The Frobenius norm asks something else: it sums the squared lengths of all columns before taking a square root. For this machine it is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>10</mn></mrow></msqrt></mrow></math>. One measure captures the worst direction; the other captures total squared size.</p>
+
+<details class="understand">
+<summary>How does truncating an SVD affect worst-case error versus total squared error?</summary>
+<p>After keeping k terms, the operator-norm error is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></math>. Squared Frobenius error adds all discarded squared singular values. They answer different loss questions.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-22" data-unit="Decomposition and dynamics" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.24 &nbsp; · &nbsp; DECOMPOSITION AND DYNAMICS</div>
+<h1>SVD, compression and PCA</h1>
+<div class="prose">
+<p>An image or a data table often varies strongly along a few directions and weakly along many others. A singular-value decomposition lets you retain the large variations one direction at a time.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mi>k</mi></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>&#x003C3;</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><msubsup><mi>v</mi><mi>i</mi><mi>T</mi></msubsup></mrow></math></div>
+
+<p>Each term measures along one input axis and paints the result along its paired output axis. Keeping the largest terms gives the best rank-<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> approximation in squared entrywise error. The discarded squared singular values tell you exactly what was lost.</p>
+
+<p>If centered data have singular values 5, 2 and 1, the first direction accounts for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>25</mn><mo>&#x0002F;</mo><mn>30</mn></mrow></math> of the squared variation. Keeping only that direction loses <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>5</mn></mrow></math>. In PCA, the right singular vectors are feature axes. Projecting the centered rows gives their scores; dividing each squared singular value by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> gives the corresponding sample variance.</p>
+
+<details class="understand">
+<summary>Why center before PCA?</summary>
+<p>Without centering, a large common offset can dominate the first direction even if little variation occurs along it. Apply the training mean to future data as well.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-23" data-unit="Decomposition and dynamics" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.25 &nbsp; · &nbsp; DECOMPOSITION AND DYNAMICS</div>
+<h1>Sensitivity, pseudoinverses and regularization</h1>
+<div class="prose">
+<p>An almost-flat direction can be as troublesome as a missing one. If a machine scales the second coordinate by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.01</mn></mrow></math>, a change of just <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.01</mn></mrow></math> in the target demands a change of one in the recovered input.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003BA;</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003C3;</mi><mrow><mo>max</mo></mrow></msub></mrow><mrow><msub><mi>&#x003C3;</mi><mrow><mo>min</mo></mrow></msub></mrow></mfrac></mrow></math></div>
+
+<p>For an invertible matrix this ratio measures worst-case relative sensitivity. An exactly zero singular value cannot be inverted. The pseudoinverse reciprocates the nonzero singular values and leaves the missing directions at zero.</p>
+
+<p>For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> and target <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, every input <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> predicts <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>6</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. The pseudoinverse chooses <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, the shortest least-squares solution. Ridge regression instead penalizes squared input length. With penalty weight one it chooses <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2.4</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, accepting a larger residual for a smaller coefficient.</p>
+
+<details class="understand">
+<summary>Why can the normal equations be a poor numerical choice?</summary>
+<p>For full column rank, <math aria-label="\kappa_2(A^TA)=\kappa_2(A)^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BA;</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><msup><mi>A</mi><mi>T</mi></msup><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>&#x003BA;</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>A</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math>. A QR or SVD solve avoids squaring the conditioning problem.</p></details></div></article>
+
+<article class="page readingpage" id="la-extension-27" data-unit="Decomposition and dynamics" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.26 &nbsp; · &nbsp; DECOMPOSITION AND DYNAMICS</div>
+<h1>Solving positive definite systems with Cholesky</h1>
+<div class="prose">
+<p>A symmetric positive definite matrix lets us undo elimination with a transpose. Its Cholesky factor is lower triangular with a positive diagonal, so we need store only one triangle.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x00028;</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mi>L</mi><msup><mi>L</mi><mi>T</mi></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>L</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>Read the first diagonal entry of the product: the square root of four fixes the first entry of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math> at two. To reproduce the off-diagonal two, the lower-left entry must be one. The last diagonal then needs <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x02212;</mo><msup><mn>1</mn><mn>2</mn></msup><mo>&#x0003D;</mo><mn>4</mn></mrow></math> more, so the final entry is two.</p>
+
+<p>Solve first with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math> and then with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>L</mi><mi>T</mi></msup></mrow></math>. The same factor has a statistical meaning: applying it to noise with identity covariance gives output covariance <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><msup><mi>L</mi><mi>T</mi></msup></mrow></math>. Positive definiteness is what keeps each new square root real and nonzero.</p>
+
+<details class="understand">
+<summary>Can the displayed real Cholesky procedure work unchanged for diag(1,−1)?</summary>
+<p>No: the second square root would be negative inside. The positive-definite assumption is essential for the ordinary positive-diagonal factorization.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-24" data-unit="Decomposition and dynamics" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.27 &nbsp; · &nbsp; DECOMPOSITION AND DYNAMICS</div>
+<h1>Linear dynamics as a final synthesis</h1>
+<div class="prose">
+<p>A town has two bus routes. Each day some riders switch routes, but nobody leaves the system. A transition matrix sends today’s share on each route to tomorrow’s; each input column must add to one.</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>0.8</mn></mtd><mtd><mn>0.3</mn></mtd></mtr><mtr><mtd><mn>0.2</mn></mtd><mtd><mn>0.7</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>A split of 60% and 40% reproduces itself: the first route keeps <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.8</mn><mo stretchy="false">&#x00028;</mo><mn>0.6</mn><mo stretchy="false">&#x00029;</mo></mrow></math> and receives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.3</mn><mo stretchy="false">&#x00028;</mo><mn>0.4</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, totaling <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.6</mn></mrow></math>. That equilibrium is an eigenvector with factor one.</p>
+
+<p>Starting with everyone on the first route adds a deviation of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.4</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>0.4</mn><mo stretchy="false">&#x00029;</mo></mrow></math> to equilibrium. Multiplying a difference vector by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> halves it. Hence after <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> days the split is</p>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x00028;</mo><mtable><mtr><mtd><mn>0.6</mn></mtd></mtr><mtr><mtd><mn>0.4</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002B;</mo><mn>0.4</mn><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><msup><mo stretchy="false">&#x00029;</mo><mi>k</mi></msup><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>The two eigenvectors tell different parts of one story: conservation keeps the equilibrium share fixed, while contraction erases the memory of the starting route.</p>
+
+<details class="understand">
+<summary>Does every transition matrix converge to a single equilibrium from every start?</summary>
+<p>No. A two-state matrix that swaps the states alternates forever from a single-state start. Its second eigenvalue is −1, not a shrinking factor.</p></details></div></article>
+
+<article class="page readingpage" id="la-topic-25" data-unit="Review" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.28 &nbsp; · &nbsp; REVIEW</div>
+<h1>Formula sheet</h1>
+<div class="prose">
+<p>Read each expression as a motion or a measurement. The condition beneath it tells you when that reading is valid.</p>
+
+<h3>Length</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02016;</mo><mi>v</mi><msub><mo>&#x02016;</mo><mn>2</mn></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>v</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></math></div>
+
+<p>Measures the straight-line distance from the origin.</p>
+
+<h3>Angle</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>v</mi><mo>&#x0003D;</mo><mo>&#x02016;</mo><mi>u</mi><mo>&#x02016;</mo><mo>&#x02016;</mo><mi>v</mi><mo>&#x02016;</mo><mi>cos</mi><mi>&#x003B8;</mi></mrow></math></div>
+
+<p>For nonzero arrows, zero dot product means perpendicular.</p>
+
+<h3>Area</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">det</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mi>d</mi><mo>&#x02212;</mo><mi>b</mi><mi>c</mi></mrow></math></div>
+
+<p>Take the absolute value for ordinary area.</p>
+
+<h3>Undoing a map</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>A</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>a</mi><mi>d</mi><mo>&#x02212;</mo><mi>b</mi><mi>c</mi></mrow></mfrac><mo>&#x00028;</mo><mtable><mtr><mtd><mi>d</mi></mtd><mtd><mo>&#x02212;</mo><mi>b</mi></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mi>c</mi></mtd><mtd><mi>a</mi></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div>
+
+<p>Only use this two-dimensional rule when the determinant is nonzero.</p>
+
+<h3>Dimensions</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>rank</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>dim</mi><mi>ker</mi><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi></mrow></math></div>
+
+<p>The number of input coordinates is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>.</p>
+
+<h3>Projection</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>proj</mo><mi>b</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>a</mi><mi>T</mi></msup><mi>b</mi></mrow><mrow><msup><mi>b</mi><mi>T</mi></msup><mi>b</mi></mrow></mfrac><mspace width="0.167em" /><mi>b</mi></mrow></math></div>
+
+<p>The target direction <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> must be nonzero.</p>
+
+<h3>Least squares</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>A</mi><mi>T</mi></msup><mi>A</mi><mover accent="true"><mi>x</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><msup><mi>A</mi><mi>T</mi></msup><mi>b</mi></mrow></math></div>
+
+<p>The residual is perpendicular to all columns of the design.</p>
+
+<h3>Eigenbasis</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>P</mi><mi>D</mi><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></div>
+
+<p>Each column of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math> is an eigenvector. There must be enough independent ones to form a basis.</p>
+
+<h3>Singular directions</h3>
+
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><msub><mi>v</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003C3;</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub></mrow></math></div>
+
+<p>Input and output directions can belong to different spaces.</p></div></article>
+
+<article class="page readingpage" id="la-topic-26" data-unit="Review" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.29 &nbsp; · &nbsp; REVIEW</div>
+<h1>Mastery checklist</h1>
+<div class="prose">
+<h3>A drawing and its coordinates</h3>
+
+<p>Draw one arrow, then write it in two different bases. Show which numbers change and which geometric object stays put.</p>
+
+<h3>Reachable and invisible</h3>
+
+<p>For a two-by-three matrix, find one reachable target. Identify changes to the input that cannot change the target. Relate their number to the rank.</p>
+
+<h3>An exact or closest fit</h3>
+
+<p>Explain with a picture why a zero determinant prevents a unique inverse. For an unreachable target, draw the projection and identify the perpendicular residual.</p>
+
+<h3>What survives a map</h3>
+
+<p>Find an eigenbasis when one exists, then predict two repeated steps without multiplying the full matrix twice. Explain what the singular values still tell you for a rectangular map.</p></div></article>
+
+<article class="page readingpage" id="la-topic-27" data-unit="Review" hidden>
+<div class="eyebrow">LINEAR ALGEBRA &nbsp; / &nbsp; 1.30 &nbsp; · &nbsp; REVIEW</div>
+<h1>Practice</h1>
+<div class="prose">
+<p>Try each question on paper. Open its solution to compare the calculation and the meaning of the answer.</p>
+
+<section class="exercise">
+<p><span class="exnum">01</span>Two maps have shapes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>&#x000D7;</mo><mn>2</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>4</mn></mrow></math>. What journey does their product describe?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The right map takes four numbers to two; the left takes those two to three.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mi>B</mi><mi>:</mi><msup><mi mathvariant="double-struck">R</mi><mn>4</mn></msup><mo>&#x02192;</mo><msup><mi mathvariant="double-struck">R</mi><mn>3</mn></msup></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">02</span>For the matrix with rows <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, what happens to the arrow <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Each output entry is three. The arrow stays on its line, with eigenvalue three.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>&#x00029;</mo></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">03</span>Where does <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> project onto the diagonal line, and how far is the drop?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The dot product with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> is four; divide by its squared length of two. The projection is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02016;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02016;</mo><mo>&#x0003D;</mo><msqrt><mn>2</mn></msqrt></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">04</span>What does a determinant of ten tell you about a unit square?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Its image has area ten and retains its orientation. The value alone does not give side lengths or angles.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">det</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0003D;</mo><mn>12</mn><mo>&#x02212;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>10</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">05</span>Two numbers sum to three and differ by one. Where do the two lines meet?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>Adding the two equations removes the second unknown. Twice the first is four, so the unique intersection is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002C;</mo><mspace width="2em" /><mn>2</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>1</mn></mrow></math></div></details>
+</section>
+
+<section class="exercise">
+<p><span class="exnum">06</span>Why is an ordinary eigenvector equation not defined for a three-by-two matrix?</p>
+
+<details class="booknote">
+<summary>Solution</summary>
+<p>The output has three entries while a scaled input has two. They do not belong to the same space. Singular vectors instead pair an input with an output.</p>
+<div class="display-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>A</mi><msub><mi>v</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003C3;</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub></mrow></math></div></details>
+</section></div></article>
+<nav class="pager coursepager" id="pager" aria-label="Continue reading"></nav></main></div></body></html>
