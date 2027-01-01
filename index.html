@@ -341,7 +341,7 @@ body.editing .sync-status { display: flex; }
     <input id="loginPass" type="password" placeholder="Password">
     <div class="error" id="loginError"></div>
     <button onclick="doLogin()">Sign in</button>
-    <p style="margin-top:1rem;font-size:0.75rem;color:var(--muted);">Personal use — admin / 2690</p>
+    <p style="margin-top:1rem;font-size:0.75rem;color:var(--muted);">Personal use — admin / admin2690</p>
   </div>
 </div>
 
@@ -372,7 +372,7 @@ window._firebase = { auth, db, storage, signInWithEmailAndPassword, signOut, onA
 
 // ==================== AUTH ====================
 const ADMIN_USER = "admin";
-const ADMIN_PASS = "2690";
+const ADMIN_PASS = "admin2690";
 
 onAuthStateChanged(auth, async (user) => {
   if (user) {
